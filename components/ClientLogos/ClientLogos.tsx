@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { getClientLogos, getSiteSettings } from "@/content";
+import { getClientLogos, getSiteSettings } from "@/sanity/content";
 import s from "./ClientLogos.module.css";
 
 /**

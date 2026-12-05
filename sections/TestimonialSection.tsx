@@ -1,5 +1,5 @@
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
-import { getTestimonials } from "@/content";
+import { getTestimonials } from "@/sanity/content";
 
 type Props = {
   /** Which testimonial to show; the section is hidden if it has no confirmed quote. */

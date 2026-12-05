@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PricingColumns } from "@/components/Pricing/PricingColumns";
-import { getServicePricing, getServicesPage } from "@/content";
+import { getServicePricing, getServicesPage } from "@/sanity/content";
 import s from "./ServicesPricing.module.css";
 
 /** "How we price" (02-services-hub section 5): 3 columns + "Not sure what you need?" link. */

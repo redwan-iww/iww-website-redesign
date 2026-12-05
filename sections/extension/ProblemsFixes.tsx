@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon/Icon";
-import type { ExtensionPageContent } from "@/content/types";
+import type { ExtensionPageContent } from "@/sanity/types";
 import s from "./ProblemsFixes.module.css";
 
 /**

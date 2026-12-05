@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { getSiteSettings } from "@/content";
-import type { Link as LinkType } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { Link as LinkType } from "@/sanity/types";
 import s from "./Breadcrumbs.module.css";
 
 type Props = {

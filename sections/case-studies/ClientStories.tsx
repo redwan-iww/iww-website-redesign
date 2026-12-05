@@ -1,5 +1,5 @@
 import { CaseStudyCard } from "@/components/CaseStudyCard/CaseStudyCard";
-import { getCaseStudies, getCaseStudiesPage } from "@/content";
+import { getCaseStudies, getCaseStudiesPage } from "@/sanity/content";
 import s from "./ClientStories.module.css";
 
 /**

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { LeadForm } from "@/components/LeadForm/LeadForm";
-import { getHomePage, getSiteSettings } from "@/content";
+import { getHomePage, getSiteSettings } from "@/sanity/content";
 import s from "./HomeHero.module.css";
 
 /**

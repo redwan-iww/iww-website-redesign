@@ -3,8 +3,8 @@ import NextLink from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
-import { getFacts, getSiteSettings } from "@/content";
-import type { Link, PageHeroContent } from "@/content/types";
+import { getFacts, getSiteSettings } from "@/sanity/content";
+import type { Link, PageHeroContent } from "@/sanity/types";
 import s from "./PageHero.module.css";
 
 /** "7+ Marketplace extensions · 500+ active installs · 5.0 ★ Zoho Marketplace rating"; empty facts are left out. */

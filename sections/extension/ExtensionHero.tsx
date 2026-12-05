@@ -3,8 +3,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button } from "@/components/Button/Button";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
 import { Icon } from "@/components/Icon/Icon";
-import { getExtensionsPage, getSiteSettings } from "@/content";
-import type { Extension } from "@/content/types";
+import { getExtensionsPage, getSiteSettings } from "@/sanity/content";
+import type { Extension } from "@/sanity/types";
 import s from "./ExtensionHero.module.css";
 
 const SUFFIX = " for Zoho CRM";

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { getContactPage, getSiteSettings } from "@/content";
+import { getContactPage, getSiteSettings } from "@/sanity/content";
 import s from "./ReachUs.module.css";
 
 /**

@@ -1,7 +1,7 @@
 import { Button } from "@/components/Button/Button";
 import { PlanCards } from "@/components/Pricing/PlanCards";
-import { getExtensionsPage } from "@/content";
-import type { Extension, ExtensionPageContent } from "@/content/types";
+import { getExtensionsPage } from "@/sanity/content";
+import type { Extension, ExtensionPageContent } from "@/sanity/types";
 import s from "./ExtensionPricing.module.css";
 
 type Props = {

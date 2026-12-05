@@ -1,4 +1,4 @@
-import { fillFacts, getFacts, getSiteSettings } from "@/content";
+import { fillFacts, getFacts, getSiteSettings } from "@/sanity/content";
 import { LeadFormClient } from "./LeadFormClient";
 
 type Props = {

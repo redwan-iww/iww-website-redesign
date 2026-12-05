@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon/Icon";
-import type { Faq } from "@/content/types";
+import type { Faq } from "@/sanity/types";
 import s from "./FaqAccordion.module.css";
 
 type Props = {

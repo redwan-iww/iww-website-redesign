@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon/Icon";
-import { getFacts, getSiteSettings } from "@/content";
+import { getFacts, getSiteSettings } from "@/sanity/content";
 import s from "./ProofBar.module.css";
 
 /**

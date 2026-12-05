@@ -1,7 +1,7 @@
 import { Icon } from "@/components/Icon/Icon";
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
-import { getTestimonials } from "@/content";
-import type { Extension, ExtensionPageContent } from "@/content/types";
+import { getTestimonials } from "@/sanity/content";
+import type { Extension, ExtensionPageContent } from "@/sanity/types";
 import s from "./ExtensionReviews.module.css";
 
 type Props = {

@@ -1,6 +1,6 @@
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
-import { getFacts, getSiteSettings } from "@/content";
+import { getFacts, getSiteSettings } from "@/sanity/content";
 import s from "./ClosingCta.module.css";
 
 /**

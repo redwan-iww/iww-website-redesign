@@ -1,7 +1,7 @@
 import type React from "react";
 import Image from "next/image";
 import { Icon } from "@/components/Icon/Icon";
-import { fillFacts, getAboutPage, getFacts, getSiteSettings } from "@/content";
+import { fillFacts, getAboutPage, getFacts, getSiteSettings } from "@/sanity/content";
 import s from "./About.module.css";
 
 /** About page sections (10-about). Unconfirmed numbers, team and maps are hidden. */

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/content";
-import type { FooterColumn } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { FooterColumn } from "@/sanity/types";
 import s from "./Footer.module.css";
 
 function LinkList({ column }: { column: FooterColumn }) {

@@ -1,4 +1,4 @@
-import type { Link } from "@/content/types";
+import type { Link } from "@/sanity/types";
 import s from "./WhoFor.module.css";
 
 type Props = {

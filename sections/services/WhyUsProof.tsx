@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CaseStudyCard } from "@/components/CaseStudyCard/CaseStudyCard";
 import { Icon } from "@/components/Icon/Icon";
-import { fillFacts, getCaseStudies, getFacts, getServicesPage, getSiteSettings } from "@/content";
+import { fillFacts, getCaseStudies, getFacts, getServicesPage, getSiteSettings } from "@/sanity/content";
 import s from "./WhyUsProof.module.css";
 
 /**

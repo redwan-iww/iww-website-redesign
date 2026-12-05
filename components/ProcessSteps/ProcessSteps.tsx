@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { ProcessStep } from "@/content/types";
+import type { ProcessStep } from "@/sanity/types";
 import s from "./ProcessSteps.module.css";
 
 /**

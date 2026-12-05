@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
-import type { LeadFormContent } from "@/content/types";
+import type { LeadFormContent } from "@/sanity/types";
 import { BookingCalendar } from "./BookingCalendar";
 import s from "./LeadForm.module.css";
 

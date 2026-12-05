@@ -1,6 +1,6 @@
 import { ProcessSteps } from "@/components/ProcessSteps/ProcessSteps";
-import { getExtensionsPage } from "@/content";
-import type { ExtensionPageContent } from "@/content/types";
+import { getExtensionsPage } from "@/sanity/content";
+import type { ExtensionPageContent } from "@/sanity/types";
 import s from "./ExtensionDemo.module.css";
 
 type Props = {

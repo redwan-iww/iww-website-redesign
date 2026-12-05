@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
 import { Icon } from "@/components/Icon/Icon";
-import { getExtensions, getExtensionsPage, getSiteSettings } from "@/content";
-import type { Extension } from "@/content/types";
+import { getExtensions, getExtensionsPage, getSiteSettings } from "@/sanity/content";
+import type { Extension } from "@/sanity/types";
 import s from "./StorageCompare.module.css";
 
 /**

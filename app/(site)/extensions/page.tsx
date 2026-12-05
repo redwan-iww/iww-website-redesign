@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getExtensionsPage } from "@/content";
+import { getExtensionsPage } from "@/sanity/content";
 import { AllExtensions } from "@/sections/extensions/AllExtensions";
 import { StorageCompare } from "@/sections/extensions/StorageCompare";
 import { PageHero } from "@/sections/PageHero";

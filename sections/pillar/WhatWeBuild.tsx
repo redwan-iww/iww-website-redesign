@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon/Icon";
-import type { ServicePillarPage } from "@/content/types";
+import type { ServicePillarPage } from "@/sanity/types";
 import s from "./WhatWeBuild.module.css";
 
 /**

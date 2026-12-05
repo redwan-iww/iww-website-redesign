@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/content";
-import type { Image as ImageType } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { Image as ImageType } from "@/sanity/types";
 import s from "./MinimalHeader.module.css";
 
 type ViewProps = {

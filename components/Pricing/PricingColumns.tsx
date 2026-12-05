@@ -1,4 +1,4 @@
-import type { PriceTier } from "@/content/types";
+import type { PriceTier } from "@/sanity/types";
 import s from "./PricingColumns.module.css";
 
 /**

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServicesPage } from "@/content";
+import { getServicesPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { PageHero } from "@/sections/PageHero";
 import { ServiceAreas } from "@/sections/services/ServiceAreas";

@@ -72,9 +72,11 @@
   margin: 0;
 }
 
+/* Number above its label (dt comes first in the markup); numbers line up at the top. */
 .number {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-16);
@@ -202,7 +204,7 @@
 
   /* One row; thin lines between columns. */
   .numbers {
-    grid-template-columns: repeat(var(--cols), minmax(0, 12rem));
+    grid-template-columns: repeat(var(--cols), minmax(0, 16rem));
     justify-content: center;
   }
 

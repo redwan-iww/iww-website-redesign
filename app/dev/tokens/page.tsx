@@ -24,7 +24,7 @@ import {
   getServicePricing,
   getSiteSettings,
   getTestimonials,
-} from "@/content";
+} from "@/sanity/content";
 import { icons, type IconName } from "@/components/Icon/icons";
 import s from "./tokens.module.css";
 

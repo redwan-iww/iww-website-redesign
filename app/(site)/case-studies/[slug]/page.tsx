@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCaseStudies } from "@/content";
+import { getCaseStudies } from "@/sanity/content";
 import {
   CaseHero,
   CaseQuote,

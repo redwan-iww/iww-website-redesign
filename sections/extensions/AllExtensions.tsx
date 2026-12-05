@@ -1,5 +1,5 @@
 import { ExtensionCard } from "@/components/ExtensionCard/ExtensionCard";
-import { getExtensions, getExtensionsPage } from "@/content";
+import { getExtensions, getExtensionsPage } from "@/sanity/content";
 import s from "./AllExtensions.module.css";
 
 /**

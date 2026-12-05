@@ -1,7 +1,7 @@
 import { CaseStudyCard } from "@/components/CaseStudyCard/CaseStudyCard";
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
-import { getCaseStudies, getServicesPage, getTestimonials } from "@/content";
-import type { ServicePillarPage } from "@/content/types";
+import { getCaseStudies, getServicesPage, getTestimonials } from "@/sanity/content";
+import type { ServicePillarPage } from "@/sanity/types";
 import s from "./PillarProof.module.css";
 
 /**

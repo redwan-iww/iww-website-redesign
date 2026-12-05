@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProcessSteps } from "@/components/ProcessSteps/ProcessSteps";
-import { getPartnersPage, getProcessSteps } from "@/content";
+import { getPartnersPage, getProcessSteps } from "@/sanity/content";
 import s from "./Partners.module.css";
 
 /**
