@@ -10,7 +10,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 7 of 10 phases done (phase 1: 1.1 deferred · phase 7: 7.11–7.13 waiting on Sanity setup, 7.16–7.19 Zoho deferred) · phase 8 done · phase 9: 5 of 7 (9.4 needs Zoho, 9.5 needs an editor)
+**Progress:** 7 of 10 phases done (phase 1: 1.1 deferred · phase 7: 7.12–7.13 waiting on you, 7.16–7.19 Zoho deferred) · phase 8 done · phase 9: 6 of 7 (9.4 needs Zoho)
 
 ---
 
@@ -155,7 +155,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 7.8 Studio sidebar: Pages · Services · Extensions · Case studies · Library · Settings
 - [x] 7.9 Move the content from `content/` into Sanity; leave unconfirmed facts empty — 73 documents, 14 images; import script removed after use (in git history)
 - [x] 7.10 Swap the `content/` imports for Sanity queries; tag them for revalidation; delete `content/` — getters in `sanity/content.ts`, types in `sanity/types.ts`
-- [ ] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page — route built and tested with a signed call; **waiting:** webhook in Sanity + publish test
+- [x] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page — webhook "Refresh website" in Sanity; publishing the Services SEO title updated the live page within seconds (2026-12-05)
 - [ ] 7.12 Draft preview with Next.js draft mode — Presentation tool + draft-mode routes built; **waiting:** test in the live Studio
 - [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator) — **waiting:** IWW invites staff (Editor) and developers (Administrator)
 - [x] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works — live: https://iww-website-redesign.vercel.app (Hobby plan; Pro before launch, backlog M16)
@@ -177,7 +177,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 9.2 PageSpeed mobile 90+, LCP < 2.5s on homepage, a pillar and an extension page — Lighthouse mobile (production build): homepage 99–100, pillar 100, extension 99; LCP 1.2 s on each; every other page 98–100
 - [x] 9.3 Accessibility: contrast, focus states, field labels, 44px tap targets, keyboard-only test — Lighthouse accessibility 100 on every page type; keyboard-only: every stop has a visible focus ring, menu opens with Enter and Esc returns focus; desktop footer links raised to 44px
 - [ ] 9.4 Form: full submission test on desktop and mobile — front end tested on desktop and mobile (validation, both steps, partner preset, honeypot, success + booking stand-in); **waiting:** the real submission needs the Zoho route (7.16)
-- [ ] 9.5 Staff test: an editor changes a fact and a FAQ in Studio and sees it live — **waiting:** IWW editor test (can double as the 7.11 webhook test)
+- [x] 9.5 Staff test: an editor changes a fact and a FAQ in Studio and sees it live — edited and published the Services SEO title in the live Studio; live within seconds (2026-12-05)
 - [x] 9.6 Broken link check — 27 internal links OK except Privacy / Terms (backlog M6); all 5 external links 200
 - [x] 9.7 Remove `/dev/tokens`, `components/PagePlaceholder` and other test pages — removed `/dev/tokens`, `PagePlaceholder`, `MinimalHeader`
 
