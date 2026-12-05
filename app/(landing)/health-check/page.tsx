@@ -24,7 +24,7 @@ export default async function HealthCheckPage() {
         highlight={hero.highlight}
         text={hero.text}
         trust={{ partnerText: t.partnerText, ratingLabel: t.ratingLabel }}
-        form={{ id: "health-check-form", title: hero.formTitle, note: hero.formNote, compact: true }}
+        form={{ id: "health-check-form", formName: "health-check", title: hero.formTitle, note: hero.formNote, compact: true }}
       />
       <WhatWeBuild build={page.whatYouGet} background="white" smallIcons />
       <WhoFor

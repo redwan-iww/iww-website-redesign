@@ -5,6 +5,7 @@ import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
 import type { LeadFormContent } from "@/sanity/types";
 import { BookingCalendar } from "./BookingCalendar";
+import { type LeadTracking, captureFirstTouch, getTracking } from "./tracking";
 import s from "./LeadForm.module.css";
 
 type Props = {
@@ -16,8 +17,15 @@ type Props = {
   need?: string;
   /** Step 1 uses the denser card (same as step 2), with a 24px title. */
   compact?: boolean;
+  /** Which form a lead came from (hidden field), e.g. "homepage", "pillar-customise-develop". */
+  formName: string;
   successFallback: string;
 };
+
+/** Everything a submission sends (step 7.16 posts this to Zoho). */
+export type LeadPayload = Values & LeadTracking;
+
+const HONEYPOT = "website";
 
 type Values = {
   name: string;
@@ -46,7 +54,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * budget, message) → success / D2 (thank you + booking). "Back" keeps the values.
  * Front end only: nothing is sent until phase 7.
  */
-export function LeadFormClient({ id, content: c, title, step1Note, need, compact, successFallback }: Props) {
+export function LeadFormClient({ id, content: c, title, step1Note, need, compact, formName, successFallback }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [chosen, setValues] = useState<Values>({ ...EMPTY, need: need ?? "" });
   const needParam = useSyncExternalStore(noSubscribe, readNeedParam, () => "");
@@ -55,6 +63,13 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
   const values: Values = { ...chosen, need: chosen.need || urlNeed || "" };
   const [errors, setErrors] = useState<Errors>({});
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // The finished submission (step 7.16 sends it; nothing is sent yet).
+  const leadRef = useRef<LeadPayload | null>(null);
+
+  // Remember where this visit started, in case this is the landing page.
+  useEffect(() => {
+    captureFirstTouch();
+  }, []);
   const firstRender = useRef(true);
 
   // When the card swaps to another step, move focus to its heading (screen readers announce it).
@@ -92,6 +107,19 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
     if (firstInvalid) {
       document.getElementById(`${id}-${firstInvalid}`)?.focus();
       return;
+    }
+    if (next === 3) {
+      // Honeypot: people never see this field; bots fill it in. Show success, keep nothing.
+      const trap = event.currentTarget.elements.namedItem(HONEYPOT) as HTMLInputElement | null;
+      if (trap?.value) {
+        leadRef.current = null;
+      } else {
+        // Contact opened from a partner link counts as the Partners form (08-partners notes).
+        const name = needParam === "partner" ? "partners" : formName;
+        leadRef.current = { ...values, ...getTracking(name) };
+        // Until the Zoho route exists (7.16), show the payload in the dev console for checking.
+        if (process.env.NODE_ENV === "development") console.info("[lead]", JSON.stringify(leadRef.current));
+      }
     }
     setStep(next);
   }
@@ -240,6 +268,12 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
               className={`${s.input} ${s.textarea}`}
               onChange={(e) => set("message")(e.target.value)}
             />
+          </div>
+
+          {/* Honeypot (7.15): off-screen, skipped by keyboard and screen readers. */}
+          <div className={s.trap} aria-hidden="true">
+            <label htmlFor={`${id}-${HONEYPOT}`}>Leave this field empty</label>
+            <input id={`${id}-${HONEYPOT}`} name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
 
           <Button type="submit" fullWidth="always" className={s.submit}>

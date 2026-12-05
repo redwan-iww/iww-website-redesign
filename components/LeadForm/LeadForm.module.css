@@ -214,6 +214,15 @@
   margin-top: var(--space-8);
 }
 
+/* Honeypot: kept in the page for bots, moved off-screen for people. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* Small grey line under the button (privacy note, reassurance). */
 .note {
   color: var(--color-grey);

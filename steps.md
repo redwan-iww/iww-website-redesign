@@ -10,7 +10,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred) · phase 7 in progress: 11 of 19 steps done
+**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred) · phase 7 in progress: 12 of 19 steps done
 
 ---
 
@@ -159,7 +159,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [ ] 7.12 Draft preview with Next.js draft mode — Presentation tool + draft-mode routes built; **waiting:** test in the live Studio
 - [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator) — **waiting:** IWW invites staff (Editor) and developers (Administrator)
 - [x] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works — live: https://iww-website-redesign.vercel.app (Hobby plan; Pro before launch, backlog M16)
-- [ ] 7.15 Form hidden fields: `page_url`, `referrer`, `utm_*`, `form_name`, honeypot
+- [x] 7.15 Form hidden fields: `page_url`, `referrer`, `utm_*`, `form_name`, honeypot — first page, referrer and UTM tags kept per visit (sessionStorage); form_name per form (`homepage`, `pillar-<slug>`, `health-check`, `contact`, `partners`); honeypot drops bot submissions
 - [ ] 7.16 `/api/lead` route → Zoho CRM web-to-lead (keys in env variables)
 - [ ] 7.17 Zoho Bookings embedded in the success state (D2)
 - [ ] 7.18 Test: a submission arrives in IWW's real sales CRM with all fields
