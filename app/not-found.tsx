@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { Header } from "@/components/Header/Header";
 import { Icon } from "@/components/Icon/Icon";
 import type { IconName } from "@/components/Icon/icons";
+import { SkipLink } from "@/components/SkipLink/SkipLink";
 import { PageHero } from "@/sections/PageHero";
 import s from "./not-found.module.css";
 
@@ -34,6 +35,7 @@ const POPULAR: { icon: IconName; title: string; text: string; link: string; href
 export default function NotFound() {
   return (
     <>
+      <SkipLink />
       <Header />
       <main id="main">
         <PageHero hero={HERO} />
