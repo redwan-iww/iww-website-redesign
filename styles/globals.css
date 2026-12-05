@@ -18,6 +18,9 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-height); /* anchors aren't hidden by the sticky header */
+  /* Keep the scrollbar's space when the mobile menu locks scrolling, so the layout (and the
+     menu's close button, which sits where the hamburger was) doesn't shift sideways. */
+  scrollbar-gutter: stable;
 }
 
 img,
