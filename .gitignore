@@ -42,3 +42,4 @@ next-env.d.ts
 
 # page-check skill output
 /.page-check/
+!.env.example
