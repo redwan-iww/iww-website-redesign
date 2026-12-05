@@ -2,8 +2,8 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Icon } from "@/components/Icon/Icon";
 import { LeadForm } from "@/components/LeadForm/LeadForm";
-import { getFacts, getSiteSettings } from "@/content";
-import type { Link } from "@/content/types";
+import { getFacts, getSiteSettings } from "@/sanity/content";
+import type { Link } from "@/sanity/types";
 import s from "./FormHero.module.css";
 
 type Props = {

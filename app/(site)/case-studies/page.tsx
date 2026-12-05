@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCaseStudiesPage } from "@/content";
+import { getCaseStudiesPage } from "@/sanity/content";
 import { ClientStories } from "@/sections/case-studies/ClientStories";
 import { PageHero } from "@/sections/PageHero";
 import { ProofAndClients } from "@/sections/ProofAndClients";

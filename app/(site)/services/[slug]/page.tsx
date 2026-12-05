@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getServicePillars, getServicesPage } from "@/content";
+import { getServicePillars, getServicesPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { PillarHero } from "@/sections/pillar/PillarHero";
 import { PillarProcess } from "@/sections/pillar/PillarProcess";

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
-import type { Image as ImageType, Link as LinkType } from "@/content/types";
+import type { Image as ImageType, Link as LinkType } from "@/sanity/types";
 import s from "./MobileMenu.module.css";
 
 type Props = {

@@ -1,5 +1,5 @@
-import { fillFacts, getFacts, getServicesPage } from "@/content";
-import type { ServicePillar } from "@/content/types";
+import { fillFacts, getFacts, getServicesPage } from "@/sanity/content";
+import type { ServicePillar } from "@/sanity/types";
 import { FormHero } from "@/sections/FormHero";
 
 /** Pillar hero (03-service-pillar section 2): the shared form hero, form preset to this pillar. */

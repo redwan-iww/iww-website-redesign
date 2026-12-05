@@ -1,5 +1,5 @@
 import { ProcessSteps } from "@/components/ProcessSteps/ProcessSteps";
-import { getProcessSteps, type ProcessName } from "@/content";
+import { getProcessSteps, type ProcessName } from "@/sanity/content";
 
 type Props = {
   heading: string;

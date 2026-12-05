@@ -1,6 +1,6 @@
 import { ExtensionCard } from "@/components/ExtensionCard/ExtensionCard";
-import { getExtensions, getPartnersPage } from "@/content";
-import type { Extension } from "@/content/types";
+import { getExtensions, getPartnersPage } from "@/sanity/content";
+import type { Extension } from "@/sanity/types";
 import s from "./Partners.module.css";
 
 /** Tools we built for Zoho partners (08-partners section 5): white, left H2 + line, 2 extension cards. */

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button/Button";
 import { MobileMenu } from "@/components/MobileMenu/MobileMenu";
-import { getFacts, getSiteSettings } from "@/content";
+import { getFacts, getSiteSettings } from "@/sanity/content";
 import s from "./Header.module.css";
 
 /**

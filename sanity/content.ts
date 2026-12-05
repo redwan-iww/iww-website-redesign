@@ -1,0 +1,284 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { draftMode } from "next/headers";
+import { client, previewClient } from "./lib/client";
+import type {
+  AboutPage,
+  CaseStudiesPage,
+  CaseStudy,
+  ClientLogo,
+  ContactPage,
+  Extension,
+  ExtensionsPage,
+  Facts,
+  Faq,
+  HealthCheckPage,
+  HomePage,
+  PartnersPage,
+  PriceTier,
+  ProcessStep,
+  ServicePillar,
+  ServicesPage,
+  SiteSettings,
+  Testimonial,
+} from "./types";
+
+/**
+ * The only way components read content (step 7.10). All published documents are fetched
+ * in one cached query (tag "sanity"; the publish webhook revalidates it, step 7.11) and
+ * converted back to the shapes in ./types, so components didn't change when content/ went.
+ *
+ * Conversions: image → { src, alt, width, height } · slug → string · reference → the
+ * target's slug (pillars, extensions, case studies) or its document id (FAQs, testimonials…).
+ */
+
+type Raw = Record<string, unknown>;
+type Dataset = { docs: Raw[]; assets: Map<string, { url: string; width: number; height: number }> };
+
+const QUERY = `{
+  "docs": *[!(_id in path("_.**")) && _type in $types],
+  "assets": *[_type == "sanity.imageAsset"]{ _id, url, "w": metadata.dimensions.width, "h": metadata.dimensions.height }
+}`;
+const TYPES = [
+  "siteSettings", "facts", "homePage", "servicesPage", "extensionsPage", "caseStudiesPage", "partnersPage",
+  "healthCheckPage", "aboutPage", "contactPage", "servicePillar", "extension", "caseStudy", "testimonial",
+  "faq", "teamMember", "clientLogo",
+];
+
+async function fetchDataset(): Promise<Dataset> {
+  "use cache";
+  cacheTag("sanity");
+  cacheLife("max");
+  type Result = { docs: Raw[]; assets: { _id: string; url: string; w: number; h: number }[] };
+  const res = await client.fetch<Result>(QUERY, { types: TYPES });
+  return { docs: res.docs, assets: new Map(res.assets.map((a) => [a._id, { url: a.url, width: a.w, height: a.h }])) };
+}
+
+async function dataset() {
+  let preview = false;
+  try {
+    preview = (await draftMode()).isEnabled;
+  } catch {
+    // Build-time code (generateStaticParams) has no request, so no draft mode: published content.
+  }
+  return preview ? fetchDrafts() : fetchDataset();
+}
+
+/** Draft mode (drafts perspective returns drafts in place of published documents): never cached, so editors see their latest unpublished change. */
+async function fetchDrafts(): Promise<Dataset> {
+  type Result = { docs: Raw[]; assets: { _id: string; url: string; w: number; h: number }[] };
+  const res = await previewClient.fetch<Result>(QUERY, { types: TYPES });
+  return { docs: res.docs, assets: new Map(res.assets.map((a) => [a._id, { url: a.url, width: a.w, height: a.h }])) };
+}
+
+// ---------- converting Sanity values back to the site's shapes ----------
+
+const SYSTEM = new Set(["_id", "_type", "_rev", "_createdAt", "_updatedAt", "_key", "_system"]);
+
+function keyOf(doc: Raw | undefined): string | undefined {
+  if (!doc) return undefined;
+  const slug = doc.slug as { current?: string } | undefined;
+  return slug?.current ?? (doc._id as string).replace(/^drafts\./, "");
+}
+
+function convert(value: unknown, data: Dataset, byId: Map<string, Raw>): unknown {
+  if (Array.isArray(value)) return value.map((v) => convert(v, data, byId)).filter((v) => v !== undefined);
+  if (!value || typeof value !== "object") return value;
+  const v = value as Raw;
+  // Image with an asset
+  const asset = v.asset as { _ref?: string } | undefined;
+  if (asset?._ref) {
+    const a = data.assets.get(asset._ref);
+    if (!a) return undefined;
+    return { src: a.url, alt: (v.alt as string) ?? "", width: a.width, height: a.height };
+  }
+  // Reference
+  if (typeof v._ref === "string") return keyOf(byId.get(v._ref));
+  // Slug
+  if (v._type === "slug") return v.current;
+  const out: Raw = {};
+  for (const [k, val] of Object.entries(v)) {
+    if (SYSTEM.has(k)) continue;
+    out[k] = convert(val, data, byId);
+  }
+  return out;
+}
+
+async function load() {
+  const data = await dataset();
+  const byId = new Map(data.docs.map((d) => [(d._id as string).replace(/^drafts\./, ""), d]));
+  const docs = (type: string) =>
+    data.docs.filter((d) => d._type === type).map((d) => ({ id: keyOf(d)!, ...(convert(d, data, byId) as Raw) }));
+  const one = (type: string) => docs(type)[0] ?? {};
+  return { docs, one };
+}
+
+/** Rename keys at a path, e.g. rename(page.faq, "items", "ids"). */
+function rename(o: Raw | undefined, from: string, to: string) {
+  if (!o || !(from in o)) return;
+  o[to] = o[from];
+  delete o[from];
+}
+
+// ---------- getters (same names and return types as the mock phase) ----------
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const s = (await load()).one("siteSettings") as Raw;
+  const form = s.leadForm as Raw;
+  form.needPresets = Object.fromEntries(((form.needPresets as Raw[]) ?? []).map((p) => [p.key, p.option]));
+  for (const k of ["budgetOptions", "needOptions", "zohoOptions", "teamSizeOptions", "timelineOptions"]) form[k] ??= [];
+  return s as unknown as SiteSettings;
+}
+
+export async function getFacts(): Promise<Facts> {
+  return (await load()).one("facts") as Facts;
+}
+
+export async function getClientLogos(): Promise<ClientLogo[]> {
+  const logos = (await load()).docs("clientLogo") as (ClientLogo & { order?: number })[];
+  return logos.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+export async function getServicePillars(): Promise<ServicePillar[]> {
+  const pillars = (await load()).docs("servicePillar") as Raw[];
+  for (const p of pillars) {
+    const page = p.page as Raw;
+    const proof = page?.proof as Raw;
+    rename(proof, "caseRef", "caseSlug");
+    rename(proof, "testimonialRef", "testimonialId");
+    rename(page?.faq as Raw, "items", "ids");
+  }
+  // Order as on the site (homepage and Services hub cards).
+  const order = ["implement-migrate", "customise-develop", "integrate-automate", "support-training"];
+  return (pillars as unknown as ServicePillar[]).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+}
+
+export async function getExtensions(): Promise<Extension[]> {
+  const list = (await load()).docs("extension") as Raw[];
+  for (const e of list) {
+    const page = e.page as Raw | undefined;
+    rename(page?.reviews as Raw, "items", "ids");
+    rename(page?.faq as Raw, "items", "ids");
+  }
+  return list as unknown as Extension[];
+}
+
+/** Only stories with a confirmed title are shown. */
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  const list = (await load()).docs("caseStudy") as Raw[];
+  for (const c of list) rename(c.page as Raw, "testimonialRef", "testimonialId");
+  return (list as unknown as CaseStudy[]).filter((story) => story.title);
+}
+
+/** Only testimonials with a confirmed quote are shown. */
+export async function getTestimonials(): Promise<Testimonial[]> {
+  return ((await load()).docs("testimonial") as unknown as Testimonial[]).filter((t) => t.quote);
+}
+
+/** FAQs by id, in the order given. Questions without an answer are left out. */
+export async function getFaqs(ids: string[]): Promise<Faq[]> {
+  const all = (await load()).docs("faq") as unknown as Faq[];
+  return ids.map((id) => all.find((f) => f.id === id)).filter((f): f is Faq => Boolean(f?.answer));
+}
+
+export async function getServicePricing(): Promise<PriceTier[]> {
+  const page = (await load()).one("servicesPage") as Raw;
+  return ((page.pricing as Raw)?.tiers as PriceTier[]) ?? [];
+}
+
+export type ProcessName = "project" | "partner" | "healthCheck" | "contact";
+
+export async function getProcessSteps(name: ProcessName): Promise<ProcessStep[]> {
+  const { one } = await load();
+  const path: Record<ProcessName, [string, string, string]> = {
+    project: ["servicesPage", "pillarTemplate", "projectSteps"],
+    partner: ["partnersPage", "process", "steps"],
+    healthCheck: ["healthCheckPage", "next", "steps"],
+    contact: ["contactPage", "next", "steps"],
+  };
+  const [type, group, field] = path[name];
+  return (((one(type) as Raw)[group] as Raw)?.[field] as ProcessStep[]) ?? [];
+}
+
+export async function getHomePage(): Promise<HomePage> {
+  const p = (await load()).one("homePage") as Raw;
+  rename(p.featuredCase as Raw, "caseRef", "caseSlug");
+  rename(p, "testimonialRef", "testimonialId");
+  return p as unknown as HomePage;
+}
+
+export async function getServicesPage(): Promise<ServicesPage> {
+  const p = (await load()).one("servicesPage") as Raw;
+  rename(p.whyUs as Raw, "caseRef", "caseSlug");
+  rename(p.faq as Raw, "items", "ids");
+  return p as unknown as ServicesPage;
+}
+
+export async function getExtensionsPage(): Promise<ExtensionsPage> {
+  const p = (await load()).one("extensionsPage") as Raw;
+  rename(p.compare as Raw, "items", "slugs");
+  return p as unknown as ExtensionsPage;
+}
+
+export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
+  const p = (await load()).one("caseStudiesPage") as Raw;
+  rename(p.stories as Raw, "featuredRef", "featuredSlug");
+  return p as unknown as CaseStudiesPage;
+}
+
+export async function getPartnersPage(): Promise<PartnersPage> {
+  const p = (await load()).one("partnersPage") as Raw;
+  rename(p.tools as Raw, "items", "slugs");
+  return p as unknown as PartnersPage;
+}
+
+export async function getHealthCheckPage(): Promise<HealthCheckPage> {
+  const p = (await load()).one("healthCheckPage") as Raw;
+  rename(p, "testimonialRef", "testimonialId");
+  rename(p.faq as Raw, "items", "ids");
+  return p as unknown as HealthCheckPage;
+}
+
+export async function getAboutPage(): Promise<AboutPage> {
+  const { one } = await load();
+  const p = one("aboutPage") as Raw;
+  const facts = one("facts") as Raw;
+  const numbers = p.numbers as Raw;
+  // Numbers point at Facts fields; an empty fact hides that number.
+  numbers.items = ((numbers.items as Raw[]) ?? []).map((n) => ({ value: facts[n.fact as string], suffix: n.suffix, label: n.label }));
+  numbers.certifications ??= [];
+  const team = p.team as Raw;
+  rename(team, "members", "ids");
+  team.ids ??= [];
+  return p as unknown as AboutPage;
+}
+
+export async function getContactPage(): Promise<ContactPage> {
+  const p = (await load()).one("contactPage") as Raw;
+  rename(p.faq as Raw, "items", "ids");
+  return p as unknown as ContactPage;
+}
+
+/**
+ * Fill {extensions}, {installs}, {rating} … in a text from Facts.
+ * Returns undefined if any fact it needs is empty (so the caller can hide or fall back;
+ * never shows a half-filled sentence).
+ */
+export function fillFacts(text: string, facts: Facts): string | undefined {
+  const map: Record<string, string | undefined> = {
+    extensions: facts.extensionCount,
+    installs: facts.activeInstalls,
+    rating: facts.marketplaceRating,
+    clients: facts.clientsServed,
+    years: facts.yearsInBusiness,
+    projects: facts.projectsDelivered,
+    response: facts.responseTime,
+    founded: facts.foundedYear,
+  };
+  let missing = false;
+  const out = text.replace(/\{(\w+)\}/g, (_, key: string) => {
+    const value = map[key];
+    if (!value) missing = true;
+    return value ?? "";
+  });
+  return missing ? undefined : out;
+}

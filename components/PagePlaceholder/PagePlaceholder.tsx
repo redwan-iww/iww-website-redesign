@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
-import type { Link } from "@/content/types";
+import type { Link } from "@/sanity/types";
 import s from "./PagePlaceholder.module.css";
 
 type Props = {

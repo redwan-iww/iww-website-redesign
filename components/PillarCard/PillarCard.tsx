@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import type { ServicePillar } from "@/content/types";
+import type { ServicePillar } from "@/sanity/types";
 import s from "./PillarCard.module.css";
 
 type Props = {

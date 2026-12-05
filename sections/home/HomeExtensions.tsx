@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExtensionCard } from "@/components/ExtensionCard/ExtensionCard";
-import { fillFacts, getExtensions, getFacts, getHomePage } from "@/content";
+import { fillFacts, getExtensions, getFacts, getHomePage } from "@/sanity/content";
 import s from "./HomeExtensions.module.css";
 
 /**

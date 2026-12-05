@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fillFacts, getContactPage, getFacts, getServicesPage } from "@/content";
+import { fillFacts, getContactPage, getFacts, getServicesPage } from "@/sanity/content";
 import { ReachUs } from "@/sections/contact/ReachUs";
 import { FaqSection } from "@/sections/FaqSection";
 import { FormHero } from "@/sections/FormHero";

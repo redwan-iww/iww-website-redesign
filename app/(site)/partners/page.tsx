@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPartnersPage } from "@/content";
+import { getPartnersPage } from "@/sanity/content";
 import { FeatureGrid } from "@/sections/FeatureGrid";
 import { PageHero } from "@/sections/PageHero";
 import { PartnerProcess } from "@/sections/partners/PartnerProcess";

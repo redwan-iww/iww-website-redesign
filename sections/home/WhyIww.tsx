@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { fillFacts, getFacts, getHomePage } from "@/content";
+import { fillFacts, getFacts, getHomePage } from "@/sanity/content";
 import s from "./WhyIww.module.css";
 
 /**

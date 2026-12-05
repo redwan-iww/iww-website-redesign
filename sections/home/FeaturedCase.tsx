@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCaseStudies, getHomePage, getSiteSettings } from "@/content";
+import { getCaseStudies, getHomePage, getSiteSettings } from "@/sanity/content";
 import s from "./FeaturedCase.module.css";
 
 /**

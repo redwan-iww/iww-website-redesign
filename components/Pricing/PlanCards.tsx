@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon/Icon";
-import type { Plan } from "@/content/types";
+import type { Plan } from "@/sanity/types";
 import s from "./PlanCards.module.css";
 
 type Props = {

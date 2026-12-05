@@ -1,6 +1,6 @@
 import { ProcessSteps } from "@/components/ProcessSteps/ProcessSteps";
-import { getProcessSteps, getServicesPage } from "@/content";
-import type { ServicePillarPage } from "@/content/types";
+import { getProcessSteps, getServicesPage } from "@/sanity/content";
+import type { ServicePillarPage } from "@/sanity/types";
 import s from "./PillarProcess.module.css";
 
 /**

@@ -47,7 +47,15 @@ export const siteSettings = defineType({
     { ...img("logo", { required: true }), group: "brand" },
     { ...img("logoOnDark", { title: "Logo on dark", required: true }), group: "brand" },
     { ...img("partnerBadge", { required: true }), group: "brand" },
-    { ...img("triangleMark", { required: true }), group: "brand" },
+    // Decorative (screen readers skip it), so its alt text stays empty on purpose.
+    defineField({
+      name: "triangleMark",
+      title: "Triangle mark (decorative)",
+      type: "image",
+      group: "brand",
+      fields: [defineField({ name: "alt", type: "string", description: "Leave empty: the mark is decorative." })],
+      validation: (r) => r.required(),
+    }),
     { ...seo(), name: "defaultSeo", title: "Default SEO", group: "brand" },
     { ...links("nav"), group: "nav" },
     { ...link("headerCta", { title: "Header button" }), group: "nav" },

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Icon } from "@/components/Icon/Icon";
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
-import { getCaseStudiesPage, getSiteSettings, getTestimonials } from "@/content";
-import type { CaseStudy } from "@/content/types";
+import { getCaseStudiesPage, getSiteSettings, getTestimonials } from "@/sanity/content";
+import type { CaseStudy } from "@/sanity/types";
 import s from "./CaseStudy.module.css";
 
 /**

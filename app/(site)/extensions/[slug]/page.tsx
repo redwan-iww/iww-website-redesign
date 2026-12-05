@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getExtensions, getTestimonials } from "@/content";
+import { getExtensions, getTestimonials } from "@/sanity/content";
 import { CustomWorkRelated } from "@/sections/extension/CustomWorkRelated";
 import { ExtensionDemo } from "@/sections/extension/ExtensionDemo";
 import { ExtensionHero } from "@/sections/extension/ExtensionHero";

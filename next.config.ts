@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
+  // Images from Sanity's CDN (step 7.10).
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
 };
 
 export default nextConfig;

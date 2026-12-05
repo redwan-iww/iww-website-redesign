@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExtensionCard } from "@/components/ExtensionCard/ExtensionCard";
-import { getExtensions, getExtensionsPage } from "@/content";
-import type { Extension } from "@/content/types";
+import { getExtensions, getExtensionsPage } from "@/sanity/content";
+import type { Extension } from "@/sanity/types";
 import s from "./CustomWorkRelated.module.css";
 
 /**

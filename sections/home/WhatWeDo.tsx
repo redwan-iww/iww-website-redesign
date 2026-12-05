@@ -1,5 +1,5 @@
 import { PillarCard } from "@/components/PillarCard/PillarCard";
-import { getHomePage, getServicePillars } from "@/content";
+import { getHomePage, getServicePillars } from "@/sanity/content";
 import s from "./WhatWeDo.module.css";
 
 /**

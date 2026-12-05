@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/content";
-import type { Testimonial } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { Testimonial } from "@/sanity/types";
 import s from "./TestimonialCard.module.css";
 
 type Props = {

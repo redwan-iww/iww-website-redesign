@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/content";
-import type { Extension } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { Extension } from "@/sanity/types";
 import { NotifyForm } from "./NotifyForm";
 import s from "./ExtensionCard.module.css";
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getHomePage } from "@/content";
+import { getHomePage } from "@/sanity/content";
 import { HomeHero } from "@/sections/home/HomeHero";
 import { FeaturedCase } from "@/sections/home/FeaturedCase";
 import { HomeExtensions } from "@/sections/home/HomeExtensions";

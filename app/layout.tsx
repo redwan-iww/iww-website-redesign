@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSiteSettings } from "@/content";
+import { getSiteSettings } from "@/sanity/content";
 import { poppins, poppinsItalic } from "@/styles/fonts";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";

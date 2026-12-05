@@ -1,5 +1,5 @@
 import { FaqAccordion } from "@/components/FaqAccordion/FaqAccordion";
-import { getFaqs } from "@/content";
+import { getFaqs } from "@/sanity/content";
 
 type Props = {
   heading: string;

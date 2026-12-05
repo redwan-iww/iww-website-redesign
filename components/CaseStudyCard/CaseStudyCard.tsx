@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getSiteSettings } from "@/content";
-import type { CaseStudy } from "@/content/types";
+import { getSiteSettings } from "@/sanity/content";
+import type { CaseStudy } from "@/sanity/types";
 import s from "./CaseStudyCard.module.css";
 
 type Props = {
