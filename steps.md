@@ -10,7 +10,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred) · phase 7 in progress: 12 of 19 steps done (7.16–7.19 Zoho deferred)
+**Progress:** 7 of 10 phases done (phase 1: 1.1 deferred · phase 7: 7.11–7.13 waiting on Sanity setup, 7.16–7.19 Zoho deferred) · phase 8 done
 
 ---
 
@@ -166,11 +166,11 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - ⏸️ 7.19 SalesIQ chat loaded after page load; doesn't cover the mobile Book button — deferred: Zoho work paused by the user (lead route needs a decision: CRM web-to-lead per 3.1 vs the Zoho Form the live site uses)
 
 ## Phase 8 — SEO
-- [ ] 8.1 Page metadata from Sanity, with defaults from `docs/08` §7
-- [ ] 8.2 Canonical tags on every page
-- [ ] 8.3 JSON-LD: Organization + LocalBusiness, Service, SoftwareApplication, FAQPage, BreadcrumbList
-- [ ] 8.4 `sitemap.xml`, `robots.txt`, `llms.txt`
-- [ ] 8.5 Check: one H1 per page, logical headings, no "Read more" links, alt text everywhere
+- [x] 8.1 Page metadata from Sanity, with defaults from `docs/08` §7 — `lib/seo.ts`: title, description, Open Graph and Twitter from Sanity, falling back to the page's own text, then Default SEO
+- [x] 8.2 Canonical tags on every page — canonical on every page; noindex + closed robots.txt until `NEXT_PUBLIC_SITE_URL` is set at launch (backlog M19)
+- [x] 8.3 JSON-LD: Organization + LocalBusiness, Service, SoftwareApplication, FAQPage, BreadcrumbList — `lib/schema.ts`: Organization + LocalBusiness (home, contact), Service, SoftwareApplication (offers once the currency is confirmed), FAQPage, Article, BreadcrumbList
+- [x] 8.4 `sitemap.xml`, `robots.txt`, `llms.txt` — generated from Sanity: 24 URLs in the sitemap
+- [x] 8.5 Check: one H1 per page, logical headings, no "Read more" links, alt text everywhere — audit of all 24 pages + 404: one H1 each, no skipped heading levels, no vague links, alt on every image, no duplicate titles or descriptions. Open: Services title is 63 characters (content, backlog M18)
 
 ## Phase 9 — QA
 - [ ] 9.1 Every page against its desktop and mobile mock at 360, 390, 767, 768, 1024, 1280 and 1440px

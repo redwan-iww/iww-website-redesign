@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { articleSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCaseStudies } from "@/sanity/content";
 import {
@@ -21,7 +24,13 @@ async function getStory(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
   const story = await getStory((await params).slug);
-  return { title: story?.seo?.title ?? story?.title, description: story?.seo?.description ?? story?.summary };
+  return pageMetadata({
+    seo: story?.seo,
+    path: `/case-studies/${story?.slug}/`,
+    title: story?.title,
+    description: story?.summary ?? (story?.title && `${story.title}: a Zoho CRM case study from Insta Web Works.`),
+    image: story?.screenshot,
+  });
 }
 
 // Case study template (07-case-study-detail), one page per story.
@@ -35,6 +44,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 
   return (
     <>
+      <JsonLd data={articleSchema(story, `/case-studies/${story.slug}/`)} />
       <CaseHero story={story} />
       <ClientChallenge story={story} />
       <WhatWeBuilt story={story} />

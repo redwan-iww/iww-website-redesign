@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { serviceSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getServicePillars, getServicesPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
@@ -19,7 +22,7 @@ async function getPillar(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const pillar = await getPillar((await params).slug);
-  return { title: pillar?.seo?.title, description: pillar?.seo?.description };
+  return pageMetadata({ seo: pillar?.seo, path: `/services/${pillar?.slug}/`, title: pillar?.title, description: pillar?.summary });
 }
 
 // Service pillar template (03-service-pillar), one page per pillar.
@@ -31,6 +34,7 @@ export default async function PillarPage({ params }: PageProps<"/services/[slug]
 
   return (
     <>
+      <JsonLd data={serviceSchema(pillar, `/services/${pillar.slug}/`, pillar.seo?.description)} />
       <PillarHero pillar={pillar} />
       <WhoFor
         heading={t.whoForHeading}

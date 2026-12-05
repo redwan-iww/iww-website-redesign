@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getHealthCheckPage, getServicesPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { FormHero } from "@/sections/FormHero";
@@ -9,7 +10,7 @@ import { TestimonialSection } from "@/sections/TestimonialSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHealthCheckPage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/health-check/" });
 }
 
 // Health Check landing page (09-health-check): minimal header, no breadcrumb.

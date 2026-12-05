@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/sanity/content";
 import type { Link as LinkType } from "@/sanity/types";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 import s from "./Breadcrumbs.module.css";
 
 type Props = {
@@ -13,13 +15,15 @@ type Props = {
 /**
  * Breadcrumbs: "Home › Services › Customise & Develop".
  * Sits in the navy hero of every page except the homepage (and the Health Check
- * landing page, whose mock has none). BreadcrumbList schema is added in step 8.3.
+ * landing page), with matching BreadcrumbList schema (8.3).
  */
 export async function Breadcrumbs({ items, align = "start" }: Props) {
   const settings = await getSiteSettings();
   const crumbs: LinkType[] = [{ label: settings.breadcrumbHome, href: "/" }, ...items];
 
   return (
+    <>
+    <JsonLd data={breadcrumbSchema(crumbs)} />
     <nav aria-label={settings.breadcrumbLabel} className={`${s.nav} ${align === "center" ? s.center : ""}`}>
       <ol className={s.list}>
         {crumbs.map((crumb, i) => {
@@ -45,5 +49,6 @@ export async function Breadcrumbs({ items, align = "start" }: Props) {
         })}
       </ol>
     </nav>
+    </>
   );
 }

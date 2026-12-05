@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getCaseStudiesPage } from "@/sanity/content";
 import { ClientStories } from "@/sections/case-studies/ClientStories";
 import { PageHero } from "@/sections/PageHero";
@@ -6,7 +7,7 @@ import { ProofAndClients } from "@/sections/ProofAndClients";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getCaseStudiesPage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/case-studies/" });
 }
 
 // Case studies hub (06-case-studies-hub)
