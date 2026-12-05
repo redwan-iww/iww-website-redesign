@@ -10,7 +10,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred)
+**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred) · phase 7 in progress: 11 of 19 steps done
 
 ---
 
@@ -145,20 +145,20 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 6.62 Full-page check (desktop + mobile)
 
 ## Phase 7 — Connect (git, Sanity, Vercel, Zoho)
-- [ ] 7.1 Create the git repository and push to GitHub
-- [ ] 7.2 Create the Sanity project and embed Studio at `/studio`
-- [ ] 7.3 Add the Sanity client, image helper and `.env.local` (project ID, dataset, read token)
-- [ ] 7.4 Shared fields: SEO (title ≤ 60, description ≤ 155, social image), image with required alt text
-- [ ] 7.5 Singletons: Site settings, Facts
-- [ ] 7.6 Repeatable types: `servicePillar`, `extension`, `caseStudy`, `testimonial`, `faq`, `teamMember`, `clientLogo`
-- [ ] 7.7 Page singletons: home, services, extensions, case studies, partners, health check, about, contact
-- [ ] 7.8 Studio sidebar: Pages · Services · Extensions · Case studies · Library · Settings
-- [ ] 7.9 Move the content from `content/` into Sanity; leave unconfirmed facts empty
-- [ ] 7.10 Swap the `content/` imports for Sanity queries; tag them for revalidation; delete `content/`
-- [ ] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page
-- [ ] 7.12 Draft preview with Next.js draft mode
-- [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator)
-- [ ] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works
+- [x] 7.1 Create the git repository and push to GitHub — repo `redwan-iww/iww-website-redesign`; `main` = live, `phase-7` = work branch
+- [x] 7.2 Create the Sanity project and embed Studio at `/studio` — Studio at `/studio` (local and live)
+- [x] 7.3 Add the Sanity client, image helper and `.env.local` (project ID, dataset, read token) — project `zm4ilm15`, dataset `production`
+- [x] 7.4 Shared fields: SEO (title ≤ 60, description ≤ 155, social image), image with required alt text
+- [x] 7.5 Singletons: Site settings, Facts
+- [x] 7.6 Repeatable types: `servicePillar`, `extension`, `caseStudy`, `testimonial`, `faq`, `teamMember`, `clientLogo` — `teamMember` exists; no members yet (names need consent)
+- [x] 7.7 Page singletons: home, services, extensions, case studies, partners, health check, about, contact
+- [x] 7.8 Studio sidebar: Pages · Services · Extensions · Case studies · Library · Settings
+- [x] 7.9 Move the content from `content/` into Sanity; leave unconfirmed facts empty — 73 documents, 14 images; import script removed after use (in git history)
+- [x] 7.10 Swap the `content/` imports for Sanity queries; tag them for revalidation; delete `content/` — getters in `sanity/content.ts`, types in `sanity/types.ts`
+- [ ] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page — route built and tested with a signed call; **waiting:** webhook in Sanity + publish test
+- [ ] 7.12 Draft preview with Next.js draft mode — Presentation tool + draft-mode routes built; **waiting:** test in the live Studio
+- [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator) — **waiting:** IWW invites staff (Editor) and developers (Administrator)
+- [x] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works — live: https://iww-website-redesign.vercel.app (Hobby plan; Pro before launch, backlog M16)
 - [ ] 7.15 Form hidden fields: `page_url`, `referrer`, `utm_*`, `form_name`, honeypot
 - [ ] 7.16 `/api/lead` route → Zoho CRM web-to-lead (keys in env variables)
 - [ ] 7.17 Zoho Bookings embedded in the success state (D2)
