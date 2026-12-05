@@ -11,9 +11,11 @@ import s from "./Header.module.css";
  * Mobile (< 768px): logo · small "Book" button · hamburger.
  * Desktop (≥ 768px): logo · 4 nav items (current section marked) · "Book a Free Health Check".
  */
-export async function Header() {
+/** ctaHref: on the Health Check page the "Book" buttons jump to the form on that page. */
+export async function Header({ ctaHref }: { ctaHref?: string } = {}) {
   const [settings, facts] = await Promise.all([getSiteSettings(), getFacts()]);
   const { logo } = settings;
+  const cta = ctaHref ? { ...settings.headerCta, href: ctaHref } : settings.headerCta;
 
   return (
     <header className={s.header}>
@@ -34,10 +36,10 @@ export async function Header() {
         </nav>
 
         <div className={s.actions}>
-          <Button href={settings.headerCta.href} className={s.desktopCta}>
-            {settings.headerCta.label}
+          <Button href={cta.href} className={s.desktopCta}>
+            {cta.label}
           </Button>
-          <Button href={settings.mobileBookCta.href} size="sm" className={s.mobileCta}>
+          <Button href={ctaHref ?? settings.mobileBookCta.href} size="sm" className={s.mobileCta}>
             {settings.mobileBookCta.label}
           </Button>
           <MobileMenu
@@ -47,7 +49,7 @@ export async function Header() {
             openLabel={settings.openMenuLabel}
             closeLabel={settings.closeMenuLabel}
             links={settings.mobileMenu.links}
-            cta={settings.headerCta}
+            cta={cta}
             rating={facts.marketplaceRating}
             ratingLabel={settings.mobileMenu.ratingLabel}
             email={settings.email}

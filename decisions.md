@@ -51,3 +51,5 @@ Settle every item here before writing plan.md, steps.md and CLAUDE.md.
 | Date       | Change                             |
 | ---------- | ---------------------------------- |
 | 2026-12-03 | First draft with suggested choices |
+| 2026-12-05 | Nav marks the current section (desktop + mobile), as in the mocks' build notes; replaces the "no active state" choice in step 3.4 |
+| 2026-12-05 | Health Check page uses the full site header instead of the mock's minimal header (no nav) |
