@@ -119,6 +119,21 @@ function rename(o: Raw | undefined, from: string, to: string) {
   delete o[from];
 }
 
+/**
+ * Lists follow each document's "order" field. Until editors set it, the order of the
+ * approved mocks is used (Sanity itself returns documents in id order).
+ */
+const MOCK_ORDER: Record<string, string[]> = {
+  extension: ["workdrive", "sharepoint", "onedrive", "dropbox", "de-duplicate", "google-address-toolkit", "easy-mysql-sync", "deluge-code-backup", "store-tracker", "easy-email"],
+  caseStudy: ["furlong-painting", "beri", "study-village"],
+};
+
+function byOrder<T extends Raw>(type: string, list: T[]): T[] {
+  const fallback = MOCK_ORDER[type] ?? [];
+  const pos = (d: T) => (typeof d.order === "number" ? d.order : 1000 + fallback.indexOf(String(d.slug)));
+  return [...list].sort((a, b) => pos(a) - pos(b));
+}
+
 // ---------- getters (same names and return types as the mock phase) ----------
 
 export async function getSiteSettings(): Promise<SiteSettings> {
@@ -153,7 +168,7 @@ export async function getServicePillars(): Promise<ServicePillar[]> {
 }
 
 export async function getExtensions(): Promise<Extension[]> {
-  const list = (await load()).docs("extension") as Raw[];
+  const list = byOrder("extension", (await load()).docs("extension") as Raw[]);
   for (const e of list) {
     const page = e.page as Raw | undefined;
     rename(page?.reviews as Raw, "items", "ids");
@@ -164,7 +179,7 @@ export async function getExtensions(): Promise<Extension[]> {
 
 /** Only stories with a confirmed title are shown. */
 export async function getCaseStudies(): Promise<CaseStudy[]> {
-  const list = (await load()).docs("caseStudy") as Raw[];
+  const list = byOrder("caseStudy", (await load()).docs("caseStudy") as Raw[]);
   for (const c of list) rename(c.page as Raw, "testimonialRef", "testimonialId");
   return (list as unknown as CaseStudy[]).filter((story) => story.title);
 }

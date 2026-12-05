@@ -59,6 +59,7 @@ export const extension = defineType({
   fields: [
     str("name", { required: true, description: "Always “[Product] for Zoho CRM”." }),
     slug("name"),
+    defineField({ name: "order", type: "number", description: "Position in lists (1 = first)." }),
     defineField({
       name: "category",
       type: "string",
@@ -99,6 +100,7 @@ export const caseStudy = defineType({
   fields: [
     str("client", { required: true }),
     slug("client"),
+    defineField({ name: "order", type: "number", description: "Position in lists (1 = first)." }),
     str("title", { description: "Story headline. Empty = the story is hidden everywhere." }),
     txt("summary"),
     img("logo"),
