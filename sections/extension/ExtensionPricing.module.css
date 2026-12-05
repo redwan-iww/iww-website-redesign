@@ -1,0 +1,47 @@
+/* Extension pricing. */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-32);
+  text-align: center;
+}
+
+.lead {
+  color: var(--color-grey);
+  font-size: var(--font-size-18);
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-32);
+}
+
+.note {
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .head {
+    margin-bottom: var(--space-48);
+  }
+
+  .lead {
+    font-size: var(--font-size-20);
+  }
+
+  .cta {
+    margin-top: var(--space-48);
+  }
+
+  .note {
+    font-size: var(--font-size-17);
+  }
+}

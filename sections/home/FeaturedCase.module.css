@@ -1,0 +1,138 @@
+/* Featured case study. Sizes from the full-page homepage mocks. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "copy"
+    "links";
+  row-gap: var(--space-32);
+}
+
+/* Mobile with a screenshot: text, screenshot, links (mobile mock). */
+.withShot {
+  grid-template-areas:
+    "copy"
+    "shot"
+    "links";
+}
+
+.copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  max-width: var(--copy-max);
+}
+
+.label {
+  color: var(--color-indigo);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.logo {
+  height: var(--space-48);
+  width: auto;
+}
+
+.title {
+  font-size: var(--font-size-24);
+}
+
+.summary {
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+}
+
+/* Confirmed result metric, e.g. "60% faster quoting". */
+.result {
+  color: var(--color-ink);
+  font-size: var(--font-size-28);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.shot {
+  grid-area: shot;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+
+.links {
+  grid-area: links;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.readLink,
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--font-size-18);
+}
+
+.readLink {
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+}
+
+.moreLink {
+  color: var(--color-grey);
+}
+
+@media (min-width: 768px) {
+  /* With a screenshot: text left, screenshot right (as in the mock). */
+  .withShot {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-areas:
+      "copy shot"
+      "links shot";
+    column-gap: var(--space-40);
+    align-items: center;
+  }
+
+  .copy {
+    gap: var(--space-32);
+  }
+
+  .label {
+    font-size: var(--font-size-20);
+  }
+
+  .logo {
+    height: var(--space-56);
+  }
+
+  .title {
+    font-size: var(--font-size-36);
+  }
+
+  .summary {
+    font-size: var(--font-size-20);
+  }
+
+  .result {
+    font-size: var(--font-size-48);
+  }
+
+  .readLink {
+    font-size: var(--font-size-22);
+  }
+
+  .moreLink {
+    font-size: var(--font-size-20);
+  }
+
+  .links {
+    gap: var(--space-24);
+  }
+}

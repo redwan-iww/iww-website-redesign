@@ -1,0 +1,181 @@
+/* Extension hero. Mobile first; desktop from 768px. */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-48) calc(var(--space-48) + var(--hero-curve));
+  border-bottom-left-radius: 50% var(--hero-curve);
+  border-bottom-right-radius: 50% var(--hero-curve);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-32);
+}
+
+.mark {
+  position: absolute;
+  top: calc(-1 * var(--space-24));
+  right: var(--gutter);
+  width: var(--hero-mark-size);
+  height: auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-24);
+}
+
+/* Mobile: icon above the H1. Desktop: beside it. */
+.titleRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.icon {
+  width: var(--space-48);
+  height: var(--space-48);
+  border-radius: var(--radius-button);
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--text-h1);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.highlight {
+  display: block; /* mobile: "WorkDrive" / "for Zoho CRM" */
+  color: var(--color-amber);
+}
+
+.text {
+  max-width: var(--copy-max);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-18);
+}
+
+/* Mobile: one item per line, no dots. Desktop: one row with dots. */
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-17);
+}
+
+.proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.proof strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.docs {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.note {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-15);
+  text-align: center;
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-96) calc(var(--space-80) + var(--hero-curve));
+  }
+
+  /* With a screenshot: 55 / 45. Without: the copy uses the full width (no empty column). */
+  .withShot {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: center;
+    column-gap: var(--space-48);
+  }
+
+  .mark {
+    top: calc(-1 * var(--space-48));
+  }
+
+  .copy {
+    gap: var(--space-24);
+    padding-top: 0;
+  }
+
+  .titleRow {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .icon {
+    width: var(--space-56);
+    height: var(--space-56);
+  }
+
+  .highlight {
+    display: inline;
+  }
+
+  .text {
+    font-size: var(--font-size-20);
+  }
+
+  .proof {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-16);
+    font-size: var(--font-size-18);
+  }
+
+  .proof li:not(:last-child)::after {
+    content: "·";
+    margin-left: var(--space-8);
+    color: var(--color-text-on-dark-muted);
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: var(--space-40);
+  }
+
+  .note {
+    text-align: left;
+  }
+}

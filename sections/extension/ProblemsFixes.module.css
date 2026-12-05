@@ -1,0 +1,103 @@
+/* Problems → fixes list. */
+
+/* Left-aligned on mobile (mock), centred on desktop. */
+.title {
+  text-align: left;
+}
+
+.heads {
+  display: none;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.problem,
+.fix {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  line-height: var(--line-height-snug);
+}
+
+.problem {
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+}
+
+.dash {
+  flex-shrink: 0;
+  width: var(--space-24);
+  text-align: center;
+}
+
+.fix {
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Filled indigo circle with a white tick. */
+.check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-24);
+  height: var(--space-24);
+  border-radius: 50%;
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .title {
+    text-align: center;
+  }
+
+  .heads,
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-40);
+  }
+
+  .heads {
+    padding-bottom: var(--space-16);
+    border-bottom: var(--border-width) solid var(--color-border);
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-label);
+    text-transform: uppercase;
+  }
+
+  .without {
+    color: var(--color-grey);
+  }
+
+  .with {
+    color: var(--color-indigo);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .row {
+    align-items: center;
+    padding-block: var(--space-20);
+  }
+
+  .problem,
+  .fix {
+    align-items: center;
+    font-size: var(--font-size-20);
+  }
+}

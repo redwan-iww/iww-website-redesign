@@ -1,0 +1,124 @@
+/* Partners page: process facts + partner tools. */
+
+.processInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(62.5rem + 2 * var(--gutter)); /* 1000px timeline */
+}
+
+.processInner > ol {
+  width: 100%;
+}
+
+/* Mobile: stacked with thin lines. Desktop: one row with thin vertical lines. */
+.facts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: var(--space-40) 0 0;
+}
+
+.fact {
+  padding-block: var(--space-12);
+  border-top: var(--border-width) solid var(--color-border);
+  text-align: center;
+}
+
+.fact dt {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-24);
+  color: var(--color-indigo);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.toolsTitle {
+  margin-bottom: var(--space-8);
+}
+
+.lead {
+  margin-bottom: var(--space-32);
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  display: flex;
+}
+
+.cell > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .facts {
+    flex-direction: row;
+    justify-content: center;
+    width: auto;
+    margin-top: var(--space-56);
+  }
+
+  .fact {
+    padding: 0 var(--space-40);
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+
+  .fact:first-child {
+    border-left: 0;
+  }
+
+  .fact dt {
+    font-size: var(--font-size-15);
+  }
+
+  .fact dd {
+    font-size: var(--font-size-18);
+  }
+
+  .link {
+    margin-top: var(--space-40);
+    font-size: var(--font-size-20);
+  }
+
+  .toolsTitle {
+    margin-bottom: var(--space-12);
+  }
+
+  .lead {
+    margin-bottom: var(--space-48);
+    font-size: var(--font-size-20);
+  }
+
+  .tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+}

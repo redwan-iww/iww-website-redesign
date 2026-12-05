@@ -1,0 +1,106 @@
+/* Form hero (pillar, Health Check, Contact). Mobile first; desktop from 768px. */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-48) calc(var(--space-32) + var(--hero-curve));
+  border-bottom-left-radius: 50% var(--hero-curve);
+  border-bottom-right-radius: 50% var(--hero-curve);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-24);
+}
+
+.mark {
+  position: absolute;
+  top: calc(-1 * var(--space-24));
+  right: var(--gutter);
+  width: var(--hero-mark-size);
+  height: auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-top: var(--space-24);
+}
+
+.eyebrow {
+  color: var(--color-amber);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--text-h1-home); /* same H1 as the other hero with a form (homepage) */
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: pretty;
+}
+
+.highlight {
+  color: var(--color-amber);
+}
+
+.text {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-18);
+}
+
+/* Plain inline text so it wraps like a sentence ("… · 5.0 ★ / on Zoho Marketplace"). */
+.trust {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-16);
+}
+
+.star {
+  display: inline-block;
+  margin-inline: var(--space-4);
+  color: var(--color-amber);
+  vertical-align: -0.2em;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-96) calc(var(--space-64) + var(--hero-curve));
+  }
+
+  /* 58 / 42; the form never gets narrower than 320px (tablets). */
+  .grid {
+    grid-template-columns: minmax(0, 58fr) minmax(min(20rem, 45%), 42fr);
+    align-items: center;
+    column-gap: var(--space-48);
+  }
+
+  .mark {
+    top: calc(-1 * var(--space-48));
+  }
+
+  .copy {
+    gap: var(--space-20);
+    padding-top: 0;
+  }
+
+  .keep {
+    white-space: nowrap;
+  }
+
+  .eyebrow {
+    font-size: var(--font-size-16);
+  }
+
+  .text {
+    font-size: var(--font-size-22);
+  }
+
+  .trust {
+    font-size: var(--font-size-18);
+  }
+}

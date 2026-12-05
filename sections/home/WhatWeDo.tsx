@@ -1,0 +1,27 @@
+import { PillarCard } from "@/components/PillarCard/PillarCard";
+import { getHomePage, getServicePillars } from "@/content";
+import s from "./WhatWeDo.module.css";
+
+/**
+ * "What we do" (01-homepage section 4): #FAFAFA, centred heading + line,
+ * the 4 service pillars as plain items (no boxes). Mobile: stacked, 40px apart.
+ */
+export async function WhatWeDo() {
+  const [{ whatWeDo }, pillars] = await Promise.all([getHomePage(), getServicePillars()]);
+
+  return (
+    <section className="section section--alt" aria-labelledby="what-we-do-heading">
+      <div className="container">
+        <div className={s.head}>
+          <h2 id="what-we-do-heading">{whatWeDo.heading}</h2>
+          <p className={s.text}>{whatWeDo.text}</p>
+        </div>
+        <div className={s.items}>
+          {pillars.map((pillar) => (
+            <PillarCard key={pillar.slug} pillar={pillar} variant="plain" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

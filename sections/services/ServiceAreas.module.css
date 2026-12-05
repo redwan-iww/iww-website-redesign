@@ -1,0 +1,58 @@
+/* Find the right service. */
+
+.head {
+  margin-bottom: var(--space-32);
+  text-align: center;
+}
+
+.text {
+  margin-top: var(--space-8);
+  color: var(--color-grey);
+  font-size: var(--text-lead);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.partner {
+  margin-top: var(--space-32);
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+  text-align: center;
+}
+
+.partnerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 768px) {
+  .head {
+    margin-bottom: var(--space-56);
+  }
+
+  .text {
+    font-size: var(--font-size-20);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: var(--space-16);
+    margin-top: var(--space-40);
+    font-size: var(--font-size-16);
+    text-align: left;
+  }
+}

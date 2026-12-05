@@ -1,0 +1,85 @@
+/* Homepage Extensions. Sizes from the full-page homepage mocks. */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+}
+
+.title {
+  font-size: var(--text-h2-home);
+}
+
+.text {
+  margin-top: var(--space-12);
+  color: var(--color-grey);
+  font-size: var(--text-body);
+}
+
+.allLink,
+.customLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+.custom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-32);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  text-align: center;
+}
+
+.customLink {
+  font-size: var(--font-size-18);
+}
+
+@media (min-width: 768px) {
+  /* Heading left, "See all" link right, lined up with the heading. */
+  .head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-32);
+    margin-bottom: var(--space-56);
+  }
+
+  .text {
+    font-size: var(--font-size-20);
+  }
+
+  .allLink {
+    flex-shrink: 0;
+    margin-top: var(--space-8);
+    font-size: var(--font-size-20);
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .custom {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: var(--space-8);
+    margin-top: var(--space-48);
+    font-size: var(--font-size-20);
+  }
+
+  .customLink {
+    font-size: var(--font-size-20);
+  }
+}

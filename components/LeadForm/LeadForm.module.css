@@ -1,0 +1,444 @@
+/* Lead form card: step 1, step 2 (D1) and success + booking (D2).
+   White card, 16px radius, light borders, no heavy shadow. */
+
+.card {
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+/* "← Back" on the left, "Step n of 2" on the right. */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-24);
+  margin-bottom: var(--space-4);
+}
+
+.stepLabel {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  margin-block: calc(-1 * var(--space-12));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+}
+
+.back:hover {
+  color: var(--color-indigo);
+}
+
+.title {
+  margin-bottom: var(--space-16);
+  color: var(--color-ink);
+  font-size: var(--font-size-22); /* 22 / 28 bold (hero mock; the prompt said 600 20px) */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.field {
+  position: relative;
+}
+
+/* Compact step 1 (pillar hero): title fits one line on phones. */
+.compactStart .title {
+  font-size: var(--font-size-18);
+}
+
+/* Visible field label (pillar pages, where the dropdown is preset so no placeholder shows). */
+.label {
+  display: block;
+  margin-bottom: var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 16px text so iOS doesn't zoom on focus; 48px tall. */
+.input {
+  width: 100%;
+  min-height: var(--button-min-height);
+  padding: var(--space-12) var(--space-16);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-16);
+}
+
+.input::placeholder {
+  color: var(--color-grey);
+}
+
+.input:hover {
+  border-color: var(--color-grey);
+}
+
+.input:focus-visible {
+  outline: var(--focus-width) solid var(--color-indigo);
+  outline-offset: 0;
+  border-color: var(--color-indigo);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-coral-600);
+}
+
+.textarea {
+  min-height: calc(var(--space-80) + var(--space-8));
+  resize: vertical;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  padding-right: var(--space-48);
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Grey while the placeholder option is shown, like the other placeholders. */
+.select:has(option[value=""]:checked) {
+  color: var(--color-grey);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-16);
+  color: var(--color-ink);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Inline error under a field (AA red on white). */
+.error {
+  margin-top: var(--space-4);
+  color: var(--color-coral-600);
+  font-size: var(--font-size-14);
+}
+
+/* Two dropdowns: stacked on mobile, side by side on desktop (D1 mock). */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+/* "Do you use Zoho CRM?" — 3 equal pill options. */
+.pills {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-8);
+  padding: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.pillRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.pill {
+  position: relative;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pill span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+}
+
+.pill input:checked + span {
+  border-color: var(--color-indigo);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+}
+
+.pill input:focus-visible + span {
+  outline: var(--focus-width) solid var(--color-indigo);
+  outline-offset: var(--focus-offset);
+}
+
+.pills[aria-invalid="true"] .pill span {
+  border-color: var(--color-coral-600);
+}
+
+.submit {
+  margin-top: var(--space-8);
+}
+
+/* Small grey line under the button (privacy note, reassurance). */
+.note {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  text-align: center;
+}
+
+/* ---------- Success + booking (D2) ---------- */
+.successHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.successHead .title {
+  margin-bottom: var(--space-8);
+}
+
+.tick {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  border-radius: 50%;
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+
+.successText {
+  margin-bottom: var(--space-16);
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+.booking {
+  display: flex;
+  flex-direction: column;
+}
+
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calMonth {
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+}
+
+.calNav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.calNav:disabled {
+  color: var(--color-border-strong);
+  cursor: default;
+}
+
+.flip {
+  transform: rotate(180deg);
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  row-gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.calWeekday {
+  color: var(--color-grey);
+  font-size: var(--font-size-12);
+}
+
+.calDay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-40);
+  height: var(--space-40);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+}
+
+.calDay:hover:not(:disabled) {
+  background: var(--color-fill-indigo);
+}
+
+.calDay:disabled {
+  color: var(--color-border-strong);
+  cursor: default;
+}
+
+.calDay[aria-pressed="true"] {
+  background: var(--color-indigo);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dayLabel {
+  margin-top: var(--space-12);
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.slot {
+  min-height: var(--tap-target);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+}
+
+.slot:hover {
+  border-color: var(--color-indigo);
+}
+
+.slot[aria-pressed="true"] {
+  border-color: var(--color-indigo);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tzNote {
+  margin-top: var(--space-8);
+  color: var(--color-grey);
+  font-size: var(--font-size-12);
+  text-align: center;
+}
+
+.booking .note {
+  margin-top: var(--space-8);
+}
+
+.booked {
+  padding: var(--space-16);
+  border-radius: var(--radius-button);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 768px) {
+  /* Desktop (hero mock): larger card, 28px title, 56px fields with 18px text. */
+  .card {
+    padding: var(--space-32);
+  }
+
+  .title {
+    margin-bottom: var(--space-20);
+    font-size: var(--font-size-28);
+  }
+
+  .form {
+    gap: var(--space-16);
+  }
+
+  .input {
+    min-height: var(--space-56);
+    font-size: var(--font-size-18);
+  }
+
+  /* Taller button as in the mock; text stays 16px / 500 (button rule in CLAUDE.md). */
+  .submit {
+    min-height: var(--space-56);
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Step 2 and success (D1/D2 mocks): denser card, smaller title, 48px fields. */
+  .compact {
+    padding: var(--space-24);
+  }
+
+  /* 20px as the D1/D2 prompts set, so "Almost done — tell us a bit more" fits one line. */
+  .compact .title {
+    font-size: var(--font-size-20);
+  }
+
+  /* Compact step 1 (pillar hero): title on one line, as in the mock. */
+  .compactStart .title {
+    font-size: var(--font-size-24);
+  }
+
+  .compact .form {
+    gap: var(--space-12);
+  }
+
+  .compact .input {
+    min-height: var(--button-min-height);
+    font-size: var(--font-size-16);
+  }
+
+  .compact .textarea {
+    min-height: calc(var(--space-80) + var(--space-8));
+  }
+}

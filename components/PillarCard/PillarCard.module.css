@@ -1,0 +1,190 @@
+/* Service pillar card: homepage "What we do" (plain) and Services hub (card). */
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-indigo);
+}
+
+.title {
+  color: var(--color-indigo);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-size: var(--text-link);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Plain (no box) ----------
+   Mobile: icon on the left, beside the title and line (mobile mock).
+   Desktop: 5 shared rows across the 4 columns (subgrid), so titles, lines and
+   links line up even when a question wraps to 2 lines (desktop mock). */
+.plain {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-16);
+  row-gap: var(--space-4);
+  align-items: start;
+}
+
+.plain > :not(.icon) {
+  grid-column: 2;
+}
+
+.plain .icon {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  width: var(--space-48);
+  height: var(--space-48);
+}
+
+.problem {
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+}
+
+.plain .title {
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  color: var(--color-ink);
+  font-size: var(--text-body);
+}
+
+.plain .link {
+  justify-self: start;
+  margin-top: calc(-1 * var(--space-8)); /* sits tight under the line (mobile mock); tap area stays 44px */
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Card (bordered) ----------
+   Compact as in the Services hub mocks: bullets and link sit tight under "Best for". */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-20) var(--space-24);
+}
+
+.card .icon {
+  width: var(--space-32);
+  height: var(--space-32);
+  margin-bottom: var(--space-4);
+}
+
+.card .title {
+  font-weight: var(--font-weight-bold);
+}
+
+.bestFor {
+  color: var(--color-grey);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-snug);
+}
+
+.capabilities {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-block: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+}
+
+.capabilities li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+}
+
+/* small indigo dot */
+.capabilities li::before {
+  content: "";
+  flex-shrink: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  background: var(--color-indigo);
+  transform: translateY(-0.1em);
+}
+
+.card .link {
+  margin-top: auto;
+  min-height: var(--space-40);
+}
+
+@media (min-width: 768px) {
+  /* Desktop "What we do": centred columns sharing 5 rows with their neighbours. */
+  .plain {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-16);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .plain > :not(.icon),
+  .plain .icon {
+    grid-column: 1;
+  }
+
+  .plain .icon {
+    grid-row: auto;
+    margin-bottom: var(--space-12);
+  }
+
+  /* Fluid between 768 and 1280px so 4 columns fit; wrapped lines are balanced. */
+  .plain .problem {
+    align-self: end; /* 1-line questions sit just above the title, like 2-line ones */
+    font-size: var(--wwd-text);
+  }
+
+  .plain .title {
+    font-size: var(--wwd-title);
+    text-wrap: balance;
+  }
+
+  .plain .text {
+    margin-top: var(--space-8);
+    font-size: var(--wwd-text);
+  }
+
+  .plain .link {
+    margin-top: var(--space-8);
+    justify-self: center;
+    font-size: var(--wwd-link);
+    text-wrap: balance;
+  }
+
+  .card {
+    padding: var(--space-28) var(--space-40);
+  }
+
+  .card .icon {
+    width: var(--space-40);
+    height: var(--space-40);
+  }
+
+  .card .title {
+    font-size: var(--font-size-22);
+  }
+
+  .bestFor,
+  .capabilities {
+    font-size: var(--font-size-16);
+  }
+
+  .card .link {
+    font-size: var(--font-size-17);
+  }
+}

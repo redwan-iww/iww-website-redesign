@@ -1,0 +1,100 @@
+/* Process timeline. Dot 12px, line 2px indigo. Mobile: vertical. Desktop: horizontal. */
+
+.steps {
+  --dot: var(--space-12);
+  --line: var(--border-width-strong);
+  --step-gap: var(--space-32);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-left: var(--space-48);
+}
+
+/* Dot */
+.step::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5lh - var(--dot) / 2); /* centred on the first line of the step name */
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-indigo);
+}
+
+/* Line from this dot down to the next one (not after the last step). */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(0.5lh);
+  left: calc(var(--dot) / 2 - var(--line) / 2);
+  width: var(--line);
+  height: calc(100% + var(--step-gap));
+  background: var(--color-indigo);
+}
+
+.name {
+  color: var(--color-ink);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.timing {
+  color: var(--color-indigo);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-medium);
+}
+
+.text {
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+  line-height: var(--line-height-snug);
+}
+
+@media (min-width: 768px) {
+  .steps {
+    --step-gap: var(--space-40);
+
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    column-gap: var(--step-gap);
+  }
+
+  .step {
+    padding-left: 0;
+    padding-top: var(--space-32);
+  }
+
+  .step::before {
+    top: 0;
+  }
+
+  /* Sizes from the pillar full-page mock (section 6). */
+  .name {
+    font-size: var(--font-size-22);
+  }
+
+  .timing,
+  .text {
+    font-size: var(--font-size-18);
+  }
+
+  /* Line from this dot across to the next dot. */
+  .step:not(:last-child)::after {
+    top: calc(var(--dot) / 2 - var(--line) / 2);
+    left: 0;
+    width: calc(100% + var(--step-gap));
+    height: var(--line);
+  }
+}

@@ -1,0 +1,15 @@
+/* Case study card + quote. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+@media (min-width: 768px) {
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-48);
+  }
+}

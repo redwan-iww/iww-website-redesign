@@ -1,0 +1,163 @@
+/* Mobile menu (D3). Below 768px only. Tokens only. */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+}
+
+/* Full-screen white sheet. */
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.dialog::backdrop {
+  background: var(--color-surface);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Top bar: same height as the mobile header. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding-inline: var(--gutter);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+.logo {
+  height: var(--logo-height);
+  width: auto;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+}
+
+/* Content: 24px side padding; centred with a max width on tablets. */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--mobile-content-max);
+  margin-inline: auto;
+  padding: var(--space-32) var(--space-24) var(--space-40);
+}
+
+.links {
+  margin: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-56);
+  padding-inline: var(--space-16);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-ink);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link:hover {
+  text-decoration: none;
+  color: var(--color-indigo);
+}
+
+/* Current page: indigo with a thin amber underline. */
+.link[aria-current="page"] {
+  color: var(--color-indigo);
+}
+
+.link[aria-current="page"] .linkText {
+  text-decoration: underline;
+  text-decoration-color: var(--color-amber);
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: 0.3em;
+}
+
+.chevron {
+  color: var(--color-grey);
+}
+
+.cta {
+  margin-top: var(--space-40);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  color: var(--color-grey);
+  font-size: var(--text-small);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+/* Contact at the bottom of the screen. */
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding-top: var(--space-40);
+  font-size: var(--text-small);
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-grey);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .toggle,
+  .dialog {
+    display: none;
+  }
+}

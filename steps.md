@@ -1,0 +1,190 @@
+# IWW Website — Build Steps
+
+The checklist for building the site. Strategy and details: `plan.md`. Settled choices: `decisions.md`. Deferred items: `backlog.md`.
+
+**How to use:**
+- Work top to bottom. Tick `[x]` when a step is done and approved. When approval happens (after each step, or after each page) is set by the **review mode** in `CLAUDE.md`.
+- **Each page section:** build mobile first, then desktop at 768px. Tick each box separately: `— [ ] mobile [ ] desktop`. The step is done (`[x]` at the start) only when both match their mocks (`docs/v2/pages/NN-*/`).
+- Shared parts (nav, mobile menu, closing CTA, footer) are built once in phase 3; pages only reuse them.
+- **Every "Full-page check" step** (and the end of every page) runs the `page-check` skill (`.claude/skills/page-check/`): rendered page vs the saved desktop and mobile PNGs, plus overflow, H1, alt text and links at all check widths.
+- **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
+- Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
+
+**Progress:** 6 of 10 phases done (phase 1: 1.1 deferred)
+
+---
+
+## Phase 1 — Setup (mock)
+- [ ] 1.1 Confirm the 4 pillar URL slugs (plan §6) against the live site — ⏸️ checked; decision deferred, see `backlog.md` M1–M5, R1–R3
+- [x] 1.2 Create the Next.js app (App Router, TypeScript, ESLint) with trailing-slash URLs
+- [x] 1.3 Create the folder structure from plan §3
+- [x] 1.4 Content types in `content/` shaped like the Sanity model (plan §7), plus Site settings and Facts files
+
+## Phase 2 — Foundations
+- [x] 2.1 `styles/tokens.css`: colours, type scale, spacing, radii, shadows (from `docs/08` §3)
+- [x] 2.2 Measure mobile type sizes from the mobile mocks and add them to tokens
+- [x] 2.3 Self-host Poppins 400/500/600/700 with `next/font/local`
+- [x] 2.4 `styles/globals.css`: reset, base text, links, focus states
+- [x] 2.5 Layout helpers: container (max 1200px since 2026-12-05, narrow 880px), grid, section spacing, the breakpoint (768px since 2026-12-04)
+- [x] 2.6 Icon set as inline SVG components
+- [x] 2.7 Test page at `/dev/tokens` showing all colours, type sizes and buttons (remove before launch)
+
+## Phase 3 — Shared components
+- [x] 3.1 Buttons: primary and secondary, on dark and light
+- [x] 3.2 Header: desktop (logo · 4 nav items · Free Health Check) and mobile (logo · hamburger · Book) — [x] mobile [x] desktop
+- [x] 3.3 Mobile menu (D3)
+- [x] 3.4 Minimal header (for Health Check) — [x] mobile [x] desktop
+- [x] 3.5 Footer (4 columns + bottom bar) — [x] mobile [x] desktop
+- [x] 3.6 Closing CTA band — [x] mobile [x] desktop
+- [x] 3.7 Breadcrumbs — [x] mobile [x] desktop
+- [x] 3.8 Proof bar and client logo strip — [x] mobile [x] desktop
+- [x] 3.9 Cards: service pillar, extension, case study, testimonial — [x] mobile [x] desktop
+- [x] 3.10 FAQ accordion — [x] mobile [x] desktop
+- [x] 3.11 Pricing block — [x] mobile [x] desktop
+- [x] 3.12 Process / "what happens next" steps — [x] mobile [x] desktop
+- [x] 3.13 Site layout: header + page + closing CTA + footer on every page
+
+## Phase 4 — Homepage (`01-homepage`)
+- [x] 4.1 Hero (with the 2-step form, step 1 only for now) — [x] mobile [x] desktop
+- [x] 4.2 Proof & clients — [x] mobile [x] desktop
+- [x] 4.3 What we do — [x] mobile [x] desktop
+- [x] 4.4 Extensions — [x] mobile [x] desktop
+- [x] 4.5 Featured case study — [x] mobile [x] desktop
+- [x] 4.6 Why IWW — [x] mobile [x] desktop
+- [x] 4.7 Testimonial — [x] mobile [x] desktop
+- [x] 4.8 Full-page check against `Homepage — desktop.png` and `Homepage — mobile.png`
+
+## Phase 5 — Lead form (front end only)
+- [x] 5.1 Step 1 fields, validation, "Step 1 of 2", privacy note — [x] mobile [x] desktop
+- [x] 5.2 Step 2 (D1) swaps in place — [x] mobile [x] desktop
+- [x] 5.3 Success state (D2), booking calendar area as a placeholder until 7.17 — [x] mobile [x] desktop
+
+## Phase 6 — Remaining pages
+### 02 Services hub (`/services/`)
+- [x] 6.1 Hero — [x] mobile [x] desktop
+- [x] 6.2 Service areas (desktop + `3 — Service areas (mobile).png`) — [x] mobile [x] desktop
+- [x] 6.3 Why us & proof (desktop + `4 — Why us & proof (mobile).png`) — [x] mobile [x] desktop
+- [x] 6.4 Pricing — [x] mobile [x] desktop
+- [x] 6.5 FAQ — [x] mobile [x] desktop
+- [x] 6.6 Full-page check (desktop + mobile)
+
+### 03 Service pillar (`/services/<slug>/`, ×4)
+- [x] 6.7 Hero (with form) — [x] mobile [x] desktop
+- [x] 6.8 Who it's for — [x] mobile [x] desktop
+- [x] 6.9 What's included — [x] mobile [x] desktop
+- [x] 6.10 Proof — [x] mobile [x] desktop
+- [x] 6.11 Process & pricing — [x] mobile [x] desktop
+- [x] 6.12 FAQ — [x] mobile [x] desktop
+- [x] 6.13 Check all 4 pillars render from content and match the desktop + mobile mocks
+
+### 04 Extensions hub (`/extensions/`)
+- [x] 6.14 Hero — [x] mobile [x] desktop
+- [x] 6.15 All extensions — [x] mobile [x] desktop
+- [x] 6.16 Help me choose — [x] mobile [x] desktop
+- [x] 6.17 Full-page check (desktop + mobile)
+
+### 05 Extension detail (`/extensions/<slug>/`, ×10)
+- [x] 6.18 Hero — [x] mobile [x] desktop
+- [x] 6.19 Problems & fixes — [x] mobile [x] desktop
+- [x] 6.20 See it in action — [x] mobile [x] desktop
+- [x] 6.21 Key features — [x] mobile [x] desktop
+- [x] 6.22 Pricing — [x] mobile [x] desktop
+- [x] 6.23 Reviews — [x] mobile [x] desktop
+- [x] 6.24 FAQ — [x] mobile [x] desktop
+- [x] 6.25 Custom work + related — [x] mobile [x] desktop
+- [x] 6.26 Check all 10 extensions render from content and match the desktop + mobile mocks
+
+### 06 Case studies hub (`/case-studies/`)
+- [x] 6.27 Hero — [x] mobile [x] desktop
+- [x] 6.28 Proof & clients — [x] mobile [x] desktop
+- [x] 6.29 Client stories — [x] mobile [x] desktop
+- [x] 6.30 Full-page check (desktop + mobile)
+
+### 07 Case study detail (`/case-studies/<slug>/`)
+- [x] 6.31 Hero — [x] mobile [x] desktop
+- [x] 6.32 Client & challenge — [x] mobile [x] desktop
+- [x] 6.33 What we built — [x] mobile [x] desktop
+- [x] 6.34 Results — [x] mobile [x] desktop
+- [x] 6.35 Client quote — [x] mobile [x] desktop
+- [x] 6.36 Full-page check (desktop + mobile)
+
+### 08 For Zoho Partners (`/partners/`)
+- [x] 6.37 Hero — [x] mobile [x] desktop
+- [x] 6.38 What we build for partners — [x] mobile [x] desktop
+- [x] 6.39 How engagement works — [x] mobile [x] desktop
+- [x] 6.40 Partner tools — [x] mobile [x] desktop
+- [x] 6.41 Full-page check (desktop + mobile)
+
+### 09 Health Check (`/health-check/`, minimal header)
+- [x] 6.42 Hero (with form) — [x] mobile [x] desktop
+- [x] 6.43 What you get — [x] mobile [x] desktop
+- [x] 6.44 Who it's for — [x] mobile [x] desktop
+- [x] 6.45 What happens next — [x] mobile [x] desktop
+- [x] 6.46 Testimonial — [x] mobile [x] desktop
+- [x] 6.47 FAQ — [x] mobile [x] desktop
+- [x] 6.48 Full-page check (desktop + mobile)
+
+### 10 About (`/about/`)
+- [x] 6.49 Hero — [x] mobile [x] desktop
+- [x] 6.50 Our story — [x] mobile [x] desktop
+- [x] 6.51 Numbers & credentials — [x] mobile [x] desktop
+- [x] 6.52 The team — [x] mobile [x] desktop
+- [x] 6.53 Offices — [x] mobile [x] desktop
+- [x] 6.54 Full-page check (desktop + mobile)
+
+### 11 Contact (`/contact/`)
+- [x] 6.55 Hero (with form) — [x] mobile [x] desktop
+- [x] 6.56 Other ways to reach us — [x] mobile [x] desktop
+- [x] 6.57 What happens next — [x] mobile [x] desktop
+- [x] 6.58 FAQ — [x] mobile [x] desktop
+- [x] 6.59 Full-page check (desktop + mobile)
+
+### 12 404
+- [x] 6.60 Hero — [x] mobile [x] desktop
+- [x] 6.61 Popular pages — [x] mobile [x] desktop
+- [x] 6.62 Full-page check (desktop + mobile)
+
+## Phase 7 — Connect (git, Sanity, Vercel, Zoho)
+- [ ] 7.1 Create the git repository and push to GitHub
+- [ ] 7.2 Create the Sanity project and embed Studio at `/studio`
+- [ ] 7.3 Add the Sanity client, image helper and `.env.local` (project ID, dataset, read token)
+- [ ] 7.4 Shared fields: SEO (title ≤ 60, description ≤ 155, social image), image with required alt text
+- [ ] 7.5 Singletons: Site settings, Facts
+- [ ] 7.6 Repeatable types: `servicePillar`, `extension`, `caseStudy`, `testimonial`, `faq`, `teamMember`, `clientLogo`
+- [ ] 7.7 Page singletons: home, services, extensions, case studies, partners, health check, about, contact
+- [ ] 7.8 Studio sidebar: Pages · Services · Extensions · Case studies · Library · Settings
+- [ ] 7.9 Move the content from `content/` into Sanity; leave unconfirmed facts empty
+- [ ] 7.10 Swap the `content/` imports for Sanity queries; tag them for revalidation; delete `content/`
+- [ ] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page
+- [ ] 7.12 Draft preview with Next.js draft mode
+- [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator)
+- [ ] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works
+- [ ] 7.15 Form hidden fields: `page_url`, `referrer`, `utm_*`, `form_name`, honeypot
+- [ ] 7.16 `/api/lead` route → Zoho CRM web-to-lead (keys in env variables)
+- [ ] 7.17 Zoho Bookings embedded in the success state (D2)
+- [ ] 7.18 Test: a submission arrives in IWW's real sales CRM with all fields
+- [ ] 7.19 SalesIQ chat loaded after page load; doesn't cover the mobile Book button
+
+## Phase 8 — SEO
+- [ ] 8.1 Page metadata from Sanity, with defaults from `docs/08` §7
+- [ ] 8.2 Canonical tags on every page
+- [ ] 8.3 JSON-LD: Organization + LocalBusiness, Service, SoftwareApplication, FAQPage, BreadcrumbList
+- [ ] 8.4 `sitemap.xml`, `robots.txt`, `llms.txt`
+- [ ] 8.5 Check: one H1 per page, logical headings, no "Read more" links, alt text everywhere
+
+## Phase 9 — QA
+- [ ] 9.1 Every page against its desktop and mobile mock at 360, 390, 767, 768, 1024, 1280 and 1440px
+- [ ] 9.2 PageSpeed mobile 90+, LCP < 2.5s on homepage, a pillar and an extension page
+- [ ] 9.3 Accessibility: contrast, focus states, field labels, 44px tap targets, keyboard-only test
+- [ ] 9.4 Form: full submission test on desktop and mobile
+- [ ] 9.5 Staff test: an editor changes a fact and a FAQ in Studio and sees it live
+- [ ] 9.6 Broken link check
+- [ ] 9.7 Remove `/dev/tokens`, `components/PagePlaceholder` and other test pages
+
+## Phase 10 — Launch
+- [ ] 10.1 Decide 3.4 Analytics (`decisions.md`) and add it
+- [ ] 10.2 Decide 4.3 old `/zoho-crm-for-<trade>/` pages and the `backlog.md` must-do items; add all old-URL redirects
+- [ ] 10.3 Fill in or confirm open facts (`docs/08` §11); empty ones stay hidden
+- [ ] 10.4 Point the domain to Vercel; check HTTPS and www / non-www redirect
+- [ ] 10.5 Submit the sitemap in Google Search Console
+- [ ] 10.6 Update `docs/v2/pages-tracker.md` and the workflow doc: step 6 Build done

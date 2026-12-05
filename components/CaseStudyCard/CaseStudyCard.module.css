@@ -1,0 +1,192 @@
+/* Case study card: standard and featured (06-case-studies-hub section 4). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-24);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.logo {
+  height: var(--space-32);
+  width: auto;
+  margin-bottom: var(--space-8);
+}
+
+.label {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--color-indigo);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-ink);
+  font-size: var(--text-card-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.summary {
+  color: var(--color-grey);
+  font-size: var(--text-body);
+}
+
+/* Confirmed result metric, e.g. "60% faster quoting". */
+.result {
+  margin-top: var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-8);
+  color: var(--color-indigo);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-panel);
+}
+
+/* ---------- Spotlight (Services hub): bigger logo and title ---------- */
+.spotlight .logo {
+  height: var(--space-56);
+}
+
+.spotlight .title {
+  font-size: var(--font-size-22);
+  font-weight: var(--font-weight-bold);
+}
+
+.spotlight .link {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- Proof (pillar): smaller logo, semibold title, larger link ---------- */
+.proof .logo {
+  height: var(--space-40);
+}
+
+.proof .title {
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.proof .link {
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Featured ---------- */
+.featured .logo {
+  height: var(--space-40);
+}
+
+.featured .title {
+  font-size: var(--font-size-22);
+}
+
+.featured .result {
+  font-size: var(--font-size-24);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-32);
+  }
+
+  .featured,
+  .spotlight {
+    padding: var(--space-40);
+  }
+
+  .spotlight .content {
+    gap: var(--space-16);
+  }
+
+  .spotlight .logo {
+    height: var(--space-80);
+  }
+
+  .spotlight .title {
+    font-size: var(--font-size-26);
+  }
+
+  .spotlight .link {
+    font-size: var(--font-size-20);
+  }
+
+  /* Case studies hub (full-page mock): larger text on desktop. */
+  .featured .title {
+    font-size: var(--font-size-30);
+  }
+
+  .featured .summary {
+    font-size: var(--font-size-18);
+  }
+
+  .card:not(.spotlight) .label {
+    font-size: var(--font-size-15);
+  }
+
+  .card:not(.spotlight) .link {
+    font-size: var(--font-size-18);
+  }
+
+  .card:not(.spotlight, .featured) .logo {
+    height: var(--space-48);
+  }
+
+  .card:not(.spotlight, .featured) .title {
+    font-size: var(--font-size-24);
+  }
+
+  .proof .eyebrow {
+    font-size: var(--font-size-18);
+  }
+
+  .proof .logo {
+    height: var(--space-48);
+  }
+
+  .proof .title {
+    font-size: var(--font-size-28);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .proof .link {
+    font-size: var(--font-size-22);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* With a screenshot: 55% text / 45% screenshot. */
+  .withShot {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: center;
+    gap: var(--space-40);
+  }
+}

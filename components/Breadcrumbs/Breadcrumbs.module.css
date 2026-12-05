@@ -1,0 +1,46 @@
+/* Breadcrumbs on the navy hero. Light grey; current page in semibold white. */
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-breadcrumb);
+  line-height: var(--line-height-snug);
+}
+
+.center .list {
+  justify-content: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sep {
+  padding-inline: var(--space-8);
+  font-size: 1.25em; /* the › glyph is small in Poppins; match the mock */
+  line-height: 1;
+  color: var(--color-text-on-dark-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target); /* 44px tap area */
+  color: var(--color-text-on-dark-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+}
+
+.current {
+  color: var(--color-text-on-dark);
+  font-weight: var(--font-weight-semibold);
+}

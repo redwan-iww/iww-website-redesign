@@ -1,0 +1,53 @@
+/* Closing CTA band. Sizes measured from the homepage mocks (390px and 1280px). */
+
+.band {
+  background: var(--gradient-navy-top);
+  text-align: center;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* One line on desktop, as in the mock. */
+.heading {
+  max-width: var(--container-max);
+  font-size: var(--text-h2-cta);
+  color: var(--color-text-on-dark);
+}
+
+.text {
+  margin-top: var(--space-16);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-lead);
+}
+
+.button {
+  margin-top: var(--space-32);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-20);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-18);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+@media (min-width: 768px) {
+  .text {
+    font-size: var(--font-size-24);
+  }
+
+  .rating {
+    font-size: var(--font-size-22);
+  }
+}

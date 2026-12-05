@@ -1,0 +1,53 @@
+# IWW Website — Build Decisions
+
+Settle every item here before writing plan.md, steps.md and CLAUDE.md.
+**Status key:** ✅ Decided · 🟡 Suggested (confirm or change) · ⬜ Open · ⏸️ Deferred (build without it; decide before launch)
+
+## 1. Tech & hosting
+
+| Status | #   | Decision                       | Options                                                               | Choice                                                                        |
+| ------ | --- | ------------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ✅     | 1.1 | Site type                      | Plain HTML/CSS · Static generator (Astro / 11ty / Nextjs) · WordPress | Nextjs: shared nav/footer as components; pages pre-built for speed and SEO, refreshed automatically when content is published in the CMS |
+| ✅     | 1.2 | CSS approach                   | Plain CSS with variables · Tailwind                                   | Plain CSS with variables, so design tokens live in one file                   |
+| ✅     | 1.3 | Hosting                        | Netlify · Vercel · Cloudflare Pages · current host                    | Vercel                                                                        |
+| ✅     | 1.4 | Domain & DNS                   | Keep the current domain; cut over at launch                           | Keep current domain                                                           |
+| ✅     | 1.5 | Who edits content after launch | Developer only · Non-technical staff (needs a CMS)                    | Non-technical staff (needs a CMS)                                             |
+| ✅     | 1.6 | Which CMS                      | Sanity · Payload · Storyblok · WordPress (headless)                   | Sanity: hosted (no database to run), easy editor for non-technical staff, free tier fits this site |
+
+## 2. Navigation & wording
+
+| Status | #   | Decision                    | Options                                                                   | Choice                                                                  |
+| ------ | --- | --------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| ✅     | 2.1 | Main nav items              | Services · Extensions · Case Studies · About (+ Industries? + Resources?) | Services · Extensions · Case Studies · About (as in the approved mocks) |
+| ✅     | 2.2 | Nav button wording          | "Book a free consultation" · "Free Health Check"                          | "Free Health Check", to match every other CTA                           |
+| ✅     | 2.3 | Primary CTA across the site | Free Health Check                                                         | Free Health Check                                                       |
+
+## 3. Forms, booking & chat
+
+| Status | #   | Decision                              | Options                                             | Choice                                                  |
+| ------ | --- | ------------------------------------- | --------------------------------------------------- | ------------------------------------------------------- |
+| ✅     | 3.1 | Hero form (2 steps) sends to          | Zoho CRM web-to-lead · Zoho Forms · custom endpoint | Zoho CRM web-to-lead, so leads land straight in the CRM |
+| ✅     | 3.2 | Booking calendar on the success state | Zoho Bookings · Calendly                            | Zoho Bookings, to stay inside Zoho                      |
+| ✅     | 3.3 | Live chat                             | Zoho SalesIQ widget                                 | Zoho SalesIQ                                            |
+| ⏸️     | 3.4 | Analytics                             | GA4 · Zoho PageSense · both                         |                                                         |
+
+## 4. Scope for launch
+
+| Status | #   | Decision                               | Options                                        | Choice                                                                 |
+| ------ | --- | -------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| ✅     | 4.1 | Pages at launch                        | Must-haves 01–12 + D1–D3                       | Must-haves 01–12 + D1–D3                                               |
+| ✅     | 4.2 | Nice-to-haves (13–18, D4–D6)           | Before launch · After launch                   | After launch                                                           |
+| ⏸️     | 4.3 | Live `/zoho-crm-for-<trade>/` pages    | Keep · 301 to the relevant pillar or extension | 301 to the closest service pillar until the Industry template is built |
+| ✅     | 4.4 | Unconfirmed facts (`[[placeholders]]`) | Launch with them hidden · Wait for real values | Each fact is a field in Sanity. Staff fill it in when confirmed; an empty field hides that item on the site. Never publish an invented number |
+
+## 5. Source of truth
+
+- Visual design: approved mocks in `docs/v2/pages/NN-*/` (desktop + mobile PNGs)
+- Brand & copy rules: `docs/08-mock-site-build-instructions.md`, `docs/09-section-by-section-instructions.md`
+- Page list & status: `docs/v2/pages-tracker.md`
+
+## Change log
+
+| Date       | Change                             |
+| ---------- | ---------------------------------- |
+| 2026-12-03 | First draft with suggested choices |

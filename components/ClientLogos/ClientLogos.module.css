@@ -1,0 +1,66 @@
+/* Client logo strip. Logos are already greyscale (mock assets). */
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.label {
+  color: var(--color-grey);
+  font-size: var(--text-body);
+  text-align: center;
+}
+
+/* Mobile: horizontal scroll, bleeding to the screen edges. */
+.scroller {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-40);
+  width: max-content;
+  padding-block: var(--space-8);
+}
+
+.item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+/* Balanced sizes: width = base × ratio^0.4, so wide wordmarks don't dominate and
+   tall marks don't shrink too much (pure equal-area made BERI too heavy). */
+.logo {
+  width: calc(var(--client-logo-base) * pow(var(--ratio), 0.4));
+  height: auto;
+  max-height: var(--client-logo-max-h);
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .label {
+    font-size: var(--font-size-20);
+  }
+
+  .scroller {
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .list {
+    justify-content: space-between;
+    gap: var(--space-24);
+    width: 100%;
+  }
+}

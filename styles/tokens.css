@@ -1,0 +1,239 @@
+/*
+ * IWW design tokens: the only place colours, sizes and spacing are defined.
+ * Sources: approved mocks (docs/v2/pages/ *-prompts.md) first, then docs/08 §3.
+ * Components use these variables only; no hard-coded values.
+ *
+ * Breakpoint: one, at 768px. CSS can't read variables inside media queries,
+ * so always write it as:  @media (min-width: 768px) { … }   (mobile-first)
+ */
+
+:root {
+  /* ---------- Brand colours ---------- */
+  --color-indigo: #383b98;         /* headings on light, links, icons, secondary buttons */
+  --color-coral: #f15a5a;          /* primary buttons only */
+  --color-coral-600: #c93b37;      /* coral behind small white text (AA 5.0:1) */
+  --color-amber: #fdbd5c;          /* tiny accents: stars, button hover. Never text on white */
+  --color-navy: #2c3197;           /* gradient start */
+  --color-ink: #060611;            /* main text on light; footer background */
+  --color-grey: #656565;           /* secondary text on light (AA 5.8:1) */
+  --color-white: #ffffff;
+
+  /* ---------- Surfaces ---------- */
+  --color-surface: #ffffff;        /* page background */
+  --color-surface-alt: #fafafa;    /* alternate light sections */
+  --color-fill: #eeeef2;           /* neutral panels and fills */
+  --color-fill-indigo: #eeeef7;    /* very light indigo fills (icon tiles, highlights) */
+
+  /* ---------- Lines ---------- */
+  --color-border: #ececf2;         /* card borders, dividers, FAQ lines */
+  --color-border-strong: #e5e5ea;  /* inputs and panels that need a firmer edge */
+
+  /* ---------- Text on dark (navy / ink) ---------- */
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: #d4d5e3; /* "light grey" lines under headings (approx. from mocks) */
+  --color-footer-link: #a0a0b0;
+  --color-border-on-dark: rgb(255 255 255 / 0.16); /* dividers on ink / navy */
+
+  /* ---------- Mock only ---------- */
+  --color-placeholder: #fde68a;    /* [[placeholder]] tag; must not appear at launch */
+
+  /* ---------- Gradients ---------- */
+  --gradient-navy: radial-gradient(at 50% 100%, var(--color-navy) 0%, var(--color-ink) 100%); /* hero: bright at bottom centre */
+  --gradient-navy-top: radial-gradient(130% 150% at 50% 0%, var(--color-navy) 0%, var(--color-ink) 100%); /* closing CTA: bright at top centre (mock) */
+
+  /* ---------- Focus ---------- */
+  /* Indigo on light backgrounds (amber on white is only 1.6:1). Dark sections set
+     --focus-color to amber via the .on-dark class (globals.css). */
+  --focus-color: var(--color-indigo);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-poppins, "Poppins"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans-italic: var(--font-poppins-italic, "Poppins"), system-ui, -apple-system, "Segoe UI", sans-serif; /* use with font-style: italic */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Raw scale (from the mocks). Components normally use the role sizes below. */
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;            /* body, buttons */
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;        /* lead lines, card titles */
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-30: 1.875rem;
+  --font-size-32: 2rem;
+  --font-size-34: 2.125rem;
+  --font-size-36: 2.25rem;
+  --font-size-40: 2.5rem;          /* section H2 */
+  --font-size-42: 2.625rem;
+  --font-size-44: 2.75rem;         /* closing CTA H2 */
+  --font-size-48: 3rem;            /* big results */
+  --font-size-56: 3.5rem;          /* hero H1 */
+  --font-size-64: 4rem;            /* big quote mark */
+
+  /*
+   * Role sizes: mobile values here, desktop values in the 768px block below.
+   * Mobile sizes measured from the mobile mocks (step 2.2); desktop from the prompts.
+   */
+  --text-h1-home: var(--font-size-36);    /* homepage hero H1: 36 / 40→52 fluid */
+  --text-h1: var(--font-size-34);         /* other page H1s: 34 / 48 */
+  --text-hero-lead: var(--font-size-16);  /* homepage hero line: 16 / 20 (measured) */
+  --text-h2: var(--font-size-28);         /* section H2: 28 / 42 (prompts say 40; full-page mocks measure ~42) */
+  --text-h2-home: var(--font-size-30);    /* homepage section H2: 30 / 42 (full-page mocks) */
+  --text-lead-home: var(--font-size-18);  /* homepage line under an H2: 18 / 26 (full-page mock) */
+  --text-h2-cta: var(--font-size-30);     /* closing CTA H2: 30 / 44 (full-page mock) */
+  --text-h3: var(--font-size-20);         /* card and item titles: 20 / 20 */
+  --text-result: var(--font-size-32);     /* big case-study result: 32 / 48 */
+  --text-stat: var(--font-size-20);       /* proof-bar numbers: 20 / 22 */
+  --text-lead: var(--font-size-18);       /* line under a heading: 18 / 18 */
+  --text-body: var(--font-size-16);       /* body: 16 / 16 */
+  --text-link: var(--font-size-16);       /* "Learn about … →" links: 16 / 15 */
+  --text-button: var(--font-size-16);     /* buttons: 16 everywhere */
+  --text-small: var(--font-size-14);      /* captions, reassurance lines: 14 / 14 */
+  --text-label: var(--font-size-13);      /* eyebrow labels, stat labels: 13 / 13 */
+  --text-legal: var(--font-size-13);      /* footer bottom line: 13 / 13 */
+  --text-quote: var(--font-size-28);
+  --text-quote-inline: var(--font-size-20); /* quote beside a card (pillar Proof): 20 / 30 */      /* large testimonial quote: 28 / 34 (full-page mock; prompt said 20 / 28) */
+  --text-card-title: var(--font-size-18); /* card titles: 18 / 20 */
+  --text-stat-label: var(--font-size-13);  /* proof-bar labels: 13 / 18 (measured; prompt says 15) */
+  --text-breadcrumb: var(--font-size-15); /* breadcrumbs: 15 / 18 (measured; prompts say 14) */
+
+  --line-height-tight: 1.2;        /* headings */
+  --line-height-snug: 1.4;         /* card titles, short lines */
+  --line-height-body: 1.6;         /* body text */
+
+  --letter-spacing-label: 0.08em;  /* small uppercase labels */
+  --letter-spacing-tight: -0.025em; /* big hero headings (mocks are tightly set) */
+  --letter-spacing-button: 0.02em;
+
+  /* ---------- Spacing ---------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-64: 4rem;
+  --space-72: 4.5rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --space-112: 7rem;
+  --space-128: 8rem;
+
+  /* Section padding (top and bottom). Mobile values; desktop overrides below. */
+  --section-pad: var(--space-72);          /* standard section: 72 mobile / 112 desktop */
+  --section-pad-hero: var(--space-80);     /* hero: 80 / 128 */
+  --section-pad-footer: var(--space-48);   /* footer: 48 / 64 */
+
+  /* ---------- Layout ---------- */
+  --container-max: 75rem;          /* 1200px content width (full-page mocks; the prompts say 1120) */
+  --container-narrow: 55rem;       /* 880px narrow, centred content */
+  /* Client logos: width = base × (width/height)^0.4. Base 64 / 96px. */
+  --client-logo-base: 4rem;
+  --client-logo-max-h: 3.25rem;  /* 52 / 76px */
+  --badge-height: 3rem;          /* partner badge in the proof bar: 48 / 64px */
+  --hero-curve: 2rem;             /* curved hero bottom edge: 32 / 24px (shallow in the desktop mock) */
+  --hero-mark-size: 2rem;         /* triangle mark: 32 / 48px */
+  --plan-card-width: 22.5rem;     /* 360px extension plan cards (mock) */
+  --copy-max: 40rem;              /* 640px readable text column */
+  --quote-max: 50rem;             /* 800px: large quote line length (mock) */
+  --mobile-content-max: 37.5rem;   /* 600px: mobile layout stays centred on tablets (plan §4) */
+  --gutter: var(--space-16);       /* side padding on mobile */
+  --grid-gap: var(--space-16);     /* between cards: 16 / 24 */
+  --grid-gap-wide: var(--space-40);/* between two big columns (text + form): 40 stacked / 64 */
+  --header-height: 4rem;           /* 64px mobile / 80px desktop */
+  --logo-height: 2.5rem;           /* 40px mobile / 44px desktop */
+  --footer-logo-height: 3rem;      /* 48px mobile / 80px desktop (footer mock) */
+  --tap-target: 2.75rem;           /* 44px minimum */
+  /* Desktop header between 768px and ~1100px: shrinks smoothly so it fits at 768px
+     (nav 15→18px, gaps 16→24px, button padding 16→28px). */
+  --nav-font-size: clamp(0.9375rem, 0.25rem + 1.4vw, 1.125rem);
+  --header-gap: clamp(1rem, 3.2vw - 0.5rem, 1.5rem);
+  --header-cta-pad-x: clamp(1rem, 4.7vw - 2rem, 1.75rem);
+  /* Desktop footer, same idea: text 16→18px, headings 18→22px, column gap 16→48px (768→1024px). */
+  --footer-font-size: clamp(1rem, 0.625rem + 0.78vw, 1.125rem);
+  --footer-heading-size: clamp(1.125rem, 0.375rem + 1.5625vw, 1.375rem);
+  --footer-gap: clamp(1rem, 12.5vw - 5rem, 3rem);
+  /* Homepage "What we do" 4 columns: 768 → 1280px. Title 18→22, text 15→17, link 14→16. */
+  --wwd-title: clamp(1.125rem, 0.5625rem + 1.171875vw, 1.5rem);
+  --wwd-text: clamp(0.9375rem, 0.65625rem + 0.5859vw, 1.125rem);
+  --wwd-link: clamp(0.875rem, 0.59375rem + 0.5859vw, 1.0625rem);
+  --color-input-border: #d4d4dc;   /* form fields: a firmer edge than --color-border-strong (hero mock) */
+
+  /* ---------- Shape ---------- */
+  --radius-card: 1rem;             /* 16px */
+  --radius-panel: 0.75rem;         /* 12px */
+  --radius-button: 0.5rem;         /* 8px, buttons and inputs */
+  --radius-tag: 0.3125rem;         /* 5px */
+  --radius-pill: 999px;            /* fully rounded pills, e.g. "Save 16%" */
+  --border-width: 1px;
+  --border-width-strong: 2px;      /* button outlines */
+  --button-min-height: 3rem;       /* 48px */
+  --button-min-height-sm: var(--tap-target); /* 44px, header "Book" */
+  --button-pad-x: var(--space-28);
+  --button-pad-x-sm: var(--space-16);
+  /* Primary button fill. Button text is 16px = "small" text, so the CLAUDE.md rule applies:
+     coral-600 (5.0:1 with white). Plain coral #F15A5A is only 3.6:1 (fails AA). */
+  --button-primary-bg: var(--color-coral-600);
+
+  /* ---------- Shadows (mocks: mostly none; soft when used) ---------- */
+  --shadow-sm: 0 1px 3px rgb(6 6 17 / 0.08);
+  --shadow-md: 0 8px 24px rgb(6 6 17 / 0.12);
+
+  /* ---------- Layers & motion ---------- */
+  --z-header: 100;
+  --z-menu: 200;
+  --transition-fast: 150ms ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-pad: var(--space-112);
+    --section-pad-hero: var(--space-128);
+    --section-pad-footer: var(--space-64);
+    --gutter: var(--space-24);
+    --grid-gap: var(--space-24);
+    --grid-gap-wide: var(--space-64);
+    --header-height: 5rem;
+    --logo-height: 2.75rem;
+    --footer-logo-height: 5rem;
+
+    /* 40px at 768 → 52px from 1280. The prompt says 56px, but the mock fits
+       "around how your business" on one line, which measures as ~52px. */
+    --text-h1-home: clamp(2.5rem, 1.375rem + 2.34375vw, 3.25rem);
+    --text-hero-lead: var(--font-size-20);
+    --text-h1: var(--font-size-48);
+    --text-h2: var(--font-size-42);
+    --text-h2-cta: var(--font-size-44);
+    --text-h2-home: var(--font-size-42);
+    --text-lead-home: var(--font-size-26);
+    --text-result: var(--font-size-48);
+    --text-stat: var(--font-size-22);
+    --text-link: var(--font-size-15);
+    --text-breadcrumb: var(--font-size-18);
+    --text-stat-label: var(--font-size-18);
+    --text-quote: var(--font-size-34);
+    --text-quote-inline: var(--font-size-30);
+    --text-card-title: var(--font-size-20);
+    --client-logo-base: clamp(4.5rem, 9.375vw, 6rem); /* 72px at 768 → 96px from 1024 */
+    --client-logo-max-h: 4.75rem;
+    --badge-height: 4rem;
+    --hero-curve: 1.5rem;
+    --hero-mark-size: 3rem;
+  }
+}

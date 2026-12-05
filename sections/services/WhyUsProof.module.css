@@ -1,0 +1,102 @@
+/* Why businesses choose us: left column first on mobile, then the card. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+.title {
+  text-align: left;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin: var(--space-24) 0 0;
+  padding: 0;
+}
+
+.pointTitle {
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-bold);
+}
+
+.pointText {
+  margin-top: var(--space-4);
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+}
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  margin-top: var(--space-24);
+}
+
+.badge {
+  height: var(--space-40);
+  width: auto;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-button);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-grey);
+  font-size: var(--font-size-14);
+}
+
+.rating strong {
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: center;
+    gap: var(--space-64);
+  }
+
+  .points {
+    gap: var(--space-32);
+    margin-top: var(--space-40);
+  }
+
+  .pointTitle {
+    font-size: var(--font-size-22);
+  }
+
+  .pointText {
+    font-size: var(--font-size-18);
+  }
+
+  .proof {
+    margin-top: var(--space-40);
+  }
+
+  .badge {
+    height: var(--space-48);
+  }
+
+  .rating {
+    padding-left: var(--space-16);
+    border-left: var(--border-width) solid var(--color-border-strong);
+    font-size: var(--font-size-16);
+  }
+
+  .rating strong {
+    font-size: var(--font-size-20);
+  }
+}

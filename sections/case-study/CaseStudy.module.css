@@ -1,0 +1,435 @@
+/* Case study page (07-case-study-detail). Mobile first; desktop from 768px. */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding-block: var(--space-48) calc(var(--space-48) + var(--hero-curve));
+  border-bottom-left-radius: 50% var(--hero-curve);
+  border-bottom-right-radius: 50% var(--hero-curve);
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.mark {
+  position: absolute;
+  top: calc(-1 * var(--space-24));
+  right: var(--gutter);
+  width: var(--hero-mark-size);
+  height: auto;
+}
+
+.logoTile {
+  display: inline-flex;
+  margin-top: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.heroLogo {
+  width: auto;
+  height: var(--space-32);
+}
+
+.heroEyebrow {
+  color: var(--color-amber);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 52rem;
+  text-wrap: pretty;
+  color: var(--color-text-on-dark);
+  font-size: var(--text-h1);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.highlight {
+  color: var(--color-amber);
+}
+
+.heroText {
+  max-width: var(--copy-max);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-18);
+}
+
+/* Mobile: one fact per row. Desktop: one row with thin dividers. */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: var(--space-8) 0 0;
+}
+
+/* Mobile: thin line between facts. */
+.fact + .fact {
+  padding-top: var(--space-16);
+  border-top: var(--border-width) solid var(--color-border-on-dark);
+}
+
+.fact dt {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Shared ---------- */
+.eyebrow {
+  margin-bottom: var(--space-8);
+  color: var(--color-indigo);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.h2 {
+  max-width: 40rem;
+}
+
+.body {
+  max-width: 42.5rem;
+  margin-top: var(--space-20);
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+  line-height: var(--line-height-body);
+}
+
+/* ---------- Client & challenge ---------- */
+.challengeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+.glance {
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-alt);
+}
+
+.glanceTitle {
+  margin-bottom: var(--space-16);
+  color: var(--color-ink);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.glanceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+.glanceList dt {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.glanceList dd {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-16);
+}
+
+/* ---------- What we built ---------- */
+.solutionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+  margin-top: var(--space-32);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: var(--space-28) minmax(0, 1fr);
+  grid-template-areas:
+    "icon title"
+    "icon text";
+  column-gap: var(--space-20);
+  row-gap: var(--space-4);
+}
+
+.itemIcon {
+  grid-area: icon;
+  color: var(--color-indigo);
+}
+
+.itemTitle {
+  grid-area: title;
+  color: var(--color-ink);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.itemText {
+  grid-area: text;
+  color: var(--color-grey);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-snug);
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.tech {
+  margin-top: var(--space-40);
+}
+
+.techLabel {
+  margin-bottom: var(--space-12);
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-14);
+}
+
+/* ---------- Results ---------- */
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-block: var(--space-20);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.result:last-child {
+  border-bottom: 0;
+}
+
+.metric {
+  color: var(--color-ink);
+  font-size: var(--font-size-26);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* ---------- Quote + back link ---------- */
+.quoteInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-80) calc(var(--space-64) + var(--hero-curve));
+  }
+
+  .mark {
+    top: calc(-1 * var(--space-40));
+  }
+
+  .heroEyebrow,
+  .eyebrow {
+    font-size: var(--font-size-16);
+  }
+
+  .heroText {
+    font-size: var(--font-size-22);
+  }
+
+  .fact dt {
+    font-size: var(--font-size-15);
+  }
+
+  .fact dd {
+    font-size: var(--font-size-18);
+  }
+
+  .heroLogo {
+    height: var(--space-40);
+  }
+
+  .glanceTitle {
+    font-size: var(--font-size-22);
+  }
+
+  .glanceList dt {
+    font-size: var(--font-size-14);
+  }
+
+  .glanceList dd {
+    font-size: var(--font-size-18);
+  }
+
+  .techLabel {
+    font-size: var(--font-size-16);
+  }
+
+  .pills li {
+    font-size: var(--font-size-16);
+  }
+
+  .facts {
+    flex-direction: row;
+    gap: 0;
+    margin-top: var(--space-16);
+  }
+
+  .fact,
+  .fact + .fact {
+    padding: 0 var(--space-32);
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-border-on-dark);
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .challengeGrid {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-64);
+  }
+
+  /* Desktop: panel on the left. */
+  .glance {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+    padding: var(--space-32);
+  }
+
+  .challenge {
+    grid-column: 2;
+  }
+
+  .body {
+    font-size: var(--font-size-20);
+  }
+
+  .solutionGrid {
+    margin-top: var(--space-48);
+  }
+
+  .withShot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-64);
+  }
+
+  .items {
+    gap: var(--space-32);
+  }
+
+  .itemTitle {
+    font-size: var(--font-size-22);
+  }
+
+  .itemText {
+    font-size: var(--font-size-18);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-16);
+    margin-top: var(--space-48);
+  }
+
+  .techLabel {
+    margin-bottom: 0;
+  }
+
+  .results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-56);
+  }
+
+  .result {
+    padding: 0 var(--space-24);
+    border-bottom: 0;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+
+  .result:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .metric {
+    font-size: var(--font-size-32);
+  }
+
+  .back {
+    font-size: var(--font-size-20);
+  }
+}

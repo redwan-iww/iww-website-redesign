@@ -1,0 +1,40 @@
+------------What makes our company different from competitors?
+
+Real engineering, not templates. We build custom solutions and our own software products.
+Proven products: 7+ published Zoho Marketplace extensions, 500+ active installs and a 5.0 rating.
+Certified Zoho Partner with a headquarters in Australia and our own engineering team in Bangladesh. Clients get Australian-standard service at a lower cost.
+Services for other partners: we build tools and do development work for Zoho partners, which most consultancies don't offer.
+
+
+-------------------------------------
+
+
+------------Is our current website supporting our business goals?
+-There's no form at the top of the page and no "Book" button that stays in the menu as visitors scroll.
+-There's little proof we deliver results. We have no case studies or measured outcomes, the stats show "0+", and the same testimonials appear twice.
+-There are no pages for specific industries or for partners, and no content about consulting expertise.
+-Competitors like Zenatta are stronger on awards and credentials, case studies, and their AI and Zoho story.
+
+
+------------------------------------
+
+
+a first-time visitor can tell we're a Zoho CRM partner. But the homepage lists everything at once instead of steering visitors to book a consultation.
+
+The biggest problems:
+
+- Trust:
+    # The stats show "0+"
+    # The same testimonials appear twice
+    # Image labels like "extension_img_1" show up as visible text
+    # The extension count doesn't match: the hero says 7+ but the Extensions section lists 10
+- Services: 12 cards that all look equally important, each with a generic one-line description. I suggest grouping them into 4 pillars, each with its own page.
+- Calls to action: the only one is "Get a Free Zoho Consultation" at the top, with no form behind it. Nothing further down the page asks the visitor to act.
+- Missing sections: case studies, industries, an offer for Zoho partners, pricing or engagement models, the team, an FAQ, and what the "AI-Powered" tag actually means.
+- Hard to find: results we've delivered, cost, project timelines, how to get support, and contact details beyond an email address.
+
+
+------------------------------------
+
+
+- need a consultation form or booking link at the top of the page.

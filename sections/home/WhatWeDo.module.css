@@ -1,0 +1,40 @@
+/* What we do: centred head, then 4 plain items (stacked on mobile, 4 columns on desktop). */
+
+.head {
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-40);
+  text-align: center;
+}
+
+.head h2 {
+  font-size: var(--text-h2-home);
+}
+
+/* Near-black in the mock (the prompt said grey). */
+.text {
+  margin-top: var(--space-12);
+  color: var(--color-ink);
+  font-size: var(--text-lead-home);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+@media (min-width: 768px) {
+  .head {
+    margin-bottom: var(--space-96);
+  }
+
+  .text {
+    margin-top: var(--space-20);
+  }
+
+  .items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--space-24);
+    row-gap: 0;
+  }
+}

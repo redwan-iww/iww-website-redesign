@@ -1,0 +1,126 @@
+/* Homepage hero. Mobile first; desktop from 768px. */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-48) calc(var(--space-24) + var(--hero-curve));
+  /* Gentle curved bottom edge into the white section below. */
+  border-bottom-left-radius: 50% var(--hero-curve);
+  border-bottom-right-radius: 50% var(--hero-curve);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "copy"
+    "form"
+    "reassure"
+    "link";
+}
+
+.mark {
+  position: absolute;
+  top: calc(-1 * var(--space-16));
+  right: var(--gutter);
+  width: var(--hero-mark-size);
+  height: auto;
+}
+
+.copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-32);
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--text-h1-home);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: pretty;
+}
+
+.highlight {
+  display: block;
+  color: var(--color-amber);
+}
+
+/* Near-white in the mock. */
+.text {
+  color: var(--color-text-on-dark);
+  font-size: var(--text-hero-lead);
+}
+
+.form {
+  grid-area: form;
+  margin-top: var(--space-32);
+}
+
+.reassurance {
+  grid-area: reassure;
+  margin-top: var(--space-24);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.link {
+  grid-area: link;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-4);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--section-pad-hero) calc(var(--space-96) + var(--hero-curve));
+  }
+
+  /* 60 / 40, left column centred against the form. */
+  .grid {
+    /* ~64 / 36 as in the mock; the form never gets narrower than 320px (tablets). */
+    grid-template-columns: minmax(0, 65fr) minmax(min(20rem, 45%), 35fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      ". form"
+      "copy form"
+      "link form"
+      "reassure form"
+      ". form";
+    column-gap: var(--space-40);
+  }
+
+  .mark {
+    top: calc(-1 * var(--space-64));
+  }
+
+  .copy {
+    gap: var(--space-24);
+    padding-top: 0;
+  }
+
+  .form {
+    margin-top: 0;
+    padding-top: var(--space-40);
+  }
+
+  .link {
+    justify-self: start;
+    margin-top: var(--space-64);
+    font-size: var(--font-size-24);
+  }
+
+  .reassurance {
+    margin-top: var(--space-4);
+    font-size: var(--font-size-18);
+    text-align: left;
+  }
+}

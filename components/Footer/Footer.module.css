@@ -1,0 +1,242 @@
+/* Footer: mock 01-homepage section 9. Mobile first; desktop from 768px.
+   Text is near-white as in the mock PNG (the prompt's #A0A0B0 link grey is not used). */
+
+.footer {
+  padding-block: var(--section-pad-footer); /* 48 mobile / 64 desktop */
+  background: var(--color-ink);
+  color: var(--color-text-on-dark);
+  font-size: var(--text-body);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+/* ---------- Brand block ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.logoLink {
+  display: inline-flex;
+}
+
+.logo {
+  height: var(--footer-logo-height);
+  width: auto;
+}
+
+/* Rounded corners clip the asset's tinted corners (no border on the dark footer, as in the mock). */
+.badge {
+  height: var(--space-40);
+  width: auto;
+  border-radius: var(--radius-button);
+}
+
+/* ---------- Link columns ---------- */
+.heading {
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+/* Email can break after "@" in narrow columns. */
+.email {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.link:hover {
+  color: var(--color-amber);
+  text-decoration: none;
+}
+
+/* Mobile: collapsible rows with a divider, "+" / "−" on the right. */
+.desktopColumn {
+  display: none;
+}
+
+.mobileColumn {
+  border-bottom: var(--border-width) solid var(--color-border-on-dark);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-56);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobileColumn .links {
+  padding-bottom: var(--space-16);
+}
+
+.minus,
+.mobileColumn[open] .plus {
+  display: none;
+}
+
+.mobileColumn[open] .minus {
+  display: block;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--tap-target);
+}
+
+.contactIcon {
+  flex-shrink: 0;
+}
+
+.social {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  color: var(--color-text-on-dark);
+}
+
+.socialLink:hover {
+  color: var(--color-amber);
+}
+
+/* ---------- Bottom line ---------- */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-8);
+  font-size: var(--text-small);
+}
+
+.bottomItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .grid {
+    display: grid;
+    /* Spread as in the full-page mock: brand · Services · Company · Contact. */
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, 1.5fr);
+    column-gap: var(--footer-gap);
+    row-gap: var(--space-48);
+  }
+
+  .brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Desktop sizes measured from the 1280px homepage mock. */
+  .footer {
+    font-size: var(--footer-font-size);
+  }
+
+  .heading {
+    font-size: var(--footer-heading-size);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .badge {
+    height: auto;
+    max-height: var(--space-56);
+    max-width: 100%;
+  }
+
+  .socialLink svg {
+    width: var(--space-40);
+    height: var(--space-40);
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: var(--footer-gap);
+  }
+
+  .desktopColumn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .mobileColumn {
+    display: none;
+  }
+
+  .links {
+    gap: 0;
+  }
+
+  .link {
+    min-height: var(--space-40);
+  }
+
+  .contactItem {
+    align-items: flex-start;
+  }
+
+  .contactIcon {
+    width: var(--space-24);
+    height: var(--space-24);
+    margin-top: var(--space-4);
+  }
+
+  .bottom {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    font-size: var(--font-size-16);
+  }
+}

@@ -1,0 +1,86 @@
+/* Buttons: docs/08 §3 Components + approved mocks. Tokens only. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--button-min-height);
+  padding: var(--space-12) var(--button-pad-x);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-button);
+  font-family: var(--font-sans);
+  font-size: var(--text-button);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+/* Primary: coral fill, white text. Hover: amber + indigo text (current brand behaviour). */
+.primary {
+  background: var(--button-primary-bg);
+  border-color: var(--button-primary-bg);
+  color: var(--color-white);
+}
+
+.primary:hover {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-indigo);
+}
+
+/* Secondary on light: indigo outline. Hover: indigo fill, white text. */
+.secondary.light {
+  background: transparent;
+  border-color: var(--color-indigo);
+  color: var(--color-indigo);
+}
+
+.secondary.light:hover {
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+
+/* Secondary on dark: white outline. Hover: white fill, ink text. */
+.secondary.dark {
+  background: transparent;
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.secondary.dark:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* Small (header "Book"): still a 44px tap target. */
+.sm {
+  min-height: var(--button-min-height-sm);
+  padding-inline: var(--button-pad-x-sm);
+}
+
+.full {
+  width: 100%;
+}
+
+.fullMobile {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .fullMobile {
+    width: auto;
+  }
+}

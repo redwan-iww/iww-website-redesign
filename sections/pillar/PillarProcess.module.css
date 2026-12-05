@@ -1,0 +1,15 @@
+/* Pricing line under the timeline. */
+
+.pricing {
+  margin-top: var(--space-48);
+  color: var(--color-grey);
+  font-size: var(--font-size-18);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pricing {
+    margin-top: var(--space-64);
+    font-size: var(--font-size-22);
+  }
+}

@@ -1,0 +1,16 @@
+/* Proof & clients: white, padding 56 mobile / 72 desktop (prompt), 48px between rows. */
+
+.section {
+  padding-block: var(--space-56);
+  background: var(--color-surface);
+}
+
+.logos {
+  margin-top: var(--space-48);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-72);
+  }
+}

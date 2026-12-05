@@ -1,0 +1,259 @@
+/* About page. Mobile first; desktop from 768px. */
+
+.eyebrow {
+  margin-bottom: var(--space-8);
+  color: var(--color-indigo);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.h2 {
+  max-width: 40rem;
+}
+
+.body {
+  margin-top: var(--space-20);
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+  line-height: var(--line-height-body);
+}
+
+/* ---------- Story ---------- */
+.storyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-48);
+}
+
+.beliefs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin: var(--space-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.belief {
+  position: relative;
+  padding-left: var(--space-24);
+}
+
+/* Small indigo dot, centred on the title's first line. */
+.belief::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5lh - var(--space-4));
+  left: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  background: var(--color-indigo);
+}
+
+.beliefTitle {
+  color: var(--color-ink);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.beliefText {
+  margin-top: var(--space-4);
+  color: var(--color-grey);
+  font-size: var(--font-size-16);
+}
+
+/* ---------- Numbers ---------- */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  text-align: center;
+}
+
+.number:nth-child(even) {
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+.number:nth-child(n + 3) {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.number dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-size-30);
+  font-weight: var(--font-weight-bold);
+}
+
+.number dt {
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+.creds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-40);
+}
+
+.badge {
+  width: auto;
+  height: var(--space-40);
+}
+
+.certs {
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+}
+
+.certsLabel {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+/* ---------- Offices ---------- */
+.officesTitle {
+  margin-bottom: var(--space-32);
+}
+
+.offices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-20);
+  border-radius: var(--radius-card);
+}
+
+.officeName {
+  color: var(--color-ink);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.officeRole {
+  margin-top: var(--space-4);
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  color: var(--color-grey);
+  font-size: var(--font-size-16);
+}
+
+.pin {
+  flex-shrink: 0;
+  margin-top: 0.15em;
+  color: var(--color-indigo);
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: var(--font-size-16);
+  }
+
+  .body {
+    font-size: var(--font-size-20);
+  }
+
+  .storyGrid {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: var(--space-80);
+  }
+
+  .beliefs {
+    gap: var(--space-28);
+  }
+
+  .beliefTitle {
+    font-size: var(--font-size-22);
+  }
+
+  .beliefText {
+    font-size: var(--font-size-18);
+  }
+
+  /* One row; thin lines between columns. */
+  .numbers {
+    grid-template-columns: repeat(var(--cols), minmax(0, 12rem));
+    justify-content: center;
+  }
+
+  .number,
+  .number:nth-child(n) {
+    padding: var(--space-8) var(--space-32);
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+
+  .number:first-child {
+    border-left: 0;
+  }
+
+  .number dd {
+    font-size: var(--font-size-40);
+  }
+
+  .number dt {
+    font-size: var(--font-size-17);
+  }
+
+  .badge {
+    height: var(--space-64);
+  }
+
+  .creds {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-32);
+    margin-top: var(--space-56);
+  }
+
+  .officesTitle {
+    margin-bottom: var(--space-48);
+  }
+
+  .offices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-32);
+  }
+
+  .officeName {
+    font-size: var(--font-size-24);
+  }
+
+  .officeRole {
+    font-size: var(--font-size-17);
+  }
+
+  .address {
+    font-size: var(--font-size-18);
+  }
+}

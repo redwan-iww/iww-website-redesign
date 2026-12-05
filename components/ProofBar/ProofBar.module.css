@@ -1,0 +1,63 @@
+/* Proof bar. Sizes measured from the homepage mocks. */
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  row-gap: var(--space-24);
+  column-gap: var(--space-16);
+  text-align: center;
+}
+
+.badgeItem {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.ratingItem {
+  grid-column: 1 / -1;
+}
+
+/* Clean pill edge: light border + rounded corners (clips the asset's tinted corners). */
+.badge {
+  border: var(--border-width) solid var(--color-border-strong);
+  height: var(--badge-height);
+  width: auto;
+  border-radius: var(--radius-button);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--text-stat);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+.label {
+  color: var(--color-grey);
+  font-size: var(--text-stat-label);
+  line-height: var(--line-height-snug);
+}
+
+@media (min-width: 768px) {
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    column-gap: var(--space-32);
+  }
+}

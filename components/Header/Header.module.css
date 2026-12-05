@@ -1,0 +1,91 @@
+/* Header: mock 01-homepage section 1. Mobile first; desktop from 768px. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: var(--header-height); /* 64 mobile / 80 desktop */
+}
+
+.logoLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  /* keep a 44px tap area around the logo */
+  min-height: var(--tap-target);
+  align-items: center;
+}
+
+.logo {
+  height: var(--logo-height);
+  width: auto;
+}
+
+/* ---------- Mobile ---------- */
+.nav,
+.desktopCta {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  /* Nav fills the space between logo and button, items spread evenly (as in the mock). */
+  .nav {
+    display: block;
+    flex: 1;
+  }
+
+  .bar {
+    gap: var(--header-gap);
+  }
+
+  .navList {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: var(--header-gap);
+  }
+
+  .navLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    color: var(--color-ink);
+    /* Mock PNG shows ~18px semibold (the prompt said 15px / 500); the PNG wins.
+       Fluid 15→18px so the bar fits from 768px. */
+    font-size: var(--nav-font-size);
+    white-space: nowrap;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .navLink:hover {
+    color: var(--color-indigo);
+    text-decoration: none;
+  }
+
+
+  .desktopCta {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding-inline: var(--header-cta-pad-x);
+    white-space: nowrap;
+  }
+
+  .mobileCta {
+    display: none;
+  }
+}

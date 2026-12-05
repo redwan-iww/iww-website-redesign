@@ -1,0 +1,178 @@
+/* Storage comparison: table (desktop), mini-cards (mobile). */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-24);
+  text-align: center;
+}
+
+.lead {
+  color: var(--color-grey);
+  font-size: var(--font-size-18);
+}
+
+.icon {
+  width: var(--space-40);
+  height: var(--space-40);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.card .link {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-16);
+}
+
+/* ---------- Mobile cards ---------- */
+.cards {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-12) var(--space-16) var(--space-4);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  margin-bottom: var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-12);
+  padding-block: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-snug);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row dt {
+  color: var(--color-ink);
+}
+
+.row dd {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.custom {
+  margin-top: var(--space-24);
+  color: var(--color-grey);
+  font-size: var(--font-size-17);
+  text-align: center;
+}
+
+.custom a {
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+/* ---------- Desktop table ---------- */
+@media (min-width: 768px) {
+  .head {
+    gap: var(--space-12);
+    margin-bottom: var(--space-56);
+  }
+
+  .lead {
+    font-size: var(--font-size-22);
+  }
+
+  .panel {
+    overflow-x: auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-18);
+    text-align: center;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-16) var(--space-20);
+    vertical-align: middle;
+  }
+
+  .table tbody tr {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .table td {
+    color: var(--color-ink);
+  }
+
+  .product {
+    width: 20%;
+    padding-top: var(--space-20);
+    color: var(--color-ink);
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .product .icon {
+    display: flex;
+    width: var(--space-64);
+    height: var(--space-64);
+    margin: 0 auto var(--space-8);
+  }
+
+  .rowLabel {
+    color: var(--color-ink);
+    font-weight: var(--font-weight-regular);
+    text-align: left;
+  }
+
+  .link {
+    font-size: var(--font-size-18);
+  }
+
+  .custom {
+    margin-top: var(--space-56);
+    font-size: var(--font-size-20);
+  }
+}

@@ -1,0 +1,309 @@
+/* Extension card: homepage (simple) and Extensions hub / related (full). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* 48px icon box; initials tile = very light indigo, 12px radius. */
+.iconBox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-48);
+  height: var(--space-48);
+}
+
+.iconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.initials {
+  border-radius: var(--radius-panel);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-semibold);
+}
+
+.name {
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.summary {
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-indigo);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Simple (homepage) ----------
+   Mobile: a row (icon left, text right), as in the mobile mock.
+   Desktop: icon on top (see the media query below). */
+.simple {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-20);
+  row-gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-20);
+}
+
+.simple .iconBox {
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: var(--space-64);
+  height: var(--space-64);
+}
+
+.simple .name {
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-bold);
+}
+
+.simple .summary {
+  color: var(--color-grey);
+  font-size: var(--font-size-14);
+}
+
+.simple .link {
+  min-height: var(--space-32);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Full (hub) ----------
+   Mobile: icon in a left column, everything else beside it (mobile mock).
+   Desktop: icon beside the name, line and footer full width (desktop mock). */
+.full {
+  display: grid;
+  grid-template-columns: var(--space-48) minmax(0, 1fr);
+  grid-template-areas:
+    "icon name"
+    "icon summary"
+    "icon foot";
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-16);
+  row-gap: var(--space-4);
+  padding: var(--space-12) var(--space-16);
+}
+
+.full .iconBox {
+  grid-area: icon;
+}
+
+.full .name {
+  grid-area: name;
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+}
+
+.full .summary {
+  grid-area: summary;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-snug);
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+  padding-top: var(--space-4);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--color-ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 44px tap target, but only ~28px of visible space (dense mobile card). */
+.full .link {
+  align-self: flex-start;
+  margin-block: calc(-1 * var(--space-8));
+  font-size: var(--font-size-13);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.star {
+  color: var(--color-amber);
+}
+
+/* Small grey "Coming soon" tag. */
+.soon {
+  align-self: flex-start;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-tag);
+  background: var(--color-fill);
+  color: var(--color-ink);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+}
+
+/* "Notify me": email field + indigo text button on one row. */
+.notify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  margin-top: var(--space-8);
+}
+
+.notifyInput {
+  flex: 1 1 8rem;
+  min-width: 0;
+  min-height: var(--tap-target);
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-16); /* 16px so iOS doesn't zoom */
+}
+
+.notifyInput::placeholder {
+  color: var(--color-grey);
+}
+
+.notifyInput[aria-invalid="true"] {
+  border-color: var(--color-coral-600);
+}
+
+.notifyButton {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-indigo);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+}
+
+.notifyError {
+  flex-basis: 100%;
+  color: var(--color-coral-600);
+  font-size: var(--font-size-13);
+}
+
+.notifyDone {
+  margin-top: var(--space-8);
+  color: var(--color-indigo);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 768px) {
+  .simple {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-32);
+  }
+
+  .simple .iconBox {
+    align-self: flex-start;
+    width: var(--space-64);
+    height: var(--space-64);
+    margin-bottom: var(--space-12);
+  }
+
+  .simple .name {
+    font-size: var(--font-size-24);
+  }
+
+  .simple .summary {
+    font-size: var(--font-size-20);
+  }
+
+  .simple .link {
+    margin-top: auto;
+    min-height: var(--tap-target);
+    font-size: var(--font-size-20);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Desktop hub card: icon beside the name; line and footer full width. */
+  .full {
+    grid-template-columns: var(--space-56) minmax(0, 1fr);
+    grid-template-areas:
+      "icon name"
+      "summary summary"
+      "foot foot";
+    row-gap: var(--space-12);
+    padding: var(--space-20);
+  }
+
+  .full .iconBox {
+    width: var(--space-56);
+    height: var(--space-56);
+    align-self: center;
+  }
+
+  .full .name {
+    font-size: var(--font-size-17);
+  }
+
+  .full .initials {
+    font-size: var(--font-size-22);
+  }
+
+  .full .summary {
+    font-size: var(--font-size-16);
+  }
+
+  .meta {
+    font-size: var(--font-size-16);
+  }
+
+  .full .link {
+    margin-block: 0;
+    font-size: var(--font-size-16);
+  }
+
+  .full .summary {
+    line-height: var(--line-height-body);
+  }
+
+  /* Related extensions (extension page): icon above the name. */
+  .related {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "icon"
+      "name"
+      "summary"
+      "foot";
+    grid-template-rows: auto auto auto 1fr;
+    padding: var(--space-24);
+  }
+
+  .related .iconBox {
+    align-self: start;
+    width: var(--space-48);
+    height: var(--space-48);
+    margin-bottom: var(--space-8);
+  }
+}

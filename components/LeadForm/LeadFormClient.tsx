@@ -1,0 +1,269 @@
+"use client";
+
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/Button/Button";
+import { Icon } from "@/components/Icon/Icon";
+import type { LeadFormContent } from "@/content/types";
+import { BookingCalendar } from "./BookingCalendar";
+import s from "./LeadForm.module.css";
+
+type Props = {
+  id: string;
+  content: LeadFormContent;
+  title: string;
+  step1Note?: string;
+  /** Preset "What do you need?" answer; the field then shows its label above it. */
+  need?: string;
+  /** Step 1 uses the denser card (same as step 2), with a 24px title. */
+  compact?: boolean;
+  successFallback: string;
+};
+
+type Values = {
+  name: string;
+  email: string;
+  need: string;
+  company: string;
+  zoho: string;
+  teamSize: string;
+  timeline: string;
+  budget: string;
+  message: string;
+};
+type FieldName = keyof Values;
+
+// "?need=partner" in the page URL presets "What do you need?" (read on the client only).
+const noSubscribe = () => () => {};
+const readNeedParam = () => new URLSearchParams(window.location.search).get("need") ?? "";
+type Errors = Partial<Record<FieldName, string>>;
+
+const EMPTY: Values = { name: "", email: "", need: "", company: "", zoho: "", teamSize: "", timeline: "", budget: "", message: "" };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Interactive 2-step lead form. The card swaps its contents in place:
+ * step 1 (name, email, need) → step 2 / D1 (company, Zoho use, team size, timeline,
+ * budget, message) → success / D2 (thank you + booking). "Back" keeps the values.
+ * Front end only: nothing is sent until phase 7.
+ */
+export function LeadFormClient({ id, content: c, title, step1Note, need, compact, successFallback }: Props) {
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [chosen, setValues] = useState<Values>({ ...EMPTY, need: need ?? "" });
+  const needParam = useSyncExternalStore(noSubscribe, readNeedParam, () => "");
+  const urlNeed = c.needPresets[needParam];
+  // A preset from the URL fills the field until the visitor picks something else.
+  const values: Values = { ...chosen, need: chosen.need || urlNeed || "" };
+  const [errors, setErrors] = useState<Errors>({});
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+
+  // When the card swaps to another step, move focus to its heading (screen readers announce it).
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [step]);
+
+  const set = (field: FieldName) => (value: string) => {
+    setValues((v) => ({ ...v, [field]: value }));
+    if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
+  };
+
+  function validate(fields: FieldName[]): Errors {
+    const e: Errors = {};
+    for (const f of fields) {
+      const v = values[f].trim();
+      if (f === "email") {
+        if (!EMAIL.test(v)) e.email = c.errors.email;
+      } else if (!v) {
+        e[f] = c.errors[f as keyof LeadFormContent["errors"]];
+      }
+    }
+    return e;
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>, fields: FieldName[], next: 2 | 3) {
+    event.preventDefault();
+    const e = validate(fields);
+    setErrors(e);
+    const firstInvalid = fields.find((f) => e[f]);
+    if (firstInvalid) {
+      document.getElementById(`${id}-${firstInvalid}`)?.focus();
+      return;
+    }
+    setStep(next);
+  }
+
+  const stepLabel = (n: number) => c.stepLabel.replace("{n}", String(n));
+
+  // Field helpers -------------------------------------------------------------
+  const errorId = (f: FieldName) => `${id}-${f}-error`;
+  const fieldProps = (f: FieldName) => ({
+    id: `${id}-${f}`,
+    name: f,
+    value: values[f],
+    "aria-invalid": errors[f] ? true : undefined,
+    "aria-describedby": errors[f] ? errorId(f) : undefined,
+  });
+  const errorText = (f: FieldName) =>
+    errors[f] ? (
+      <p id={errorId(f)} className={s.error}>
+        {errors[f]}
+      </p>
+    ) : null;
+
+  const textField = (f: FieldName, label: string, type = "text", autoComplete?: string) => (
+    <div className={s.field}>
+      <label htmlFor={`${id}-${f}`} className="visually-hidden">
+        {label}
+      </label>
+      <input
+        {...fieldProps(f)}
+        type={type}
+        autoComplete={autoComplete}
+        inputMode={type === "email" ? "email" : undefined}
+        placeholder={label}
+        className={s.input}
+        onChange={(e) => set(f)(e.target.value)}
+      />
+      {errorText(f)}
+    </div>
+  );
+
+  const selectField = (f: FieldName, label: string, options: string[], showLabel = false) => (
+    <div className={s.field}>
+      <label htmlFor={`${id}-${f}`} className={showLabel ? s.label : "visually-hidden"}>
+        {label}
+      </label>
+      <div className={s.selectWrap}>
+        <select {...fieldProps(f)} className={`${s.input} ${s.select}`} onChange={(e) => set(f)(e.target.value)}>
+          <option value="" disabled>
+            {label}
+          </option>
+          {options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevron-down" size={20} className={s.chevron} />
+      </div>
+      {errorText(f)}
+    </div>
+  );
+
+  // Step 1 ------------------------------------------------------------------
+  if (step === 1) {
+    return (
+      <div id={id} className={compact ? `${s.card} ${s.compact} ${s.compactStart}` : s.card}>
+        <div className={s.topRow}>
+          <span />
+          <span className={s.stepLabel}>{stepLabel(1)}</span>
+        </div>
+        <h2 ref={headingRef} tabIndex={-1} className={s.title}>
+          {title}
+        </h2>
+        <form className={s.form} noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
+          {textField("name", c.nameLabel, "text", "name")}
+          {textField("email", c.emailLabel, "email", "email")}
+          {selectField("need", c.needLabel, c.needOptions, Boolean(need || urlNeed))}
+          <Button type="submit" fullWidth="always" className={s.submit}>
+            {c.continueLabel}
+          </Button>
+          {step1Note && <p className={s.note}>{step1Note}</p>}
+        </form>
+      </div>
+    );
+  }
+
+  // Step 2 (D1) ---------------------------------------------------------------
+  if (step === 2) {
+    return (
+      <div id={id} className={`${s.card} ${s.compact}`}>
+        <div className={s.topRow}>
+          <button type="button" className={s.back} onClick={() => setStep(1)}>
+            <span aria-hidden="true">←</span> {c.backLabel}
+          </button>
+          <span className={s.stepLabel}>{stepLabel(2)}</span>
+        </div>
+        <h2 ref={headingRef} tabIndex={-1} className={s.title}>
+          {c.step2Title}
+        </h2>
+        <form
+          className={s.form}
+          noValidate
+          onSubmit={(e) => submit(e, ["company", "zoho", "teamSize", "timeline"], 3)}
+        >
+          {textField("company", c.companyLabel, "text", "organization")}
+
+          <fieldset
+            className={s.pills}
+            aria-invalid={errors.zoho ? true : undefined}
+            aria-describedby={errors.zoho ? errorId("zoho") : undefined}
+          >
+            <legend className={s.legend}>{c.zohoLabel}</legend>
+            <div className={s.pillRow}>
+              {c.zohoOptions.map((o, i) => (
+                <label key={o} className={s.pill}>
+                  <input
+                    type="radio"
+                    name={`${id}-zoho`}
+                    id={i === 0 ? `${id}-zoho` : undefined}
+                    value={o}
+                    checked={values.zoho === o}
+                    onChange={() => set("zoho")(o)}
+                  />
+                  <span>{o}</span>
+                </label>
+              ))}
+            </div>
+            {errorText("zoho")}
+          </fieldset>
+
+          <div className={s.pair}>
+            {selectField("teamSize", c.teamSizeLabel, c.teamSizeOptions)}
+            {selectField("timeline", c.timelineLabel, c.timelineOptions)}
+          </div>
+
+          {c.budgetOptions.length > 0 && selectField("budget", c.budgetLabel, c.budgetOptions)}
+
+          <div className={s.field}>
+            <label htmlFor={`${id}-message`} className="visually-hidden">
+              {c.messageLabel}
+            </label>
+            <textarea
+              {...fieldProps("message")}
+              rows={3}
+              placeholder={c.messageLabel}
+              className={`${s.input} ${s.textarea}`}
+              onChange={(e) => set("message")(e.target.value)}
+            />
+          </div>
+
+          <Button type="submit" fullWidth="always" className={s.submit}>
+            {c.submitLabel}
+          </Button>
+          <p className={s.note}>{c.privacyNote}</p>
+        </form>
+      </div>
+    );
+  }
+
+  // Success + booking (D2) ----------------------------------------------------
+  return (
+    <div id={id} className={`${s.card} ${s.compact}`}>
+      <div className={s.successHead}>
+        <span className={s.tick} aria-hidden="true">
+          <Icon name="check" size={16} />
+        </span>
+        <h2 ref={headingRef} tabIndex={-1} className={s.title}>
+          {c.success.title}
+        </h2>
+      </div>
+      <p className={s.successText}>{c.success.text}</p>
+      <BookingCalendar content={c.success} fallback={successFallback} />
+    </div>
+  );
+}

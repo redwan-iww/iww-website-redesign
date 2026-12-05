@@ -1,0 +1,235 @@
+/* Testimonial: large centred quote (homepage section 8) and review card (extension reviews). */
+
+.name {
+  color: var(--color-ink);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-semibold);
+}
+
+.meta {
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+/* ---------- Large quote (no box) ---------- */
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Rounded amber quote mark: 64 mobile / 72 desktop. */
+.mark {
+  width: var(--space-64);
+  height: var(--space-64);
+  color: var(--color-amber);
+  transform: rotate(180deg); /* the icon is drawn as closing quotes; rotated = opening “ */
+}
+
+.text {
+  max-width: var(--quote-max);
+  margin-top: var(--space-16);
+  color: var(--color-ink);
+  font-family: var(--font-sans-italic);
+  font-size: var(--text-quote);
+  font-style: italic;
+  line-height: var(--line-height-snug);
+  text-wrap: balance;
+}
+
+.by {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-32);
+}
+
+/* Grey circle with initials (until an approved photo exists). */
+.initials,
+.avatar {
+  width: var(--space-48);
+  height: var(--space-48);
+  margin-bottom: var(--space-8);
+  border-radius: 50%;
+}
+
+.initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-grey);
+  color: var(--color-white);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+}
+
+.avatar {
+  object-fit: cover;
+}
+
+.logo {
+  height: var(--space-28);
+  width: auto;
+  margin-bottom: var(--space-8);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quote .name {
+  font-size: var(--font-size-22);
+  font-weight: var(--font-weight-bold);
+}
+
+.quote .meta {
+  font-size: var(--font-size-18);
+}
+
+@media (min-width: 768px) {
+  .mark {
+    width: var(--space-80);
+    height: var(--space-80);
+  }
+
+  /* Desktop (full-page mock): more space before the author, larger name and role. */
+  .quote .by {
+    margin-top: var(--space-80);
+  }
+
+  .quote .name {
+    font-size: var(--font-size-26);
+  }
+
+  .quote .meta {
+    font-size: var(--font-size-20);
+  }
+
+  .quote .initials,
+  .quote .avatar {
+    width: var(--space-56);
+    height: var(--space-56);
+  }
+
+  /* Desktop: initials or photo to the left of name + role (mock). */
+  .by:has(.initials, .avatar) {
+    flex-direction: row;
+    gap: var(--space-20);
+  }
+
+  .by:has(.initials, .avatar) .initials,
+  .by:has(.initials, .avatar) .avatar {
+    margin-bottom: 0;
+  }
+
+  .by:has(.initials, .avatar) .who {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ---------- Inline quote (pillar Proof): left-aligned, smaller ---------- */
+.inline {
+  align-items: flex-start;
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.inline .mark {
+  width: var(--space-48);
+  height: var(--space-48);
+}
+
+.inline .text {
+  font-size: var(--text-quote-inline);
+  text-wrap: pretty;
+}
+
+.inline .by {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.inline .initials,
+.inline .avatar {
+  margin-bottom: 0;
+}
+
+.inline .who {
+  align-items: flex-start;
+}
+
+.inline .name {
+  font-size: var(--font-size-18);
+}
+
+.inline .meta {
+  font-size: var(--font-size-15);
+}
+
+@media (min-width: 768px) {
+  .inline .mark {
+    width: var(--space-56);
+    height: var(--space-56);
+  }
+
+  .inline .by {
+    margin-top: var(--space-48);
+  }
+
+  .inline .name {
+    font-size: var(--font-size-22);
+  }
+
+  .inline .meta {
+    font-size: var(--font-size-18);
+  }
+
+  .inline .initials,
+  .inline .avatar {
+    width: var(--space-56);
+    height: var(--space-56);
+  }
+}
+
+/* ---------- Review card ---------- */
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-28);
+}
+
+.stars {
+  display: flex;
+  gap: var(--space-4);
+  color: var(--color-amber);
+}
+
+.reviewQuote {
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+}
+
+.reviewBy {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.reviewBy .name {
+  font-size: var(--font-size-15);
+}
+
+.reviewBy .meta {
+  font-size: var(--font-size-14);
+}

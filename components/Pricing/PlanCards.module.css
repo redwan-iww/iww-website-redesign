@@ -1,0 +1,130 @@
+/* Extension plan cards: stacked (highlighted first) on mobile, 2 × 360px centred on desktop. */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-32);
+}
+
+/* Yearly: 2px indigo border, first on mobile. */
+.highlight {
+  order: -1;
+  border: var(--border-width-strong) solid var(--color-indigo);
+  /* thicker border: take the extra 1px off the padding so content lines up with the other card */
+  padding: calc(var(--space-32) - (var(--border-width-strong) - var(--border-width)));
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--space-28); /* same height with or without the badge, so cards line up */
+}
+
+.label {
+  color: var(--color-grey);
+  font-size: var(--font-size-13);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.badge {
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.amount {
+  color: var(--color-ink);
+  font-size: var(--font-size-40);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.period {
+  color: var(--color-grey);
+  font-size: var(--text-body);
+}
+
+.note {
+  color: var(--color-grey);
+  font-size: var(--font-size-14);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+  padding: var(--space-20) 0 0;
+  border-top: var(--border-width) solid var(--color-border);
+  list-style: none;
+  color: var(--color-ink);
+  font-size: var(--font-size-15);
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.check {
+  flex-shrink: 0;
+  margin-top: var(--space-4);
+  color: var(--color-indigo);
+}
+
+@media (min-width: 768px) {
+  .cards {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .card {
+    flex: 0 1 var(--plan-card-width);
+  }
+
+  /* Desktop keeps the content order (Monthly, then Yearly). */
+  .highlight {
+    order: 0;
+  }
+
+  /* Sizes from the extension full-page mock. */
+  .label,
+  .badge {
+    font-size: var(--font-size-15);
+  }
+
+  .amount {
+    font-size: var(--font-size-48);
+  }
+
+  .note {
+    font-size: var(--font-size-15);
+  }
+
+  .features {
+    font-size: var(--font-size-16);
+  }
+}

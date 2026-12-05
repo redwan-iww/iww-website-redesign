@@ -1,0 +1,54 @@
+/* "How we price": stacked with horizontal dividers (mobile), 3 columns with vertical dividers (desktop). */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block: var(--space-24);
+}
+
+.column + .column {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.title {
+  color: var(--color-ink);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.price {
+  color: var(--color-indigo);
+  font-size: var(--font-size-22);
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  color: var(--color-grey);
+  font-size: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .column {
+    padding: var(--space-8) var(--space-32);
+  }
+
+  .column + .column {
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+}

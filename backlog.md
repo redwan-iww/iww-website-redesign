@@ -1,0 +1,43 @@
+# IWW Website — Backlog
+
+Things found during the build that we will handle later. Not part of the current step.
+**Must do** = needed before launch (otherwise we lose SEO or break things). **Highly recommended** = strong advice; the user decides.
+
+## Must do
+
+| # | Item | Why | Found in |
+|---|---|---|---|
+| M1 | Decide the 4 pillar URLs (live URLs or plan §6 slugs), update plan §6, tick steps 1.1 | The live site has 9 separate service pages at the root (e.g. `/zoho-crm-implementation/`), not `/services/<pillar>/` | Step 1.1 |
+| M2 | 301-redirect every old service URL to its new page (list below) | Old URLs would 404 and lose their Google rankings and links | Step 1.1 |
+| M3 | Decide where 4 unmapped live pages go: `/zoho-consulting/`, `/business-process-analysis/`, `/zoho-crm-data-analytics-and-reporting/`, `/zoho-products/` | They don't fit any pillar or page in the mocks | Step 1.1 |
+| M4 | 301 the renamed pages: `/about-us/` → `/about/`, `/contact-us/` → `/contact/` | Live URLs differ from the new routes | Step 1.1 (live nav) |
+| M5 | Make a full list of old URLs (all of `page-sitemap.xml` and `post-sitemap.xml`) and map each one | The sitemap was only partly checked; any URL we miss will 404 | Step 1.1 |
+| M6 | Privacy and Terms pages: the footer links to them (live URLs `/privacy-policy/`, `/terms-conditions/`), but they aren't in the mocks or `steps.md`. Decide: build simple text pages at those URLs, or another option | Legal pages are needed (the form collects personal data); the footer links would 404 | Step 1.4 |
+| M7 | Confirm the phone number (footer, Contact). Field is empty and hidden until then | The mock shows `[[phone number]]`; the live site shows no phone | Step 1.4 |
+| M8 | Check the live URLs of the 10 extension pages and use them as the `/extensions/<slug>/` slugs (or 301 the old ones). Current slugs (`workdrive`, `sharepoint` …) are placeholders. Found so far (2026-12-05): `/workdrive-for-zoho-crm/`, `/sharepoint-for-zoho-crm/`, `/onedrive-for-zoho-crm/`, `/dropbox-for-zoho-crm/`, `/google-address-toolkit-for-zoho/` (all at the site root); the other 5 aren't linked from the live nav | Same SEO reason as M1/M2: changed URLs lose rankings | Step 3.9 |
+| M9 | Add the Zoho Marketplace URL for each extension. Until then the homepage cards link to the extension page ("View details →") instead of "View on Marketplace →" | The homepage mock links each card to the Marketplace | Step 3.9 |
+| M10 | Confirm extension prices and ratings (only WorkDrive's "From $10/month" and 5.0 are in the mock), case study results, BERI's industry, Study Village's service and headline, Furlong's contact name, copy in the real Marketplace review text, and write the 19 FAQ answers the mocks leave out (`content/faqs.ts`) | Empty fields are hidden; the Study Village story and the 3 reviews don't show at all until filled | Step 3.9 |
+| M11 | IWW to review the DRAFT copy of 3 pillar pages (Implement & Migrate, Integrate & Automate, Support & Training; marked `draft: true` in `content/service-pillars.ts`): hero line, 4 "Is this you?" statements, section heading + 4 capabilities, SEO title/description, which case study + quote to show, and the 12 draft FAQ questions (answers needed; until then their FAQ section is hidden). Also confirm the starting price per pillar (`[[$X]]`); until then every pillar shows "Every project gets a fixed quote after a free call." | Only Customise & Develop was mocked; the other 3 were written by the build team from docs/08 §5.2 | Step 6.7 |
+| M12 | Connect the "Notify me" email field on coming-soon extension cards (Easy MySQL Sync) to a Zoho Campaigns list. It is front end only now: it checks the email and shows a thank-you line, nothing is sent | The hub build notes ask for a Zoho Campaigns list; it is not in steps.md phase 7 | Step 6.15 |
+| M13 | Extension detail pages: (a) WorkDrive: a real screenshot for the hero and a demo video (or 2–3 screenshots) for "See it in action"; until then the hero has no right column and the section shows only "Set up in 3 steps". (b) Check WorkDrive setup steps 2–3 against the real setup flow (inferred from the live FAQ). (c) One install count: the live page says "1.4k+ teams", the site says "500+" across all extensions; it stays hidden on the WorkDrive page. (d) Answers for the 3 open WorkDrive FAQs (where files are stored, after the trial, cancelling). (e) Page copy for the other 9 extensions (problems, steps, features, plans, FAQ); until then their pages show only the hero, the custom-work banner and related extensions | Only WorkDrive was mocked; empty sections are hidden | Step 6.18 |
+| M14 | Case studies: (a) Furlong story copy (challenge, the 4 solution items) is a draft from the mock: check with IWW and the client. (b) Furlong "At a glance" location, team size and other Zoho apps, the quoting tool detail ("using [[price list / templates]]") and other tech. (c) Result metrics with written client approval; until then the Results section and the hero "Headline result" are hidden. (d) Furlong contact name for the quote. (e) Page copy for BERI (its page shows only the hero and back link) and Study Village (needs a headline before its card and page appear) | Never publish an unapproved client fact | Step 6.27 |
+| M15 | Facts still empty on pages 08–11 (each hidden until filled): partner rate `[[$/hr]]` and quote turnaround (Partners); report turnaround and consultant name + photo (Health Check, Contact); founding year, years working with Zoho, projects delivered, certifications, the 8 team members with consent, office map images (About); phone, office hours, support portal URL, vendor email, reply time (Contact). Answers for the open FAQs on Health Check (4) and Contact (4). About story and beliefs are drafts from the mock: check with IWW | The mocks show these as [[placeholders]]; the About team section is hidden completely until names exist | Step 6.37 |
+
+**Old service URLs to redirect (M2):**
+- Implement & Migrate: `/zoho-crm-implementation/`
+- Customise & Develop: `/zoho-crm-customization/`, `/zoho-crm-development/`, `/zoho-crm-widget-development/`, `/zoho-crm-customer-portal-development/`
+- Integrate & Automate: `/zoho-crm-integration/`, `/zoho-crm-automation/`, `/zoho-crm-automaiton/` (misspelled)
+- Support & Training: `/zoho-crm-support-and-maintenance/`, `/zoho-crm-training-and-user-adoption/`
+
+## Highly recommended
+
+| # | Item | Why | Found in |
+|---|---|---|---|
+| R1 | Keep one live URL per pillar instead of new `/services/<slug>/` URLs: `/zoho-crm-implementation/`, `/zoho-crm-customization/`, `/zoho-crm-integration/`, `/zoho-crm-support-and-maintenance/`. 301 the other pages in each pillar to it | The kept page keeps its rankings in full; a 301 passes most but not all | Step 1.1 |
+| R2 | Before choosing in R1, check Google Search Console to see which URL in each pillar gets the most traffic, and keep that one | `development` or `automation` may outrank the page picked in R1 | Step 1.1 |
+| R3 | Fix the live site now: the "Zoho CRM Automation" card on the homepage and `/services/` links to `/zoho-crm-automaiton/`, which shows the homepage | A broken link on the current site, and a duplicate of the homepage that Google can index | Step 1.1 |
+| R4 | Check the YouTube link: the live site points to `youtube.com/@easypluginz` (the EasyPluginz brand), not an Insta Web Works channel | The footer icon says "Insta Web Works on YouTube" | Step 1.4 |
+| R5 | Get the official logo as SVG from IWW (dark-text and white-text versions) and replace `public/images/brand/iww-logo*.png` | Current files are PNGs (409×248) from the live site; the dark one is a recoloured copy. An SVG is sharp at every size and smaller | Step 3.2 |
+| R6 | Get proper client logo files (SVG or large PNG) for Furlong Painting, Citysight Australia, BERI, Apollo International and Study Village | The mock assets are small (310×160) greyscale PNGs, and the Apollo International one is cut off at the right edge ("Internationa") | Step 3.8 |
+| R7 | Replace the homepage case study image with a real screenshot of IWW's own demo Zoho CRM (sample data, never a client's system) | The current image is cropped from the approved mock: small (590×392) and AI-drawn | Step 4.8 |
+| R8 | Case studies hub filters (industry pills + service dropdown, shareable URL) once there are 6+ stories; left out for now as the build notes allow. Also: the Partners page shows Store Tracker / Deluge Code Backup with the hub one-liners; the Partners mock has partner-specific lines ("Track installs, reviews and revenue…", "Back up your clients' Deluge code…") if IWW prefers those | Filters with 2 stories add JS for nothing | Step 6.29 |
