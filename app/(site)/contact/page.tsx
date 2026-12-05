@@ -22,7 +22,7 @@ export default async function ContactPage() {
         highlight={hero.highlight}
         text={fillFacts(hero.text, facts) ?? hero.textFallback}
         trust={{ partnerText: t.partnerText, ratingLabel: t.ratingLabel }}
-        form={{ id: "contact-form", title: hero.formTitle, note: hero.formNote, compact: true }}
+        form={{ id: "contact-form", formName: "contact", title: hero.formTitle, note: hero.formNote, compact: true }}
       />
       <ReachUs />
       <StepsSection heading={page.next.heading} steps="contact" background="alt" />

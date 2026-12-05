@@ -25,7 +25,7 @@ export async function HomeHero() {
         </div>
 
         <div className={s.form}>
-          <LeadForm id="hero-form" />
+          <LeadForm id="hero-form" formName="homepage" />
         </div>
 
         <a href={hero.link.href} className={s.link}>

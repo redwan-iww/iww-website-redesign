@@ -12,14 +12,16 @@ type Props = {
   need?: string;
   /** Smaller step 1 card (beside a long H1, e.g. pillar pages). */
   compact?: boolean;
+  /** Hidden form_name field, so leads can be told apart by form (e.g. "health-check"). */
+  formName: string;
 };
 
 /**
  * 2-step lead form card (server part): loads the content and passes it to the
- * interactive client part. Front end only for now: nothing is sent anywhere.
- * Hidden fields + honeypot (7.15), Zoho submit (7.16) and Zoho Bookings (7.17) come in phase 7.
+ * interactive client part. Hidden fields and honeypot are in place (7.15); the Zoho submit
+ * (7.16) and Zoho Bookings (7.17) are still to come, so nothing is sent yet.
  */
-export async function LeadForm({ id, title, step1Note, need, compact }: Props) {
+export async function LeadForm({ id, title, step1Note, need, compact, formName }: Props) {
   const [{ leadForm }, facts] = await Promise.all([getSiteSettings(), getFacts()]);
   const preset = need && leadForm.needOptions.includes(need) ? need : undefined;
   const fallback = fillFacts(leadForm.success.fallback, facts) ?? leadForm.success.fallbackNoFact;
@@ -32,6 +34,7 @@ export async function LeadForm({ id, title, step1Note, need, compact }: Props) {
       step1Note={step1Note}
       need={preset}
       compact={compact}
+      formName={formName}
       successFallback={fallback}
     />
   );

@@ -17,7 +17,7 @@ export async function PillarHero({ pillar }: { pillar: ServicePillar }) {
       highlight={hero.highlight}
       text={fillFacts(hero.text, facts) ?? hero.textFallback}
       trust={{ partnerText: t.partnerText, ratingLabel: t.ratingLabel }}
-      form={{ id: "pillar-form", need: pillar.page.formNeed, note: t.formNote, compact: true }}
+      form={{ id: "pillar-form", formName: `pillar-${pillar.slug}`, need: pillar.page.formNeed, note: t.formNote, compact: true }}
     />
   );
 }
