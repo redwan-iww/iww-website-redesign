@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getAboutPage } from "@/sanity/content";
 import { Numbers, Offices, OurStory } from "@/sections/about/AboutSections";
 import { PageHero } from "@/sections/PageHero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getAboutPage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/about/" });
 }
 
 // About (10-about). The team section (6.52) stays hidden until names and photos are approved.

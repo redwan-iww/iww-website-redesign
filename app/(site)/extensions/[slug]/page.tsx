@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { softwareSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getExtensions, getTestimonials } from "@/sanity/content";
 import { CustomWorkRelated } from "@/sections/extension/CustomWorkRelated";
@@ -21,7 +24,7 @@ async function getExtension(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/extensions/[slug]">): Promise<Metadata> {
   const e = await getExtension((await params).slug);
-  return { title: e?.seo?.title ?? e?.name, description: e?.seo?.description ?? e?.summary };
+  return pageMetadata({ seo: e?.seo, path: `/extensions/${e?.slug}/`, title: e?.name, description: e?.summary ?? (e && `${e.name}: a Zoho CRM extension built and supported by Insta Web Works.`), image: e?.icon });
 }
 
 // Extension detail template (05-extension-detail), one page per extension.
@@ -36,6 +39,7 @@ export default async function ExtensionPage({ params }: PageProps<"/extensions/[
 
   return (
     <>
+      <JsonLd data={softwareSchema(e, `/extensions/${e.slug}/`)} />
       <ExtensionHero extension={e} />
       {page.problems && <ProblemsFixes problems={page.problems} />}
       {page.demo && <ExtensionDemo demo={page.demo} docsUrl={e.docsUrl} />}

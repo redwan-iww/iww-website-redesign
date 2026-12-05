@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { poppins, poppinsItalic } from "@/styles/fonts";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import "@/styles/layout.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Insta Web Works",
 };
 

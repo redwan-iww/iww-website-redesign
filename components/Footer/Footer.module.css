@@ -220,8 +220,11 @@
     gap: 0;
   }
 
+  /* 44px tap targets (CLAUDE.md), with a small negative margin so the column keeps the
+     mock's rhythm (about 40px per row). */
   .link {
-    min-height: var(--space-40);
+    min-height: var(--tap-target);
+    margin-block: calc((var(--space-40) - var(--tap-target)) / 2);
   }
 
   .contactItem {

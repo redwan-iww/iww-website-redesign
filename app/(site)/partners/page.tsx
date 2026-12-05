@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getPartnersPage } from "@/sanity/content";
 import { FeatureGrid } from "@/sections/FeatureGrid";
 import { PageHero } from "@/sections/PageHero";
@@ -7,7 +8,7 @@ import { PartnerTools } from "@/sections/partners/PartnerTools";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPartnersPage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/partners/" });
 }
 
 // For Zoho Partners (08-partners)

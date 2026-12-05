@@ -25,6 +25,7 @@ Things found during the build that we will handle later. Not part of the current
 | M16 | Move the Vercel project from the Hobby plan to Pro before launch | Vercel's Hobby plan is for non-commercial use only | Step 7.14 |
 | M17 | Load third-party scripts (Zoho SalesIQ, analytics) only on site pages, never on `/studio` | The Studio shares the site's address with credentials allowed: a script on the same origin could act as a logged-in editor | Step 7.14 |
 | M18 | Services hub SEO title is 63 characters (docs/08 wording); shorten to 60 or fewer in Sanity | Sanity flags it; search results cut longer titles | Step 7.9 |
+| M19 | At launch (step 10.4): set `NEXT_PUBLIC_SITE_URL=https://instawebworks.com.au` in Vercel (Production) and redeploy | Until it is set, every page says "noindex", robots.txt blocks crawlers and canonical URLs point at the vercel.app address, so the new site stays out of Google before launch | Step 8.2 |
 
 **Old service URLs to redirect (M2):**
 - Implement & Migrate: `/zoho-crm-implementation/`
@@ -44,3 +45,4 @@ Things found during the build that we will handle later. Not part of the current
 | R6 | Get proper client logo files (SVG or large PNG) for Furlong Painting, Citysight Australia, BERI, Apollo International and Study Village | The mock assets are small (310×160) greyscale PNGs, and the Apollo International one is cut off at the right edge ("Internationa") | Step 3.8 |
 | R7 | Replace the homepage case study image with a real screenshot of IWW's own demo Zoho CRM (sample data, never a client's system) | The current image is cropped from the approved mock: small (590×392) and AI-drawn | Step 4.8 |
 | R8 | Case studies hub filters (industry pills + service dropdown, shareable URL) once there are 6+ stories; left out for now as the build notes allow. Also: the Partners page shows Store Tracker / Deluge Code Backup with the hub one-liners; the Partners mock has partner-specific lines ("Track installs, reviews and revenue…", "Back up your clients' Deluge code…") if IWW prefers those | Filters with 2 stories add JS for nothing | Step 6.29 |
+| R9 | Upload a default social image (1200 × 630, IWW brand) in Sanity → Settings → Site settings → Default SEO → Social image; optionally one per page | Shared links on LinkedIn, Facebook and chat apps show no preview image on most pages until then | Step 8.1 |

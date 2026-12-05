@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { getHomePage } from "@/sanity/content";
+import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { organizationSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+import { getHomePage, getSiteSettings } from "@/sanity/content";
 import { HomeHero } from "@/sections/home/HomeHero";
 import { FeaturedCase } from "@/sections/home/FeaturedCase";
 import { HomeExtensions } from "@/sections/home/HomeExtensions";
@@ -10,7 +13,7 @@ import { TestimonialSection } from "@/sections/TestimonialSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHomePage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/" });
 }
 
 // Homepage (01-homepage). Sections are added one step at a time (4.1–4.7).
@@ -18,6 +21,7 @@ export default async function HomePage() {
   const { testimonialId } = await getHomePage();
   return (
     <>
+      <JsonLd data={organizationSchema(await getSiteSettings())} />
       <HomeHero />
       <ProofAndClients />
       <WhatWeDo />

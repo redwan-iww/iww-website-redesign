@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getServicesPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { PageHero } from "@/sections/PageHero";
@@ -8,7 +9,7 @@ import { WhyUsProof } from "@/sections/services/WhyUsProof";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getServicesPage();
-  return { title: seo?.title, description: seo?.description };
+  return pageMetadata({ seo, path: "/services/" });
 }
 
 // Services hub (02-services-hub)
