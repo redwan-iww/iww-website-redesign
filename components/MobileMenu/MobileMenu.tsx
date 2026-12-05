@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isCurrentPath } from "@/components/Header/isCurrentPath";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
@@ -64,7 +65,7 @@ export function MobileMenu(props: Props) {
     return () => desktop.removeEventListener("change", onChange);
   }, [close]);
 
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(href);
+  const isCurrent = (href: string) => isCurrentPath(pathname, href);
 
   return (
     <>

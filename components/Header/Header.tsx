@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Button } from "@/components/Button/Button";
 import { MobileMenu } from "@/components/MobileMenu/MobileMenu";
 import { getFacts, getSiteSettings } from "@/sanity/content";
+import { NavLinks } from "./NavLinks";
 import s from "./Header.module.css";
 
 /**
  * Sticky site header (mock 01-homepage section 1).
  * Mobile (< 768px): logo · small "Book" button · hamburger.
- * Desktop (≥ 768px): logo · 4 nav items · "Book a Free Health Check".
+ * Desktop (≥ 768px): logo · 4 nav items (current section marked) · "Book a Free Health Check".
  */
 export async function Header() {
   const [settings, facts] = await Promise.all([getSiteSettings(), getFacts()]);
@@ -29,15 +30,7 @@ export async function Header() {
         </Link>
 
         <nav aria-label={settings.navLabel} className={s.nav}>
-          <ul role="list" className={s.navList}>
-            {settings.nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={s.navLink}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <NavLinks items={settings.nav} />
         </nav>
 
         <div className={s.actions}>

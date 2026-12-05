@@ -77,6 +77,15 @@
     text-decoration: none;
   }
 
+  /* Current section: indigo text with a thin amber underline (same as the mobile menu). */
+  .navLink[aria-current="page"] {
+    color: var(--color-indigo);
+    text-decoration: underline;
+    text-decoration-color: var(--color-amber);
+    text-decoration-thickness: var(--border-width-strong);
+    text-underline-offset: var(--space-8);
+  }
+
 
   .desktopCta {
     display: inline-flex;
