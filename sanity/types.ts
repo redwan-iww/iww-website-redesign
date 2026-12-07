@@ -137,6 +137,9 @@ export type HomePage = {
   whatWeDo: {
     heading: string;
     text: string;
+    /** Short link text for all 4 items, e.g. "Learn more →"; screen readers also hear the service.
+     *  Empty = each pillar's own "Homepage link label". */
+    linkLabel?: string;
   };
   extensions: {
     heading: string; // "{installs}" = facts.activeInstalls

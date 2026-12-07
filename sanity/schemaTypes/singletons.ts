@@ -164,7 +164,14 @@ export const homePage = defineType({
   type: "document",
   fields: [
     obj("hero", [str("heading"), str("highlight"), txt("text"), link("link"), str("reassurance")]),
-    obj("whatWeDo", [str("heading"), txt("text")]),
+    obj("whatWeDo", [
+      str("heading"),
+      txt("text"),
+      str("linkLabel", {
+        title: "Link label",
+        description: "Short link text for all 4 services, e.g. “Learn more →”. Screen readers also hear the service name. Empty = each service's own homepage link label.",
+      }),
+    ]),
     obj("extensions", [
       str("heading", { description: "“{installs}” = Facts → active installs." }),
       str("headingFallback"),

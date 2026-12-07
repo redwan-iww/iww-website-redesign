@@ -53,3 +53,4 @@ Settle every item here before writing plan.md, steps.md and CLAUDE.md.
 | 2026-12-03 | First draft with suggested choices |
 | 2026-12-05 | Nav marks the current section (desktop + mobile), as in the mocks' build notes; replaces the "no active state" choice in step 3.4 |
 | 2026-12-05 | Health Check page uses the full site header instead of the mock's minimal header (no nav) |
+| 2026-12-07 | Homepage "What we do" links can use one short label ("Learn more →", set in Sanity) instead of "Learn about … →"; screen readers still hear the service name. Departs from docs/08 "never Read more" by the user's choice |

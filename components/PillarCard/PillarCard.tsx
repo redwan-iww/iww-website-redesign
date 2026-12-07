@@ -10,9 +10,11 @@ type Props = {
    * card  = Services hub card (bordered): icon · title · "Best for" · 3 capabilities · link.
    */
   variant?: "plain" | "card";
+  /** plain only: short shared link text ("Learn more →"); the pillar name is added for screen readers. */
+  linkLabel?: string;
 };
 
-export function PillarCard({ pillar, variant = "card" }: Props) {
+export function PillarCard({ pillar, variant = "card", linkLabel }: Props) {
   const href = `/services/${pillar.slug}/`;
 
   if (variant === "plain") {
@@ -27,7 +29,15 @@ export function PillarCard({ pillar, variant = "card" }: Props) {
         <h3 className={s.title}>{pillar.title}</h3>
         <p className={s.text}>{pillar.summary}</p>
         <Link href={href} className={s.link}>
-          {pillar.learnLinkLabel}
+          {linkLabel ? (
+            <>
+              {linkLabel.replace(/\s*→\s*$/, "")}
+              <span className="visually-hidden">: {pillar.title}</span>
+              {/→\s*$/.test(linkLabel) && <span aria-hidden="true">&nbsp;→</span>}
+            </>
+          ) : (
+            pillar.learnLinkLabel
+          )}
         </Link>
       </article>
     );
