@@ -1,0 +1,32 @@
+[
+  {
+    "_createdAt": "2026-12-05T05:17:25Z",
+    "_id": "extension-de-duplicate",
+    "_rev": "crIbKs2KKed2zpDi7Ti4Bv",
+    "_type": "extension",
+    "_updatedAt": "2026-12-05T05:19:12Z",
+    "category": "data-tools",
+    "initials": "DD",
+    "name": "De-Duplicate for Zoho CRM",
+    "slug": {
+      "_type": "slug",
+      "current": "de-duplicate"
+    },
+    "summary": "Find and merge duplicate CRM records."
+  },
+  {
+    "_createdAt": "2026-12-05T05:17:25Z",
+    "_id": "extension-store-tracker",
+    "_rev": "crIbKs2KKed2zpDi7Ti4Bv",
+    "_type": "extension",
+    "_updatedAt": "2026-12-05T05:19:12Z",
+    "category": "developer-partner-tools",
+    "initials": "ST",
+    "name": "Store Tracker for Zoho CRM",
+    "slug": {
+      "_type": "slug",
+      "current": "store-tracker"
+    },
+    "summary": "Track your Marketplace extensions. For Zoho Partners."
+  }
+]

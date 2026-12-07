@@ -120,11 +120,10 @@ function rename(o: Raw | undefined, from: string, to: string) {
 }
 
 /**
- * Lists follow each document's "order" field. Until editors set it, the order of the
- * approved mocks is used (Sanity itself returns documents in id order).
+ * Lists follow each document's "order" field. Until editors set it, this fallback order is used (Sanity itself returns documents in id order).
  */
 const MOCK_ORDER: Record<string, string[]> = {
-  extension: ["workdrive", "sharepoint", "onedrive", "dropbox", "de-duplicate", "google-address-toolkit", "easy-mysql-sync", "deluge-code-backup", "store-tracker", "easy-email"],
+  extension: ["workdrive", "workdrive-core", "sharepoint", "onedrive", "dropbox", "attachment-backup", "google-address-toolkit", "shopify", "easy-mysql-sync", "easy-email", "deluge-code-backup"],
   caseStudy: ["furlong-painting", "beri", "study-village"],
 };
 
