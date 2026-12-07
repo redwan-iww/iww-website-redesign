@@ -103,6 +103,7 @@ export const siteSettings = defineType({
         str("emailLabel"),
         str("needLabel"),
         strings("needOptions"),
+        str("choosePrompt", { description: "First, empty choice in every dropdown, e.g. “Choose one”." }),
         list("needPresets", [str("key", { description: "Used in links: /contact/?need=<key>" }), str("option")], { preview: "key" }),
         str("continueLabel"),
         str("backLabel"),
