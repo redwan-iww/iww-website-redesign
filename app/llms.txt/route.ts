@@ -22,7 +22,7 @@ export async function GET() {
   const line = (label: string, path: string, text?: string) => `- [${label}](${absoluteUrl(path)})${text ? `: ${text}` : ""}`;
   const proof = [
     facts.extensionCount && `${facts.extensionCount} Zoho Marketplace extensions`,
-    facts.activeInstalls && `${facts.activeInstalls} active installs`,
+    facts.activeInstalls && `${facts.activeInstalls} installs on Zoho Marketplace`,
     facts.marketplaceRating && `${facts.marketplaceRating} rating on Zoho Marketplace`,
   ].filter(Boolean);
 

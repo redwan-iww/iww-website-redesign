@@ -89,6 +89,7 @@ export type SiteSettings = {
   offices: Office[]; // first one is shown in the footer
   email: string;
   phone?: string;
+  showPhone?: boolean; // unticked = the phone is hidden everywhere
   social: { platform: SocialPlatform; url: string; label: string }[];
   defaultSeo: Seo;
 };

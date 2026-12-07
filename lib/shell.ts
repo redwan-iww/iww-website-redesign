@@ -25,7 +25,7 @@ export const SHELL = {
   /** Proof strip (homepage, Case studies hub) and the Extensions hero proof row. */
   proof: {
     extensionsLabel: "Marketplace extensions",
-    installsLabel: "active installs",
+    installsLabel: "Marketplace installs",
     ratingLabel: "Zoho Marketplace rating",
     clientsLabel: "Trusted by growing businesses across Australia & beyond",
   },

@@ -82,7 +82,17 @@ export const siteSettings = defineType({
       group: "footer",
     },
     { ...str("email", { required: true }), group: "footer" },
-    { ...str("phone", { description: FACT_NOTE }), group: "footer" },
+    { ...str("phone", { description: "e.g. +61 422 398 067. " + FACT_NOTE }), group: "footer" },
+    {
+      ...defineField({
+        name: "showPhone",
+        title: "Show phone number on the site",
+        type: "boolean",
+        description: "Untick to hide the phone everywhere (footer, menu, Contact page) without deleting it.",
+        initialValue: true,
+      }),
+      group: "footer",
+    },
     {
       ...list(
         "social",

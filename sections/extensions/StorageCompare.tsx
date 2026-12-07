@@ -35,7 +35,8 @@ export async function StorageCompare() {
   const rows: { label: string; value: (e: Extension) => ReactNode }[] = [
     { label: c.bestForLabel, value: (e) => e.bestIfYouUse ?? c.emptyValue },
     { label: c.priceLabel, value: (e) => e.price ?? c.emptyValue },
-    { label: c.ratingLabel, value: rating },
+    // No row of dashes: the Rating row only appears once an extension has a confirmed rating.
+    ...(items.some((e) => e.rating) ? [{ label: c.ratingLabel, value: rating }] : []),
   ];
   const detailLink = (e: Extension) => (
     <Link href={`/extensions/${e.slug}/`} className={s.link}>

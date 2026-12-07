@@ -140,6 +140,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   const form = s.leadForm as Raw;
   form.needPresets = Object.fromEntries(((form.needPresets as Raw[]) ?? []).map((p) => [p.key, p.option]));
   for (const k of ["budgetOptions", "needOptions", "zohoOptions", "teamSizeOptions", "timelineOptions"]) form[k] ??= [];
+  // "Show phone number" unticked: the phone is hidden everywhere it would appear.
+  if (s.showPhone !== true) delete s.phone;
   return s as unknown as SiteSettings;
 }
 
