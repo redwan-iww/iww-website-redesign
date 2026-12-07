@@ -12,7 +12,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 
 **Progress:** 7 of 10 phases done (updated 2026-12-07)
 - Phase 1: 1.1 deferred
-- Phase 7: 7.12 (draft preview test) and 7.13 (team invites) waiting on you · 7.16–7.19 Zoho deferred
+- Phase 7: 7.13 (team invites) waiting on you · 7.16–7.19 Zoho deferred
 - Phase 8: done · Phase 9: 6 of 7 (9.4 needs the Zoho route)
 - Phase 10 (launch): not started
 
@@ -162,7 +162,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 7.9 Move the content from `content/` into Sanity; leave unconfirmed facts empty — 73 documents, 14 images; import script removed after use (in git history)
 - [x] 7.10 Swap the `content/` imports for Sanity queries; tag them for revalidation; delete `content/` — getters in `sanity/content.ts`, types in `sanity/types.ts`
 - [x] 7.11 Webhook → `/api/revalidate`; test that publishing updates the page — webhook "Refresh website" in Sanity; publishing the Services SEO title updated the live page within seconds (2026-12-05)
-- [ ] 7.12 Draft preview with Next.js draft mode — Presentation tool + draft-mode routes built; **waiting:** test in the live Studio
+- [x] 7.12 Draft preview with Next.js draft mode — Presentation tool + draft-mode routes; tested on the live site 2026-12-07: an unpublished change showed in preview and not on the public site (test draft deleted)
 - [ ] 7.13 Invite team members to Sanity (staff = Editor, devs = Administrator) — **waiting:** IWW invites staff (Editor) and developers (Administrator)
 - [x] 7.14 Connect the repo to Vercel; add env variables; check a preview deploy works — live: https://iww-website-redesign.vercel.app (Hobby plan; Pro before launch, backlog M16)
 - [x] 7.15 Form hidden fields: `page_url`, `referrer`, `utm_*`, `form_name`, honeypot — first page, referrer and UTM tags kept per visit (sessionStorage); form_name per form (`homepage`, `pillar-<slug>`, `health-check`, `contact`, `partners`); honeypot drops bot submissions
