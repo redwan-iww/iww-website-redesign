@@ -61,7 +61,8 @@
 .plain .link {
   justify-self: start;
   margin-top: calc(-1 * var(--space-8)); /* sits tight under the line (mobile mock); tap area stays 44px */
-  font-weight: var(--font-weight-bold);
+  /* Medium, not bold: the link stays clearly below the bold title. */
+  font-weight: var(--font-weight-medium);
 }
 
 /* ---------- Card (bordered) ----------
