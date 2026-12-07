@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
+import { RatingCount } from "@/components/RatingCount/RatingCount";
 import type { Extension } from "@/sanity/types";
 import { NotifyForm } from "./NotifyForm";
 import s from "./ExtensionCard.module.css";
@@ -75,6 +76,7 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
                 <span className={s.rating}>
                   <Icon name="star-filled" size={16} className={s.star} />
                   {extension.rating}
+                  <RatingCount count={extension.ratingCount} short />
                 </span>
               )}
             </p>

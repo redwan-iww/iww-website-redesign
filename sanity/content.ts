@@ -175,9 +175,16 @@ export async function getServicePillars(): Promise<ServicePillar[]> {
   return (pillars as unknown as ServicePillar[]).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }
 
+/** A Marketplace rating is shown only when this many people have rated (one 5.0 says little). */
+export const MIN_RATINGS = 3;
+
 export async function getExtensions(): Promise<Extension[]> {
   const list = byOrder("extension", (await load()).docs("extension") as Raw[]);
   for (const e of list) {
+    if (!(typeof e.ratingCount === "number" && e.ratingCount >= MIN_RATINGS)) {
+      delete e.rating;
+      delete e.ratingCount;
+    }
     const page = e.page as Raw | undefined;
     rename(page?.reviews as Raw, "items", "ids");
     rename(page?.faq as Raw, "items", "ids");

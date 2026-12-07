@@ -353,7 +353,8 @@ export type Extension = {
   icon?: Image; // empty = initials tile (never invent a logo)
   initials: string; // shown on the tile when there is no icon
   price?: string; // e.g. "From $10/month"; empty = hidden (never invent)
-  rating?: string; // e.g. "5.0"; empty = hidden
+  rating?: string; // Zoho Marketplace average, e.g. "4.5"; hidden unless ratingCount ≥ MIN_RATINGS
+  ratingCount?: number; // number of ratings on the Zoho Marketplace
   marketplaceUrl?: string;
   comingSoon?: boolean;
   plans?: Plan[]; // extension page pricing cards

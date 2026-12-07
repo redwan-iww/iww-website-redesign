@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
+import { RatingCount } from "@/components/RatingCount/RatingCount";
 import { Icon } from "@/components/Icon/Icon";
 import { getExtensions, getExtensionsPage } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
@@ -28,6 +29,7 @@ export async function StorageCompare() {
       <span className={s.rating}>
         <Icon name="star-filled" size={20} className={s.star} />
         {e.rating}
+        <RatingCount count={e.ratingCount} short />
       </span>
     ) : (
       c.emptyValue

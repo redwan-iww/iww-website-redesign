@@ -20,6 +20,8 @@ export const SHELL = {
     notifyError: "Enter a valid email address.",
     /** Screen-reader text for review stars. */
     stars: (n: number) => `Rated ${n} out of 5`,
+    /** After an extension's rating: "(27 ratings)"; the word is for screen readers on cards. */
+    ratingsWord: "ratings",
   },
 
   /** Proof strip (homepage, Case studies hub) and the Extensions hero proof row. */

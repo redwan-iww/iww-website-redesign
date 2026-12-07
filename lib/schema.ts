@@ -71,7 +71,7 @@ const amount = (price?: string) => price?.match(/(\d+(?:\.\d+)?)/)?.[1];
 
 /**
  * SoftwareApplication (extension pages). Offers only when the currency is confirmed;
- * no aggregateRating until the review count is known (Google needs both).
+ * aggregateRating from the Zoho Marketplace rating and its count (shown only with enough ratings).
  */
 export function softwareSchema(e: Extension, path: string) {
   const currency = e.page?.pricing?.currency;
@@ -93,6 +93,9 @@ export function softwareSchema(e: Extension, path: string) {
     ...(e.marketplaceUrl ? { installUrl: e.marketplaceUrl } : {}),
     publisher: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
     ...(offers.length ? { offers } : {}),
+    ...(e.rating && e.ratingCount
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: e.rating, ratingCount: e.ratingCount, bestRating: 5 } }
+      : {}),
   };
 }
 
