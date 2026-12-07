@@ -33,7 +33,7 @@ Goal: every page steers visitors to the **Free Health Check**.
 - Shared parts (header, mobile menu, footer, closing CTA, cards, FAQ, form) are built once in `components/` and reused.
 
 ## Content rules
-- All page text, facts and images come from Sanity, not hard-coded in components (except the 404). Mock phase (steps phases 1–6): they come from `content/` instead, typed like the Sanity documents.
+- All page text, facts and images come from Sanity, not hard-coded in components. Exceptions: the 404 page, and **shell text** in `lib/shell.ts`: fixed labels that repeat wherever a component or page template is used (card and link labels such as "View details →", "Learn more"; template labels such as "Is this you?", "At a glance", "Related extensions"; proof-strip and comparison-table labels). Form text, accessibility labels, nav, footer and closing CTA stay in Sanity (decided 2026-12-07).
 - Unconfirmed fact = empty Sanity field = hidden on the site. Never invent numbers, clients, ratings, quotes or prices.
 - One H1 per page; alt text on every image; button labels start with a verb, never "Submit" or "Read more".
 - Primary CTA wording everywhere: "Free Health Check".

@@ -18,7 +18,6 @@ export const servicePillar = defineType({
     str("summary", { description: "One line on the homepage card." }),
     str("bestFor", { title: "Best for", description: "“Best for: …” line on the Services hub card." }),
     strings("capabilities", { description: "3 short lines on the Services hub card." }),
-    str("learnLinkLabel", { title: "Homepage link label" }),
     str("exploreLinkLabel", { title: "Services hub link label" }),
     bool("draft", { description: "Copy written by the build team; IWW still needs to review it." }),
     obj("page", [

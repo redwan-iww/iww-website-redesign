@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getSiteSettings } from "@/sanity/content";
 import type { CaseStudy } from "@/sanity/types";
 import s from "./CaseStudyCard.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   story: CaseStudy;
@@ -23,7 +23,6 @@ type Props = {
  */
 export async function CaseStudyCard({ story, variant = "card", eyebrow }: Props) {
   if (!story.title) return null;
-  const { cardLabels } = await getSiteSettings();
   const label = [story.industry, story.service].filter(Boolean).join(" · ");
   const featured = variant === "featured";
   const shot = featured ? story.screenshot : undefined;
@@ -48,7 +47,7 @@ export async function CaseStudyCard({ story, variant = "card", eyebrow }: Props)
         {featured && story.summary && <p className={s.summary}>{story.summary}</p>}
         {story.headlineResult && <p className={s.result}>{story.headlineResult}</p>}
         <Link href={`/case-studies/${story.slug}/`} className={s.link}>
-          {cardLabels.readStory}
+          {SHELL.cards.readStory}
           <span className="visually-hidden">: {story.client}</span>
         </Link>
       </div>

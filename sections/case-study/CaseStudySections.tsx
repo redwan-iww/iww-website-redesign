@@ -6,6 +6,7 @@ import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
 import { getCaseStudiesPage, getSiteSettings, getTestimonials } from "@/sanity/content";
 import type { CaseStudy } from "@/sanity/types";
 import s from "./CaseStudy.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * Case study page sections (07-case-study-detail). Every section hides itself
@@ -18,7 +19,8 @@ function servicesOf(story: CaseStudy) {
 
 /** Navy hero, left-aligned: breadcrumb, logo tile, label, H1 (amber highlight), line, 3 facts. */
 export async function CaseHero({ story }: { story: CaseStudy }) {
-  const [{ breadcrumb, detail: d }, settings] = await Promise.all([getCaseStudiesPage(), getSiteSettings()]);
+  const [{ breadcrumb }, settings] = await Promise.all([getCaseStudiesPage(), getSiteSettings()]);
+  const d = SHELL.caseStudy;
   const mark = settings.triangleMark;
   const title = story.title ?? story.client;
   const hl = story.page?.highlight;
@@ -81,7 +83,7 @@ export async function CaseHero({ story }: { story: CaseStudy }) {
 
 /** "At a glance" panel + the challenge. Mobile: challenge first, then the panel. */
 export async function ClientChallenge({ story }: { story: CaseStudy }) {
-  const { detail: d } = await getCaseStudiesPage();
+  const d = SHELL.caseStudy;
   const glance = (story.page?.glance ?? []).filter((row) => row.value);
   const challenge = story.page?.challenge;
   if (!challenge && glance.length === 0) return null;
@@ -124,7 +126,7 @@ export async function ClientChallenge({ story }: { story: CaseStudy }) {
 
 /** The solution: 4 items + demo screenshot, then "Tech used" pills. */
 export async function WhatWeBuilt({ story }: { story: CaseStudy }) {
-  const { detail: d } = await getCaseStudiesPage();
+  const d = SHELL.caseStudy;
   const solution = story.page?.solution;
   if (!solution) return null;
   const shot = story.screenshot;
@@ -165,7 +167,7 @@ export async function WhatWeBuilt({ story }: { story: CaseStudy }) {
 
 /** Results: only metrics the client approved in writing; no approved metric = no section. */
 export async function CaseResults({ story }: { story: CaseStudy }) {
-  const { detail: d } = await getCaseStudiesPage();
+  const d = SHELL.caseStudy;
   const results = story.page?.results;
   const items = (results?.items ?? []).filter((r) => r.metric);
   if (!results || items.length === 0) return null;
@@ -192,7 +194,8 @@ export async function CaseResults({ story }: { story: CaseStudy }) {
 
 /** Client quote (word for word, hidden if unconfirmed) + "← Back to all case studies". */
 export async function CaseQuote({ story, background }: { story: CaseStudy; background: "alt" | "white" }) {
-  const [{ detail: d }, testimonials] = await Promise.all([getCaseStudiesPage(), getTestimonials()]);
+  const testimonials = await getTestimonials();
+  const d = SHELL.caseStudy;
   const quote = testimonials.find((t) => t.id === story.page?.testimonialId);
 
   return (

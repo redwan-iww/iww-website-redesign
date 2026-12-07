@@ -1,8 +1,9 @@
 import { CaseStudyCard } from "@/components/CaseStudyCard/CaseStudyCard";
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
-import { getCaseStudies, getServicesPage, getTestimonials } from "@/sanity/content";
+import { getCaseStudies, getTestimonials } from "@/sanity/content";
 import type { ServicePillarPage } from "@/sanity/types";
 import s from "./PillarProof.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * "Results, not promises" (03-service-pillar section 5): white, two equal columns:
@@ -10,8 +11,8 @@ import s from "./PillarProof.module.css";
  * Either half is hidden if unconfirmed; the whole section if both are.
  */
 export async function PillarProof({ proof }: { proof: ServicePillarPage["proof"] }) {
-  const [{ pillarTemplate: t }, stories, testimonials] = await Promise.all([
-    getServicesPage(),
+  const t = SHELL.pillar;
+  const [stories, testimonials] = await Promise.all([
     getCaseStudies(),
     getTestimonials(),
   ]);

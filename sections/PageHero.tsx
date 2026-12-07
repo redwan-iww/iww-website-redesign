@@ -6,10 +6,12 @@ import { Icon } from "@/components/Icon/Icon";
 import { getFacts, getSiteSettings } from "@/sanity/content";
 import type { Link, PageHeroContent } from "@/sanity/types";
 import s from "./PageHero.module.css";
+import { SHELL } from "@/lib/shell";
 
 /** "7+ Marketplace extensions · 500+ active installs · 5.0 ★ Zoho Marketplace rating"; empty facts are left out. */
 async function ProofRow() {
-  const [{ proof }, facts] = await Promise.all([getSiteSettings(), getFacts()]);
+  const facts = await getFacts();
+  const proof = SHELL.proof;
   const items = [
     facts.extensionCount && { key: "ext", value: facts.extensionCount, label: proof.extensionsLabel },
     facts.activeInstalls && { key: "inst", value: facts.activeInstalls, label: proof.installsLabel },

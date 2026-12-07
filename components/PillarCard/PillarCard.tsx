@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
 import type { ServicePillar } from "@/sanity/types";
 import s from "./PillarCard.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   pillar: ServicePillar;
@@ -27,7 +28,9 @@ export function PillarCard({ pillar, variant = "card" }: Props) {
         <h3 className={s.title}>{pillar.title}</h3>
         <p className={s.text}>{pillar.summary}</p>
         <Link href={href} className={s.link}>
-          {pillar.learnLinkLabel}
+          {SHELL.cards.learnMore}
+          <span className="visually-hidden">: {pillar.title}</span>
+          <span aria-hidden="true">&nbsp;→</span>
         </Link>
       </article>
     );

@@ -117,6 +117,7 @@ Pillar slugs: `implement-migrate`, `customise-develop`, `integrate-automate`, `s
 - **Facts (singleton):** installs, rating, extension count, clients served, years, response time and other numbers. An empty field hides that item on the site (decision 4.4). Never fill in a guess.
 - **Repeatable types:** `servicePillar`, `extension`, `caseStudy`, `testimonial`, `faq`, `teamMember`, `clientLogo`.
 - **Page singletons:** one per page in §6, holding that page's section text and picking which testimonials, FAQs and case studies appear.
+- **Shell text is not in Sanity:** fixed labels repeated by a component or page template (card/link labels, pillar/extension/case-study template labels, proof-strip and comparison-table labels) live in `lib/shell.ts` (decided 2026-12-07).
 - **SEO fields on every page and document:** title, meta description, social image.
 - **Rules in the schema:** required fields, title ≤ 60 chars, description ≤ 155 chars, alt text required on every image.
 - **Roles:** staff = Editor, developers = Administrator.

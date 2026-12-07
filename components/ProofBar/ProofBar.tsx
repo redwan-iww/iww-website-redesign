@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Icon } from "@/components/Icon/Icon";
 import { getFacts, getSiteSettings } from "@/sanity/content";
 import s from "./ProofBar.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * Proof bar (mock 01-homepage section 3, row 1): partner badge · extensions · installs · rating.
@@ -11,7 +12,8 @@ import s from "./ProofBar.module.css";
  */
 export async function ProofBar() {
   const [settings, facts] = await Promise.all([getSiteSettings(), getFacts()]);
-  const { proof, partnerBadge: badge } = settings;
+  const { partnerBadge: badge } = settings;
+  const proof = SHELL.proof;
 
   const stats = [
     { key: "extensions", value: facts.extensionCount, label: proof.extensionsLabel, star: false },

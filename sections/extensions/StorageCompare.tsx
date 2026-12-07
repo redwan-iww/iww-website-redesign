@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
 import { Icon } from "@/components/Icon/Icon";
-import { getExtensions, getExtensionsPage, getSiteSettings } from "@/sanity/content";
+import { getExtensions, getExtensionsPage } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
 import s from "./StorageCompare.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * "Which storage extension is right for you?" (04-extensions-hub section 4): #FAFAFA.
@@ -12,11 +13,10 @@ import s from "./StorageCompare.module.css";
  * Mobile: one mini-card per product with the same rows. Unconfirmed values show a dash.
  */
 export async function StorageCompare() {
-  const [{ compare: c }, all, { cardLabels }] = await Promise.all([
-    getExtensionsPage(),
-    getExtensions(),
-    getSiteSettings(),
-  ]);
+  const [{ compare }, all] = await Promise.all([getExtensionsPage(), getExtensions()]);
+  // Section copy from Sanity; the table labels are shell text.
+  const c = { ...compare, ...SHELL.compare };
+  const cardLabels = SHELL.cards;
   const items = c.slugs
     .map((slug) => all.find((e) => e.slug === slug))
     .filter((e): e is Extension => Boolean(e));
