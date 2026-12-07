@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
 import type { ServicePillar } from "@/sanity/types";
 import s from "./PillarCard.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   pillar: ServicePillar;
@@ -10,11 +11,9 @@ type Props = {
    * card  = Services hub card (bordered): icon · title · "Best for" · 3 capabilities · link.
    */
   variant?: "plain" | "card";
-  /** plain only: short shared link text ("Learn more →"); the pillar name is added for screen readers. */
-  linkLabel?: string;
 };
 
-export function PillarCard({ pillar, variant = "card", linkLabel }: Props) {
+export function PillarCard({ pillar, variant = "card" }: Props) {
   const href = `/services/${pillar.slug}/`;
 
   if (variant === "plain") {
@@ -29,15 +28,9 @@ export function PillarCard({ pillar, variant = "card", linkLabel }: Props) {
         <h3 className={s.title}>{pillar.title}</h3>
         <p className={s.text}>{pillar.summary}</p>
         <Link href={href} className={s.link}>
-          {linkLabel ? (
-            <>
-              {linkLabel.replace(/\s*→\s*$/, "")}
-              <span className="visually-hidden">: {pillar.title}</span>
-              {/→\s*$/.test(linkLabel) && <span aria-hidden="true">&nbsp;→</span>}
-            </>
-          ) : (
-            pillar.learnLinkLabel
-          )}
+          {SHELL.cards.learnMore}
+          <span className="visually-hidden">: {pillar.title}</span>
+          <span aria-hidden="true">&nbsp;→</span>
         </Link>
       </article>
     );

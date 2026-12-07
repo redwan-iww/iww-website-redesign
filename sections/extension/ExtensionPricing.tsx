@@ -1,8 +1,8 @@
 import { Button } from "@/components/Button/Button";
 import { PlanCards } from "@/components/Pricing/PlanCards";
-import { getExtensionsPage } from "@/sanity/content";
 import type { Extension, ExtensionPageContent } from "@/sanity/types";
 import s from "./ExtensionPricing.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   extension: Extension;
@@ -14,7 +14,7 @@ type Props = {
  * button + small line. Hidden when no plan has a confirmed price.
  */
 export async function ExtensionPricing({ extension: e, pricing }: Props) {
-  const { detail } = await getExtensionsPage();
+  const detail = SHELL.extension;
   if (!e.plans?.some((p) => p.price)) return null;
   const trial = e.page?.hero?.trialLabel && e.marketplaceUrl;
   const note = [pricing.note, pricing.currency && `${detail.pricesInLabel} ${pricing.currency}`]

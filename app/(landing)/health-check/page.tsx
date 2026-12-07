@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { getHealthCheckPage, getServicesPage } from "@/sanity/content";
+import { getHealthCheckPage } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { FormHero } from "@/sections/FormHero";
 import { WhatWeBuild } from "@/sections/pillar/WhatWeBuild";
 import { WhoFor } from "@/sections/pillar/WhoFor";
 import { StepsSection } from "@/sections/StepsSection";
 import { TestimonialSection } from "@/sections/TestimonialSection";
+import { SHELL } from "@/lib/shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHealthCheckPage();
@@ -15,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Health Check landing page (09-health-check): minimal header, no breadcrumb.
 export default async function HealthCheckPage() {
-  const [page, { pillarTemplate: t }] = await Promise.all([getHealthCheckPage(), getServicesPage()]);
+  const page = await getHealthCheckPage();
+  const t = SHELL.pillar;
   const { hero } = page;
   return (
     <>

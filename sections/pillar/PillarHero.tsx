@@ -1,10 +1,12 @@
 import { fillFacts, getFacts, getServicesPage } from "@/sanity/content";
 import type { ServicePillar } from "@/sanity/types";
 import { FormHero } from "@/sections/FormHero";
+import { SHELL } from "@/lib/shell";
 
 /** Pillar hero (03-service-pillar section 2): the shared form hero, form preset to this pillar. */
 export async function PillarHero({ pillar }: { pillar: ServicePillar }) {
-  const [facts, { breadcrumb, pillarTemplate: t }] = await Promise.all([getFacts(), getServicesPage()]);
+  const [facts, { breadcrumb }] = await Promise.all([getFacts(), getServicesPage()]);
+  const t = SHELL.pillar;
   const { hero } = pillar.page;
 
   return (

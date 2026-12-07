@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/sanity/content";
 import type { Testimonial } from "@/sanity/types";
 import s from "./TestimonialCard.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   testimonial: Testimonial;
@@ -30,12 +30,11 @@ export async function TestimonialCard({ testimonial: t, variant = "quote" }: Pro
   const roleLine = [t.role, t.company].filter(Boolean).join(", ");
 
   if (variant === "review") {
-    const { cardLabels } = await getSiteSettings();
     const stars = t.stars ?? 0;
     return (
       <figure className={`card ${s.review}`}>
         {stars > 0 && (
-          <p className={s.stars} role="img" aria-label={cardLabels.starsLabel.replace("{n}", String(stars))}>
+          <p className={s.stars} role="img" aria-label={SHELL.cards.stars(stars)}>
             {Array.from({ length: stars }, (_, i) => (
               <Icon key={i} name="star-filled" size={16} />
             ))}

@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ExtensionCard } from "@/components/ExtensionCard/ExtensionCard";
-import { getExtensions, getExtensionsPage } from "@/sanity/content";
+import { getExtensions } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
 import s from "./CustomWorkRelated.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * Custom work + related extensions (05-extension-detail section 9): white.
  * Light-indigo banner ("Want it tailored…" + link), then up to 3 extensions from the same group.
  */
 export async function CustomWorkRelated({ extension: e }: { extension: Extension }) {
-  const [{ detail }, all] = await Promise.all([getExtensionsPage(), getExtensions()]);
+  const all = await getExtensions();
+  const detail = SHELL.extension;
   const related = all.filter((x) => x.category === e.category && x.slug !== e.slug).slice(0, 3);
 
   return (

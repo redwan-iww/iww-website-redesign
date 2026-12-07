@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { organizationSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { fillFacts, getContactPage, getFacts, getServicesPage, getSiteSettings } from "@/sanity/content";
+import { fillFacts, getContactPage, getFacts, getSiteSettings } from "@/sanity/content";
 import { ReachUs } from "@/sections/contact/ReachUs";
 import { FaqSection } from "@/sections/FaqSection";
 import { FormHero } from "@/sections/FormHero";
 import { StepsSection } from "@/sections/StepsSection";
+import { SHELL } from "@/lib/shell";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContactPage();
@@ -15,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Contact (11-contact). Links can preset the form with ?need=partner or ?need=extension.
 export default async function ContactPage() {
-  const [page, facts, { pillarTemplate: t }] = await Promise.all([getContactPage(), getFacts(), getServicesPage()]);
+  const [page, facts] = await Promise.all([getContactPage(), getFacts()]);
+  const t = SHELL.pillar;
   const { hero } = page;
   return (
     <>

@@ -127,14 +127,6 @@ export const siteSettings = defineType({
       ]),
       group: "form",
     },
-    { ...obj("proof", ["extensionsLabel", "installsLabel", "ratingLabel", "clientsLabel"].map((n) => str(n))), group: "labels" },
-    {
-      ...obj(
-        "cardLabels",
-        ["viewOnMarketplace", "viewDetails", "comingSoon", "readStory", "notifyEmailLabel", "notifyButton", "notifyThanks", "notifyError", "starsLabel"].map((n) => str(n)),
-      ),
-      group: "labels",
-    },
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });
@@ -164,14 +156,7 @@ export const homePage = defineType({
   type: "document",
   fields: [
     obj("hero", [str("heading"), str("highlight"), txt("text"), link("link"), str("reassurance")]),
-    obj("whatWeDo", [
-      str("heading"),
-      txt("text"),
-      str("linkLabel", {
-        title: "Link label",
-        description: "Short link text for all 4 services, e.g. “Learn more →”. Screen readers also hear the service name. Empty = each service's own homepage link label.",
-      }),
-    ]),
+    obj("whatWeDo", [str("heading"), txt("text")]),
     obj("extensions", [
       str("heading", { description: "“{installs}” = Facts → active installs." }),
       str("headingFallback"),
@@ -212,23 +197,10 @@ export const servicesPage = defineType({
       link("helpLink"),
     ]),
     faqBlock(),
-    obj(
-      "pillarTemplate",
-      [
-        str("formNote"),
-        str("partnerText"),
-        str("ratingLabel"),
-        str("whoForHeading"),
-        str("whoForText"),
-        link("whoForLink"),
-        str("proofHeading"),
-        str("caseLabel"),
-        str("processHeading"),
-        steps("projectSteps", { title: "“How a project works” steps" }),
-        str("pricingFallback"),
-      ],
-      { title: "Service pillar pages (shared)" },
-    ),
+    obj("pillarTemplate", [steps("projectSteps", { title: "“How a project works” steps" })], {
+      title: "Service pillar pages (shared)",
+      description: "Fixed labels on the pillar pages are in the code (lib/shell.ts).",
+    }),
     seo(),
   ],
   preview: { prepare: () => ({ title: "Services" }) },
@@ -254,14 +226,9 @@ export const extensionsPage = defineType({
       str("heading"),
       str("text"),
       refs("items", "extension", { title: "Extensions in the table" }),
-      ...["labelsHeading", "bestForLabel", "priceLabel", "ratingLabel", "emptyValue", "customText"].map((n) => str(n)),
+      str("customText"),
       link("customLink"),
     ]),
-    obj(
-      "detail",
-      [...["ratingLabel", "docsLabel", "guideLabel", "pricesInLabel", "customTitle", "customText", "relatedHeading"].map((n) => str(n)), link("customLink")],
-      { title: "Extension pages (shared)" },
-    ),
     seo(),
   ],
   preview: { prepare: () => ({ title: "Extensions" }) },
@@ -275,14 +242,6 @@ export const caseStudiesPage = defineType({
     str("breadcrumb"),
     pageHero(),
     obj("stories", [str("heading"), ref("featuredRef", "caseStudy", { title: "Featured story" })]),
-    obj(
-      "detail",
-      [
-        ...["eyebrow", "industryLabel", "servicesLabel", "resultLabel", "glanceTitle", "challengeLabel", "solutionLabel", "techLabel", "resultsLabel"].map((n) => str(n)),
-        link("backLink"),
-      ],
-      { title: "Story pages (shared)" },
-    ),
     seo(),
   ],
   preview: { prepare: () => ({ title: "Case studies" }) },

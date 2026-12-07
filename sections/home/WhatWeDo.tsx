@@ -18,7 +18,7 @@ export async function WhatWeDo() {
         </div>
         <div className={s.items}>
           {pillars.map((pillar) => (
-            <PillarCard key={pillar.slug} pillar={pillar} variant="plain" linkLabel={whatWeDo.linkLabel} />
+            <PillarCard key={pillar.slug} pillar={pillar} variant="plain" />
           ))}
         </div>
       </div>

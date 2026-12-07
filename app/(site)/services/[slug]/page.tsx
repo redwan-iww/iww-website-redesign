@@ -3,13 +3,14 @@ import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { getServicePillars, getServicesPage } from "@/sanity/content";
+import { getServicePillars } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { PillarHero } from "@/sections/pillar/PillarHero";
 import { PillarProcess } from "@/sections/pillar/PillarProcess";
 import { PillarProof } from "@/sections/pillar/PillarProof";
 import { WhatWeBuild } from "@/sections/pillar/WhatWeBuild";
 import { WhoFor } from "@/sections/pillar/WhoFor";
+import { SHELL } from "@/lib/shell";
 
 export async function generateStaticParams() {
   const pillars = await getServicePillars();
@@ -30,7 +31,7 @@ export default async function PillarPage({ params }: PageProps<"/services/[slug]
   const pillar = await getPillar((await params).slug);
   if (!pillar) notFound();
   const { page } = pillar;
-  const { pillarTemplate: t } = await getServicesPage();
+  const t = SHELL.pillar;
 
   return (
     <>

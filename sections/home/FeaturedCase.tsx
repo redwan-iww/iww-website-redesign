@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCaseStudies, getHomePage, getSiteSettings } from "@/sanity/content";
+import { getCaseStudies, getHomePage } from "@/sanity/content";
 import s from "./FeaturedCase.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * Featured case study (01-homepage section 6): #FAFAFA, one story.
@@ -10,10 +11,9 @@ import s from "./FeaturedCase.module.css";
  * text stays in one readable column.
  */
 export async function FeaturedCase() {
-  const [{ featuredCase }, stories, { cardLabels }] = await Promise.all([
+  const [{ featuredCase }, stories] = await Promise.all([
     getHomePage(),
     getCaseStudies(),
-    getSiteSettings(),
   ]);
   const story = stories.find((st) => st.slug === featuredCase.caseSlug);
   if (!story?.title) return null;
@@ -46,7 +46,7 @@ export async function FeaturedCase() {
 
         <div className={s.links}>
           <Link href={`/case-studies/${story.slug}/`} className={s.readLink}>
-            {cardLabels.readStory}
+            {SHELL.cards.readStory}
           </Link>
           <Link href={featuredCase.moreLink.href} className={s.moreLink}>
             {featuredCase.moreLink.label}

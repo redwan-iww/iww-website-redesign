@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon/Icon";
-import { getSiteSettings } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
 import { NotifyForm } from "./NotifyForm";
 import s from "./ExtensionCard.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   extension: Extension;
@@ -35,7 +35,7 @@ export function ExtensionIcon({ extension, className = "" }: { extension: Extens
 }
 
 export async function ExtensionCard({ extension, variant = "full" }: Props) {
-  const { cardLabels } = await getSiteSettings();
+  const cardLabels = SHELL.cards;
   const detailHref = `/extensions/${extension.slug}/`;
 
   if (variant === "simple") {

@@ -1,7 +1,7 @@
 import { ProcessSteps } from "@/components/ProcessSteps/ProcessSteps";
-import { getExtensionsPage } from "@/sanity/content";
 import type { ExtensionPageContent } from "@/sanity/types";
 import s from "./ExtensionDemo.module.css";
+import { SHELL } from "@/lib/shell";
 
 type Props = {
   demo: NonNullable<ExtensionPageContent["demo"]>;
@@ -14,7 +14,7 @@ type Props = {
  * the steps become the section (build note: never ship an empty video box).
  */
 export async function ExtensionDemo({ demo, docsUrl }: Props) {
-  const { detail } = await getExtensionsPage();
+  const detail = SHELL.extension;
   const video = demo.videoUrl;
 
   return (

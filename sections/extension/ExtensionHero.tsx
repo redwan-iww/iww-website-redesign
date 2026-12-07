@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon/Icon";
 import { getExtensionsPage, getSiteSettings } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
 import s from "./ExtensionHero.module.css";
+import { SHELL } from "@/lib/shell";
 
 const SUFFIX = " for Zoho CRM";
 
@@ -16,7 +17,8 @@ const SUFFIX = " for Zoho CRM";
  * Right: a real screenshot when there is one; otherwise the left column is the whole hero.
  */
 export async function ExtensionHero({ extension: e }: { extension: Extension }) {
-  const [{ breadcrumb, detail }, settings] = await Promise.all([getExtensionsPage(), getSiteSettings()]);
+  const [{ breadcrumb }, settings] = await Promise.all([getExtensionsPage(), getSiteSettings()]);
+  const detail = SHELL.extension;
   const hero = e.page?.hero ?? {};
   const mark = settings.triangleMark;
   const highlight = hero.highlight ?? (e.name.endsWith(SUFFIX) ? e.name.slice(0, -SUFFIX.length) : undefined);

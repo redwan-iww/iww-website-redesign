@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { getClientLogos, getSiteSettings } from "@/sanity/content";
+import { getClientLogos } from "@/sanity/content";
 import s from "./ClientLogos.module.css";
+import { SHELL } from "@/lib/shell";
 
 /**
  * Client logo strip (mock 01-homepage section 3, row 2): label + greyscale logos.
@@ -9,9 +10,9 @@ import s from "./ClientLogos.module.css";
  * Mobile: one horizontally scrolling row. Desktop: one row, evenly spread.
  */
 export async function ClientLogos() {
-  const [settings, logos] = await Promise.all([getSiteSettings(), getClientLogos()]);
+  const logos = await getClientLogos();
   if (logos.length === 0) return null;
-  const label = settings.proof.clientsLabel;
+  const label = SHELL.proof.clientsLabel;
 
   return (
     <div className={s.strip}>

@@ -86,23 +86,6 @@ export type SiteSettings = {
   };
   triangleMark: Image; // decorative IWW mark in navy heroes
   leadForm: LeadFormContent;
-  proof: {
-    extensionsLabel: string; // after facts.extensionCount
-    installsLabel: string; // after facts.activeInstalls
-    ratingLabel: string; // after facts.marketplaceRating
-    clientsLabel: string; // line above the client logos
-  };
-  cardLabels: {
-    viewOnMarketplace: string; // extension card link when a Marketplace URL is set
-    viewDetails: string; // extension card link to its own page
-    comingSoon: string; // extension not released yet
-    readStory: string; // case study card link
-    notifyEmailLabel: string; // coming-soon card: email field
-    notifyButton: string; // coming-soon card: "Notify me"
-    notifyThanks: string; // shown after a valid email
-    notifyError: string; // invalid email
-    starsLabel: string; // screen-reader text for review stars, "{n}" = number
-  };
   offices: Office[]; // first one is shown in the footer
   email: string;
   phone?: string;
@@ -137,9 +120,6 @@ export type HomePage = {
   whatWeDo: {
     heading: string;
     text: string;
-    /** Short link text for all 4 items, e.g. "Learn more →"; screen readers also hear the service.
-     *  Empty = each pillar's own "Homepage link label". */
-    linkLabel?: string;
   };
   extensions: {
     heading: string; // "{installs}" = facts.activeInstalls
@@ -210,19 +190,6 @@ export type ServicesPage = {
     heading: string;
     ids: string[];
   };
-  /** Labels shared by the 4 pillar pages (03-service-pillar), so each pillar only holds its own copy. */
-  pillarTemplate: {
-    formNote: string; // under the form's Continue button
-    partnerText: string; // hero trust line, before the rating
-    ratingLabel: string; // after the rating; hidden with it
-    whoForHeading: string; // "Is this you?"
-    whoForText: string; // "Sound familiar? That's exactly what we fix."
-    whoForLink: Link; // jumps to the hero form
-    proofHeading: string;
-    caseLabel: string; // small label on the case study card
-    processHeading: string;
-    pricingFallback: string; // shown while a pillar's starting price is unconfirmed
-  };
 };
 
 export type ExtensionsPage = {
@@ -238,24 +205,8 @@ export type ExtensionsPage = {
     heading: string;
     text: string;
     slugs: string[]; // storage extensions in the table
-    labelsHeading: string; // screen-reader name of the label column
-    bestForLabel: string;
-    priceLabel: string;
-    ratingLabel: string;
-    emptyValue: string; // shown in a cell whose fact is unconfirmed
     customText: string;
     customLink: Link;
-  };
-  /** Labels shared by every extension detail page. */
-  detail: {
-    ratingLabel: string; // hero proof row, after the rating
-    docsLabel: string; // "Documentation →"
-    guideLabel: string; // "Read the setup guide →"
-    pricesInLabel: string; // "Prices in" + currency
-    customTitle: string;
-    customText: string;
-    customLink: Link;
-    relatedHeading: string;
   };
 };
 
@@ -266,19 +217,6 @@ export type CaseStudiesPage = {
   stories: {
     heading: string;
     featuredSlug: string; // shown as the wide card; the rest are small cards
-  };
-  /** Labels shared by every story page. */
-  detail: {
-    eyebrow: string; // "Case study" (+ " · " + industry)
-    industryLabel: string;
-    servicesLabel: string;
-    resultLabel: string;
-    glanceTitle: string;
-    challengeLabel: string;
-    solutionLabel: string;
-    techLabel: string;
-    resultsLabel: string;
-    backLink: Link;
   };
 };
 
@@ -367,7 +305,6 @@ export type ServicePillar = {
   summary: string; // one line on the homepage card
   bestFor: string; // "Best for: …" line on the Services hub card
   capabilities: string[]; // 3 short lines on the Services hub card
-  learnLinkLabel: string; // homepage link, e.g. "Learn about implementation →"
   exploreLinkLabel: string; // Services hub link, e.g. "Explore implementation →"
   seo?: Seo;
   /** Copy written by the build team, not from a mock: IWW must review it (backlog M11). */
