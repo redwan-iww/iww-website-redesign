@@ -39,6 +39,19 @@ export function organizationSchema(settings: SiteSettings) {
   return { "@context": "https://schema.org", "@graph": [org, ...offices] };
 }
 
+/** WebSite (homepage): the site itself, published by the organisation. */
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "Insta Web Works",
+    url: `${SITE_URL}/`,
+    inLanguage: "en-AU",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
 /** Service (pillar pages). */
 export function serviceSchema(pillar: ServicePillar, path: string, description?: string) {
   return {

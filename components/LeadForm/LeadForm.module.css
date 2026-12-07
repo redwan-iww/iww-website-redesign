@@ -19,8 +19,8 @@
 }
 
 .stepLabel {
-  color: var(--color-grey);
-  font-size: var(--font-size-13);
+  color: var(--color-grey); /* 5.7:1 on white (AA) */
+  font-size: var(--font-size-14);
 }
 
 .back {

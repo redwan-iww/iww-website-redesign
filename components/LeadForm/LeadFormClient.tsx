@@ -128,23 +128,26 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
 
   // Field helpers -------------------------------------------------------------
   const errorId = (f: FieldName) => `${id}-${f}-error`;
+  // Required for the visitor (step 1 + step 2); budget and message are optional.
+  const REQUIRED: FieldName[] = ["name", "email", "need", "company", "teamSize", "timeline"];
   const fieldProps = (f: FieldName) => ({
     id: `${id}-${f}`,
     name: f,
     value: values[f],
+    required: REQUIRED.includes(f) || undefined,
     "aria-invalid": errors[f] ? true : undefined,
     "aria-describedby": errors[f] ? errorId(f) : undefined,
   });
   const errorText = (f: FieldName) =>
     errors[f] ? (
-      <p id={errorId(f)} className={s.error}>
+      <p id={errorId(f)} className={s.error} role="alert">
         {errors[f]}
       </p>
     ) : null;
 
   const textField = (f: FieldName, label: string, type = "text", autoComplete?: string) => (
     <div className={s.field}>
-      <label htmlFor={`${id}-${f}`} className="visually-hidden">
+      <label htmlFor={`${id}-${f}`} className={s.label}>
         {label}
       </label>
       <input
@@ -152,7 +155,6 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
         type={type}
         autoComplete={autoComplete}
         inputMode={type === "email" ? "email" : undefined}
-        placeholder={label}
         className={s.input}
         onChange={(e) => set(f)(e.target.value)}
       />
@@ -160,15 +162,15 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
     </div>
   );
 
-  const selectField = (f: FieldName, label: string, options: string[], showLabel = false) => (
+  const selectField = (f: FieldName, label: string, options: string[]) => (
     <div className={s.field}>
-      <label htmlFor={`${id}-${f}`} className={showLabel ? s.label : "visually-hidden"}>
+      <label htmlFor={`${id}-${f}`} className={s.label}>
         {label}
       </label>
       <div className={s.selectWrap}>
         <select {...fieldProps(f)} className={`${s.input} ${s.select}`} onChange={(e) => set(f)(e.target.value)}>
           <option value="" disabled>
-            {label}
+            {c.choosePrompt}
           </option>
           {options.map((o) => (
             <option key={o} value={o}>
@@ -193,10 +195,10 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
         <h2 ref={headingRef} tabIndex={-1} className={s.title}>
           {title}
         </h2>
-        <form className={s.form} noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
+        <form className={s.form} method="post" noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
           {textField("name", c.nameLabel, "text", "name")}
           {textField("email", c.emailLabel, "email", "email")}
-          {selectField("need", c.needLabel, c.needOptions, Boolean(need || urlNeed))}
+          {selectField("need", c.needLabel, c.needOptions)}
           <Button type="submit" fullWidth="always" className={s.submit}>
             {c.continueLabel}
           </Button>
@@ -220,6 +222,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
           {c.step2Title}
         </h2>
         <form
+          method="post"
           className={s.form}
           noValidate
           onSubmit={(e) => submit(e, ["company", "zoho", "teamSize", "timeline"], 3)}
@@ -238,6 +241,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
                   <input
                     type="radio"
                     name={`${id}-zoho`}
+                    required
                     id={i === 0 ? `${id}-zoho` : undefined}
                     value={o}
                     checked={values.zoho === o}
@@ -258,13 +262,12 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
           {c.budgetOptions.length > 0 && selectField("budget", c.budgetLabel, c.budgetOptions)}
 
           <div className={s.field}>
-            <label htmlFor={`${id}-message`} className="visually-hidden">
+            <label htmlFor={`${id}-message`} className={s.label}>
               {c.messageLabel}
             </label>
             <textarea
               {...fieldProps("message")}
               rows={3}
-              placeholder={c.messageLabel}
               className={`${s.input} ${s.textarea}`}
               onChange={(e) => set("message")(e.target.value)}
             />

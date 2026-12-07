@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
-import { organizationSchema } from "@/lib/schema";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { getHomePage, getSiteSettings } from "@/sanity/content";
 import { HomeHero } from "@/sections/home/HomeHero";
@@ -22,6 +22,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema(await getSiteSettings())} />
+      <JsonLd data={websiteSchema()} />
       <HomeHero />
       <ProofAndClients />
       <WhatWeDo />

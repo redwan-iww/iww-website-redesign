@@ -437,6 +437,8 @@ export type LeadFormContent = {
   needOptions: string[];
   /** Links can preset "What do you need?" with ?need=<key>, e.g. /contact/?need=partner. */
   needPresets: Record<string, string>;
+  /** First, empty choice in every dropdown, e.g. "Choose one". */
+  choosePrompt: string;
   continueLabel: string;
   // Step 2 (D1)
   backLabel: string;

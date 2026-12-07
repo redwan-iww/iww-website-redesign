@@ -30,7 +30,7 @@ export async function ClientLogos() {
                 width={logo.width}
                 height={logo.height}
                 className={s.logo}
-                style={{ "--ratio": logo.width / logo.height } as CSSProperties}
+                style={{ "--ratio": logo.width / logo.height, maxWidth: logo.width } as CSSProperties}
               />
             </li>
           ))}

@@ -46,7 +46,7 @@ export async function Footer() {
             <div key={column.title} className={s.column}>
               {/* Desktop: plain column */}
               <div className={s.desktopColumn}>
-                <h2 className={s.heading}>{column.title}</h2>
+                <h3 className={s.heading}>{column.title}</h3>
                 <LinkList column={column} />
               </div>
               {/* Mobile: collapsible row */}
@@ -63,7 +63,7 @@ export async function Footer() {
         </nav>
 
         <div className={s.contact}>
-          <h2 className={s.heading}>{footer.contactTitle}</h2>
+          <h3 className={s.heading}>{footer.contactTitle}</h3>
           <ul role="list" className={s.contactList}>
             {hq && (
               <li className={s.contactItem}>
