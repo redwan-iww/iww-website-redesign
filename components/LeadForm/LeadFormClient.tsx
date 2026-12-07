@@ -193,7 +193,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
         <h2 ref={headingRef} tabIndex={-1} className={s.title}>
           {title}
         </h2>
-        <form className={s.form} noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
+        <form className={s.form} method="post" noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
           {textField("name", c.nameLabel, "text", "name")}
           {textField("email", c.emailLabel, "email", "email")}
           {selectField("need", c.needLabel, c.needOptions, Boolean(need || urlNeed))}
@@ -220,6 +220,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
           {c.step2Title}
         </h2>
         <form
+          method="post"
           className={s.form}
           noValidate
           onSubmit={(e) => submit(e, ["company", "zoho", "teamSize", "timeline"], 3)}

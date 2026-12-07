@@ -33,7 +33,7 @@ export function NotifyForm({ product, labels }: Props) {
   }
 
   return (
-    <form className={s.notify} noValidate onSubmit={submit}>
+    <form className={s.notify} method="post" noValidate onSubmit={submit}>
       <label htmlFor={id} className="visually-hidden">
         {labels.email} ({product})
       </label>
