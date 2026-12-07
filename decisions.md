@@ -56,3 +56,5 @@ Settle every item here before writing plan.md, steps.md and CLAUDE.md.
 | 2026-12-07 | Homepage "What we do" links read "Learn more →" instead of "Learn about … →"; screen readers still hear the service name. Departs from docs/08 "never Read more" by the user's choice |
 | 2026-12-07 | Shell text moves from Sanity into code (`lib/shell.ts`): card & link labels and page-template labels. Form, accessibility, nav, footer and closing CTA text stay in Sanity |
 | 2026-12-07 | Lead form fields show a visible label above each field (no placeholder-only fields), from the office UX review; the mocks showed placeholders. Dropdowns start with "Choose one" (Sanity) |
+| 2026-12-07 | Homepage extension cards show the price and Marketplace rating (from Sanity), by the user's choice; the homepage mock said "no prices, no ratings" on these cards |
+| 2026-12-07 | Extension prices and ratings are the real Zoho Marketplace values (US$; ratings with their count, shown from 3 ratings). No site-wide "Zoho Marketplace rating": the Marketplace has none |
