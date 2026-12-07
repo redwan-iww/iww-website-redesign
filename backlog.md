@@ -26,6 +26,7 @@ Things found during the build that we will handle later. Not part of the current
 | M17 | Load third-party scripts (Zoho SalesIQ, analytics) only on site pages, never on `/studio` | The Studio shares the site's address with credentials allowed: a script on the same origin could act as a logged-in editor | Step 7.14 |
 | ~~M18~~ | ✅ Done 2026-12-05 (title now 55 characters). Services hub SEO title was 63 characters (docs/08 wording); shorten to 60 or fewer in Sanity | Sanity flags it; search results cut longer titles | Step 7.9 |
 | M19 | At launch (step 10.4): set `NEXT_PUBLIC_SITE_URL=https://instawebworks.com.au` in Vercel (Production) and redeploy | Until it is set, every page says "noindex", robots.txt blocks crawlers and canonical URLs point at the vercel.app address, so the new site stays out of Google before launch | Step 8.2 |
+| M20 | Delete the temporary Sanity Editor token "Temporary cleanup" (sanity.io/manage → API → Tokens) and empty `SANITY_API_WRITE_TOKEN` in `.env.local` | It can change all content; only kept while content fixes are still being done (2026-12-07) | Quick tasks |
 
 **Old service URLs to redirect (M2):**
 - Implement & Migrate: `/zoho-crm-implementation/`
