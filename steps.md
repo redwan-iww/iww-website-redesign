@@ -7,10 +7,16 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Each page section:** build mobile first, then desktop at 768px. Tick each box separately: `— [ ] mobile [ ] desktop`. The step is done (`[x]` at the start) only when both match their mocks (`docs/v2/pages/NN-*/`).
 - Shared parts (nav, mobile menu, closing CTA, footer) are built once in phase 3; pages only reuse them.
 - **Every "Full-page check" step** (and the end of every page) runs the `page-check` skill (`.claude/skills/page-check/`): rendered page vs the saved desktop and mobile PNGs, plus overflow, H1, alt text and links at all check widths.
-- **Mock first (phases 1–6):** page text goes in `content/` (from the page's `*-prompts.md`), never inside components. Phase 7 moves it into Sanity.
+- **Content:** page text, facts and images come from Sanity (moved from `content/` in phase 7). Fixed labels that repeat in a component or page template (shell text) live in `lib/shell.ts` (decided 2026-12-07).
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 7 of 10 phases done (phase 1: 1.1 deferred · phase 7: 7.12–7.13 waiting on you, 7.16–7.19 Zoho deferred) · phase 8 done · phase 9: 6 of 7 (9.4 needs Zoho)
+**Progress:** 7 of 10 phases done (updated 2026-12-07)
+- Phase 1: 1.1 deferred
+- Phase 7: 7.12 (draft preview test) and 7.13 (team invites) waiting on you · 7.16–7.19 Zoho deferred
+- Phase 8: done · Phase 9: 6 of 7 (9.4 needs the Zoho route)
+- Phase 10 (launch): not started
+
+**Changes since QA (2026-12-07, live):** nav marks the current section · Health Check uses the full header · "What we do" links read "Learn more →" (smaller, medium weight) · shell text moved into `lib/shell.ts` (every page checked: same text as before)
 
 ---
 
