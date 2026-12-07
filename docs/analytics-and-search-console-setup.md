@@ -15,6 +15,8 @@ For GA4 you provide one thing: the Measurement ID, which looks like `G-AB12CD34E
 
 I'll then add it to the site, loaded after the page is ready so speed stays at 90+, and set up the form submission as a conversion. I'll verify it on the live site before telling you it works.
 
+> **Update 2026-12-07: the GA4 code is already built into the site** (`components/Analytics`, plus form events `form_start`, `form_step_1_complete` and `generate_lead`). To switch it on, only add `NEXT_PUBLIC_GA_ID` = `G-…` in Vercel → Settings → Environment Variables (Production) and redeploy. Then mark `generate_lead` as a key event in GA. The manual steps below are kept for reference.
+
 ### Adding GA4 by hand
 
 GA4 needs a small code change, because the tag must be on every page. GA4 has no settings page where you can add the site without code. Done by hand:

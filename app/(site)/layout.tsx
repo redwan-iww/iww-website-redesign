@@ -1,4 +1,5 @@
 import { ClosingCta } from "@/components/ClosingCta/ClosingCta";
+import { Analytics } from "@/components/Analytics/Analytics";
 import { Footer } from "@/components/Footer/Footer";
 import { FirstTouch } from "@/components/LeadForm/FirstTouch";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <main id="main">{children}</main>
       <ClosingCta />
       <Footer />
+      <Analytics />
     </>
   );
 }

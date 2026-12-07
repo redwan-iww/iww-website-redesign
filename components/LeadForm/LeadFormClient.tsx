@@ -5,6 +5,7 @@ import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
 import type { LeadFormContent } from "@/sanity/types";
 import { BookingCalendar } from "./BookingCalendar";
+import { track } from "./analytics";
 import { type LeadTracking, captureFirstTouch, getTracking } from "./tracking";
 import s from "./LeadForm.module.css";
 
@@ -65,6 +66,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
   const headingRef = useRef<HTMLHeadingElement>(null);
   // The finished submission (step 7.16 sends it; nothing is sent yet).
   const leadRef = useRef<LeadPayload | null>(null);
+  const started = useRef(false); // form_start is sent once per page view
 
   // Remember where this visit started, in case this is the landing page.
   useEffect(() => {
@@ -108,6 +110,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
       document.getElementById(`${id}-${firstInvalid}`)?.focus();
       return;
     }
+    if (next === 2) track("form_step_1_complete", { form_name: formName, need: values.need });
     if (next === 3) {
       // Honeypot: people never see this field; bots fill it in. Show success, keep nothing.
       const trap = event.currentTarget.elements.namedItem(HONEYPOT) as HTMLInputElement | null;
@@ -117,6 +120,7 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
         // Contact opened from a partner link counts as the Partners form (08-partners notes).
         const name = needParam === "partner" ? "partners" : formName;
         leadRef.current = { ...values, ...getTracking(name) };
+        track("generate_lead", { form_name: name, need: values.need });
         // Until the Zoho route exists (7.16), show the payload in the dev console for checking.
         if (process.env.NODE_ENV === "development") console.info("[lead]", JSON.stringify(leadRef.current));
       }
@@ -195,7 +199,17 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
         <h2 ref={headingRef} tabIndex={-1} className={s.title}>
           {title}
         </h2>
-        <form className={s.form} method="post" noValidate onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}>
+        <form
+          className={s.form}
+          method="post"
+          noValidate
+          onFocus={() => {
+            if (started.current) return;
+            started.current = true;
+            track("form_start", { form_name: formName });
+          }}
+          onSubmit={(e) => submit(e, ["name", "email", "need"], 2)}
+        >
           {textField("name", c.nameLabel, "text", "name")}
           {textField("email", c.emailLabel, "email", "email")}
           {selectField("need", c.needLabel, c.needOptions)}
