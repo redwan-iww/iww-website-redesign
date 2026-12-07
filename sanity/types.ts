@@ -89,6 +89,7 @@ export type SiteSettings = {
   offices: Office[]; // first one is shown in the footer
   email: string;
   phone?: string;
+  showPhone?: boolean; // unticked = the phone is hidden everywhere
   social: { platform: SocialPlatform; url: string; label: string }[];
   defaultSeo: Seo;
 };
@@ -113,7 +114,8 @@ export type HomePage = {
   hero: {
     heading: string; // first part of the H1
     highlight: string; // last words of the H1, in amber on their own line
-    text: string;
+    text: string; // may use {extensions} / {installs} from Facts
+    textFallback?: string; // shown when a fact the text needs is empty
     link: Link; // "Book a Free Health Check →", jumps to the form
     reassurance: string; // "Free 30-min review · No obligation"
   };
@@ -351,7 +353,8 @@ export type Extension = {
   icon?: Image; // empty = initials tile (never invent a logo)
   initials: string; // shown on the tile when there is no icon
   price?: string; // e.g. "From $10/month"; empty = hidden (never invent)
-  rating?: string; // e.g. "5.0"; empty = hidden
+  rating?: string; // Zoho Marketplace average, e.g. "4.5"; hidden unless ratingCount ≥ MIN_RATINGS
+  ratingCount?: number; // number of ratings on the Zoho Marketplace
   marketplaceUrl?: string;
   comingSoon?: boolean;
   plans?: Plan[]; // extension page pricing cards

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
+import { RatingCount } from "@/components/RatingCount/RatingCount";
 import { Icon } from "@/components/Icon/Icon";
 import { getExtensions, getExtensionsPage } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
@@ -28,6 +29,7 @@ export async function StorageCompare() {
       <span className={s.rating}>
         <Icon name="star-filled" size={20} className={s.star} />
         {e.rating}
+        <RatingCount count={e.ratingCount} short />
       </span>
     ) : (
       c.emptyValue
@@ -35,7 +37,8 @@ export async function StorageCompare() {
   const rows: { label: string; value: (e: Extension) => ReactNode }[] = [
     { label: c.bestForLabel, value: (e) => e.bestIfYouUse ?? c.emptyValue },
     { label: c.priceLabel, value: (e) => e.price ?? c.emptyValue },
-    { label: c.ratingLabel, value: rating },
+    // No row of dashes: the Rating row only appears once an extension has a confirmed rating.
+    ...(items.some((e) => e.rating) ? [{ label: c.ratingLabel, value: rating }] : []),
   ];
   const detailLink = (e: Extension) => (
     <Link href={`/extensions/${e.slug}/`} className={s.link}>

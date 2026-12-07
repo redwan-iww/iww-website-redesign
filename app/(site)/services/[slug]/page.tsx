@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
-import { getServicePillars } from "@/sanity/content";
+import { fillFacts, getFacts, getServicePillars } from "@/sanity/content";
 import { FaqSection } from "@/sections/FaqSection";
 import { PillarHero } from "@/sections/pillar/PillarHero";
 import { PillarProcess } from "@/sections/pillar/PillarProcess";
@@ -31,11 +31,13 @@ export default async function PillarPage({ params }: PageProps<"/services/[slug]
   const pillar = await getPillar((await params).slug);
   if (!pillar) notFound();
   const { page } = pillar;
+  const facts = await getFacts();
+  const schemaDescription = pillar.seo?.description ? fillFacts(pillar.seo.description, facts) : undefined;
   const t = SHELL.pillar;
 
   return (
     <>
-      <JsonLd data={serviceSchema(pillar, `/services/${pillar.slug}/`, pillar.seo?.description)} />
+      <JsonLd data={serviceSchema(pillar, `/services/${pillar.slug}/`, schemaDescription)} />
       <PillarHero pillar={pillar} />
       <WhoFor
         heading={t.whoForHeading}

@@ -25,7 +25,7 @@ export async function HomeExtensions() {
             <p className={s.text}>{content.text}</p>
           </div>
           <Link href="/extensions/" className={s.allLink}>
-            {content.allLinkLabel.replace("{count}", String(all.length))}
+            {content.allLinkLabel.replace("{count}", facts.extensionCount ?? String(all.length))}
           </Link>
         </div>
 

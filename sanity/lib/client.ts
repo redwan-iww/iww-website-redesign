@@ -1,12 +1,16 @@
 import { createClient } from "next-sanity";
 import { apiVersion, dataset, projectId } from "../env";
 
-/** Published content, served from Sanity's CDN. */
+/**
+ * Published content, read from the live API rather than Sanity's CDN: the result is cached by
+ * Next ("use cache") until the publish webhook clears it, and the CDN can still hold the old
+ * answer for a while after a publish, which would then stay cached until the next publish.
+ */
 export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true,
+  useCdn: false,
   perspective: "published",
 });
 

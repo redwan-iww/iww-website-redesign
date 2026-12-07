@@ -1,4 +1,5 @@
 import { Icon } from "@/components/Icon/Icon";
+import { RatingCount } from "@/components/RatingCount/RatingCount";
 import { TestimonialCard } from "@/components/TestimonialCard/TestimonialCard";
 import { getTestimonials } from "@/sanity/content";
 import type { Extension, ExtensionPageContent } from "@/sanity/types";
@@ -28,6 +29,7 @@ export async function ExtensionReviews({ extension: e, reviews }: Props) {
               <strong>{e.rating}</strong>
               <Icon name="star-filled" size={20} className={s.star} />
               {reviews.ratingLabel}
+              <RatingCount count={e.ratingCount} />
             </p>
           )}
         </div>

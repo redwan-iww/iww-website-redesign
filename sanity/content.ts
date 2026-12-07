@@ -120,11 +120,10 @@ function rename(o: Raw | undefined, from: string, to: string) {
 }
 
 /**
- * Lists follow each document's "order" field. Until editors set it, the order of the
- * approved mocks is used (Sanity itself returns documents in id order).
+ * Lists follow each document's "order" field. Until editors set it, this fallback order is used (Sanity itself returns documents in id order).
  */
 const MOCK_ORDER: Record<string, string[]> = {
-  extension: ["workdrive", "sharepoint", "onedrive", "dropbox", "de-duplicate", "google-address-toolkit", "easy-mysql-sync", "deluge-code-backup", "store-tracker", "easy-email"],
+  extension: ["workdrive", "workdrive-core", "sharepoint", "onedrive", "dropbox", "attachment-backup", "google-address-toolkit", "shopify", "easy-mysql-sync", "easy-email", "deluge-code-backup"],
   caseStudy: ["furlong-painting", "beri", "study-village"],
 };
 
@@ -141,11 +140,20 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   const form = s.leadForm as Raw;
   form.needPresets = Object.fromEntries(((form.needPresets as Raw[]) ?? []).map((p) => [p.key, p.option]));
   for (const k of ["budgetOptions", "needOptions", "zohoOptions", "teamSizeOptions", "timelineOptions"]) form[k] ??= [];
+  // "Show phone number" unticked: the phone is hidden everywhere it would appear.
+  if (s.showPhone !== true) delete s.phone;
   return s as unknown as SiteSettings;
 }
 
+/**
+ * The extension count is not typed in: it is the number of extension documents that are
+ * not "coming soon" (= published on the Zoho Marketplace), so the count, the list and every
+ * "{extensions}" text always agree.
+ */
 export async function getFacts(): Promise<Facts> {
-  return (await load()).one("facts") as Facts;
+  const { one, docs } = await load();
+  const count = (docs("extension") as Raw[]).filter((e) => !e.comingSoon).length;
+  return { ...(one("facts") as Facts), extensionCount: count ? String(count) : undefined };
 }
 
 export async function getClientLogos(): Promise<ClientLogo[]> {
@@ -167,9 +175,16 @@ export async function getServicePillars(): Promise<ServicePillar[]> {
   return (pillars as unknown as ServicePillar[]).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }
 
+/** A Marketplace rating is shown only when this many people have rated (one 5.0 says little). */
+export const MIN_RATINGS = 3;
+
 export async function getExtensions(): Promise<Extension[]> {
   const list = byOrder("extension", (await load()).docs("extension") as Raw[]);
   for (const e of list) {
+    if (!(typeof e.ratingCount === "number" && e.ratingCount >= MIN_RATINGS)) {
+      delete e.rating;
+      delete e.ratingCount;
+    }
     const page = e.page as Raw | undefined;
     rename(page?.reviews as Raw, "items", "ids");
     rename(page?.faq as Raw, "items", "ids");
@@ -254,9 +269,8 @@ export async function getHealthCheckPage(): Promise<HealthCheckPage> {
 }
 
 export async function getAboutPage(): Promise<AboutPage> {
-  const { one } = await load();
+  const [{ one }, facts] = await Promise.all([load(), getFacts() as Promise<Raw>]);
   const p = one("aboutPage") as Raw;
-  const facts = one("facts") as Raw;
   const numbers = p.numbers as Raw;
   // Numbers point at Facts fields; an empty fact hides that number.
   numbers.items = ((numbers.items as Raw[]) ?? []).map((n) => ({ value: facts[n.fact as string], suffix: n.suffix, label: n.label }));

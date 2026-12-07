@@ -82,7 +82,17 @@ export const siteSettings = defineType({
       group: "footer",
     },
     { ...str("email", { required: true }), group: "footer" },
-    { ...str("phone", { description: FACT_NOTE }), group: "footer" },
+    { ...str("phone", { description: "e.g. +61 422 398 067. " + FACT_NOTE }), group: "footer" },
+    {
+      ...defineField({
+        name: "showPhone",
+        title: "Show phone number on the site",
+        type: "boolean",
+        description: "Untick to hide the phone everywhere (footer, menu, Contact page) without deleting it.",
+        initialValue: true,
+      }),
+      group: "footer",
+    },
     {
       ...list(
         "social",
@@ -136,10 +146,14 @@ export const facts = defineType({
   name: "facts",
   title: "Facts",
   type: "document",
-  description: FACT_NOTE,
+  description:
+    FACT_NOTE +
+    " Texts anywhere on the site use {extensions} and {installs} instead of typing the numbers. The extension count is not typed here: it is the number of extensions not marked “Coming soon”.",
   fields: [
-    str("extensionCount", { description: "e.g. “7+”. " + FACT_NOTE }),
-    str("activeInstalls", { description: "e.g. “500+”. " + FACT_NOTE }),
+    str("activeInstalls", {
+      title: "Marketplace installs",
+      description: "Total installs shown on the Zoho Marketplace, e.g. “1,800+”. Used wherever a text says {installs}. " + FACT_NOTE,
+    }),
     str("marketplaceRating", { description: "e.g. “5.0”. " + FACT_NOTE }),
     str("clientsServed", { description: FACT_NOTE }),
     str("yearsInBusiness", { description: FACT_NOTE }),
@@ -156,10 +170,17 @@ export const homePage = defineType({
   title: "Homepage",
   type: "document",
   fields: [
-    obj("hero", [str("heading"), str("highlight"), txt("text"), link("link"), str("reassurance")]),
+    obj("hero", [
+      str("heading"),
+      str("highlight"),
+      txt("text", { description: "May use {extensions} and {installs} (from Facts)." }),
+      txt("textFallback", { description: "Shown when a fact the text needs is empty." }),
+      link("link"),
+      str("reassurance"),
+    ]),
     obj("whatWeDo", [str("heading"), txt("text")]),
     obj("extensions", [
-      str("heading", { description: "“{installs}” = Facts → active installs." }),
+      str("heading", { description: "“{installs}” = Facts → Marketplace installs." }),
       str("headingFallback"),
       txt("text"),
       str("allLinkLabel", { description: "“{count}” = number of extensions." }),

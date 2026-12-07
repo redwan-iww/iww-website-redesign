@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button } from "@/components/Button/Button";
 import { ExtensionIcon } from "@/components/ExtensionCard/ExtensionCard";
+import { RatingCount } from "@/components/RatingCount/RatingCount";
 import { Icon } from "@/components/Icon/Icon";
 import { getExtensionsPage, getSiteSettings } from "@/sanity/content";
 import type { Extension } from "@/sanity/types";
@@ -30,6 +31,7 @@ export async function ExtensionHero({ extension: e }: { extension: Extension }) 
         <strong>{e.rating}</strong>
         <Icon name="star-filled" size={22} className={s.star} />
         {detail.ratingLabel}
+        <RatingCount count={e.ratingCount} />
       </>
     ),
     e.price,
