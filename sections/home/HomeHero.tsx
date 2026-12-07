@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { LeadForm } from "@/components/LeadForm/LeadForm";
-import { getHomePage, getSiteSettings } from "@/sanity/content";
+import { fillFacts, getFacts, getHomePage, getSiteSettings } from "@/sanity/content";
 import s from "./HomeHero.module.css";
 
 /**
@@ -9,7 +9,8 @@ import s from "./HomeHero.module.css";
  * Mobile order: H1, line, form, reassurance line, link.
  */
 export async function HomeHero() {
-  const [{ hero }, settings] = await Promise.all([getHomePage(), getSiteSettings()]);
+  const [{ hero }, settings, facts] = await Promise.all([getHomePage(), getSiteSettings(), getFacts()]);
+  const text = fillFacts(hero.text, facts) ?? hero.textFallback;
   const mark = settings.triangleMark;
 
   return (
@@ -21,7 +22,7 @@ export async function HomeHero() {
           <h1 className={s.title}>
             {hero.heading} <span className={s.highlight}>{hero.highlight}</span>
           </h1>
-          <p className={s.text}>{hero.text}</p>
+          {text && <p className={s.text}>{text}</p>}
         </div>
 
         <div className={s.form}>

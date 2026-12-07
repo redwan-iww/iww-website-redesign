@@ -114,7 +114,8 @@ export type HomePage = {
   hero: {
     heading: string; // first part of the H1
     highlight: string; // last words of the H1, in amber on their own line
-    text: string;
+    text: string; // may use {extensions} / {installs} from Facts
+    textFallback?: string; // shown when a fact the text needs is empty
     link: Link; // "Book a Free Health Check →", jumps to the form
     reassurance: string; // "Free 30-min review · No obligation"
   };

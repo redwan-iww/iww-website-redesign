@@ -145,8 +145,15 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   return s as unknown as SiteSettings;
 }
 
+/**
+ * The extension count is not typed in: it is the number of extension documents that are
+ * not "coming soon" (= published on the Zoho Marketplace), so the count, the list and every
+ * "{extensions}" text always agree.
+ */
 export async function getFacts(): Promise<Facts> {
-  return (await load()).one("facts") as Facts;
+  const { one, docs } = await load();
+  const count = (docs("extension") as Raw[]).filter((e) => !e.comingSoon).length;
+  return { ...(one("facts") as Facts), extensionCount: count ? String(count) : undefined };
 }
 
 export async function getClientLogos(): Promise<ClientLogo[]> {
@@ -255,9 +262,8 @@ export async function getHealthCheckPage(): Promise<HealthCheckPage> {
 }
 
 export async function getAboutPage(): Promise<AboutPage> {
-  const { one } = await load();
+  const [{ one }, facts] = await Promise.all([load(), getFacts() as Promise<Raw>]);
   const p = one("aboutPage") as Raw;
-  const facts = one("facts") as Raw;
   const numbers = p.numbers as Raw;
   // Numbers point at Facts fields; an empty fact hides that number.
   numbers.items = ((numbers.items as Raw[]) ?? []).map((n) => ({ value: facts[n.fact as string], suffix: n.suffix, label: n.label }));

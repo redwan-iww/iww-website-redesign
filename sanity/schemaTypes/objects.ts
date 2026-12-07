@@ -44,6 +44,7 @@ export const seo = defineType({
       name: "description",
       type: "text",
       rows: 2,
+      description: "May use {extensions} and {installs} (from Facts) instead of typing the numbers.",
       validation: (r) => r.max(155).warning("Keep the description to 155 characters or fewer."),
     }),
     defineField({ name: "socialImage", title: "Social image", type: "imageWithAlt" }),

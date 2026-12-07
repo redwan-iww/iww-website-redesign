@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSiteSettings } from "@/sanity/content";
+import { fillFacts, getFacts, getSiteSettings } from "@/sanity/content";
 import type { Image, Seo } from "@/sanity/types";
 
 /**
@@ -37,9 +37,12 @@ type PageSeo = {
  * Twitter cards with the page's social image (or the default one).
  */
 export async function pageMetadata({ seo, path, title, description, image, noindex }: PageSeo): Promise<Metadata> {
-  const { defaultSeo } = await getSiteSettings();
+  const [{ defaultSeo }, facts] = await Promise.all([getSiteSettings(), getFacts()]);
   const t = seo?.title || title || defaultSeo?.title;
-  const d = seo?.description || description || defaultSeo?.description;
+  // Descriptions may use {extensions} / {installs}; one whose fact is empty is skipped.
+  const d = [seo?.description, description, defaultSeo?.description]
+    .map((x) => (x ? fillFacts(x, facts) : undefined))
+    .find(Boolean);
   const img = seo?.socialImage ?? image ?? defaultSeo?.socialImage;
   const images = img ? [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] : undefined;
 
