@@ -189,7 +189,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 
 ## Extra — AI content (user decision 2026-12-08, `decisions.md`)
 - [ ] A.1 Integrate & Automate: "AI meeting agent" item (bot icon); 5 items show as 3 + 2 — built, waiting for approval
-- [ ] A.2 Homepage: hero line "from AI meeting agents to our own Zoho Marketplace extensions"; "Why IWW" → "…custom logic and AI agents." — built, waiting for approval
+- [ ] A.2 Homepage: hero headline "Zoho CRM with AI, built around how your business actually works" + line "We engineer Zoho CRM and connect AI to it — like agents that turn your meetings into CRM updates…"; SEO description adds AI; "Why IWW" → "…custom logic and AI agents." — built, waiting for approval
 - [ ] A.3 Health Check: "Data quality & AI readiness" item; SEO description mentions AI readiness — built, waiting for approval
 - [ ] A.7 Homepage "AI for Zoho CRM" navy band after "What we do" (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); Integrate & Automate card line "…and add AI"; form option "AI for my CRM" (`?need=ai`) — built, waiting for approval
 - [ ] A.4 AI meeting agent case study — **waiting:** client name or anonymous wording, industry, real results (user to confirm with the client)
