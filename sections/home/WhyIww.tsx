@@ -49,8 +49,15 @@ export async function WhyIww() {
           </ol>
         </div>
 
-        <div className={s.partner}>
-          <span>{whyIww.partnerText}</span>{" "}
+        {/* Partner strip (user decision 2026-12-08): a bordered card, not a "What we do" service. */}
+        <div className={`card ${s.partner}`}>
+          <span className={s.partnerIcon} aria-hidden="true">
+            <Icon name="users" size={24} className={s.icon} />
+          </span>
+          <p className={s.partnerBody}>
+            {whyIww.partnerLabel && <span className={s.partnerLabel}>{whyIww.partnerLabel}</span>}
+            <span>{whyIww.partnerText}</span>
+          </p>
           <Link href={whyIww.partnerLink.href} className={s.partnerLink}>
             {whyIww.partnerLink.label}
           </Link>

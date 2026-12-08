@@ -159,6 +159,7 @@ export type HomePage = {
       textFallback?: string; // used if a fact in text is empty
     }[];
     process: string[]; // "Free Health Check → Fixed-price proposal → …"
+    partnerLabel?: string; // small label on the partner strip; empty = hidden
     partnerText: string;
     partnerLink: Link;
   };
