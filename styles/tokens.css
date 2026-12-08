@@ -174,6 +174,8 @@
   /* Homepage "What we do" 4 columns: 768 → 1280px. Title 18→22, text 15→17, link 14→16. */
   --wwd-title: clamp(1.125rem, 0.5625rem + 1.171875vw, 1.5rem);
   --wwd-text: clamp(0.9375rem, 0.65625rem + 0.5859vw, 1.125rem);
+  --wwd-card-pad: clamp(0.75rem, 0.1786rem + 1.1905vw, 1.25rem); /* card side padding: 12 → 20px, so 5 columns fit at 768px */
+  --wwd-gap: clamp(0.75rem, -0.1071rem + 1.7857vw, 1.5rem);      /* between the cards: 12 → 24px */
   --wwd-link: clamp(0.875rem, 0.78125rem + 0.1953vw, 0.9375rem); /* 14 → 15px: a quiet link under the 24px title */
   --color-input-border: #d4d4dc;   /* form fields: a firmer edge than --color-border-strong (hero mock) */
 
