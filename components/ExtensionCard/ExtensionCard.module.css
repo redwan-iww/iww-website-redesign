@@ -80,11 +80,17 @@
   grid-row: 1 / span 5;
 }
 
-/* "Most popular" pill: in the text column above the name on mobile, top-right corner on desktop. */
+/* "Most popular": tinted card + pill, the same style as the highlighted service card
+   ("New"). Pill in the text column above the name on mobile, top-right corner on desktop. */
+.isPopular {
+  border-color: var(--color-indigo);
+  background: var(--color-fill-indigo);
+}
+
 .popular {
   grid-column: 2;
   justify-self: start;
-  padding: var(--space-4) var(--space-12);
+  padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--color-amber);
   color: var(--color-ink);
@@ -92,7 +98,6 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -254,36 +259,38 @@
 @media (min-width: 768px) {
   .simple .popular {
     position: absolute;
-    top: var(--space-24);
-    right: var(--space-24);
+    top: var(--space-12);
+    right: var(--space-12);
   }
 
   .simple {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
-    padding: var(--space-32);
+    gap: var(--space-8);
+    padding: var(--space-28) var(--wwd-card-pad);
   }
 
+  /* Same quieter scale as the homepage service cards (user decision 2026-12-08). */
   .simple .iconBox {
     align-self: flex-start;
-    width: var(--space-64);
-    height: var(--space-64);
-    margin-bottom: var(--space-12);
+    width: var(--space-56);
+    height: var(--space-56);
+    margin-bottom: var(--space-16);
   }
 
   .simple .name {
-    font-size: var(--font-size-24);
+    font-size: var(--wwd-card-title);
   }
 
   .simple .summary {
-    font-size: var(--font-size-20);
+    font-size: var(--wwd-card-text);
   }
 
   .simple .meta {
     margin-top: auto;
-    font-size: var(--font-size-18);
+    padding-top: var(--space-12);
+    font-size: var(--wwd-card-text);
   }
 
   /* The price line takes the push-down; the link sits right under it. */
@@ -293,8 +300,9 @@
 
   .simple .link {
     margin-top: auto;
+    margin-bottom: calc(-1 * var(--space-12)); /* 44px tap area, without extra space at the bottom */
     min-height: var(--tap-target);
-    font-size: var(--font-size-20);
+    font-size: var(--wwd-card-text);
     font-weight: var(--font-weight-semibold);
   }
 

@@ -59,7 +59,7 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
   if (variant === "simple") {
     const toMarketplace = Boolean(extension.marketplaceUrl);
     return (
-      <article className={`card ${s.card} ${s.simple}`}>
+      <article className={`card ${s.card} ${s.simple} ${extension.popular ? s.isPopular : ""}`}>
         {/* "Most popular": one extension at most (Sanity tick box; user decision 2026-12-08). */}
         {extension.popular && <p className={s.popular}>{cardLabels.mostPopular}</p>}
         <ExtensionIcon extension={extension} />
