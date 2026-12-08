@@ -1,0 +1,66 @@
+/* Partner strip (user decisions 2026-12-08): solid indigo card, white text, amber label,
+   outline button; stacked on mobile, one row on desktop. Used on the homepage (Why IWW)
+   and the Services page, wherever white-label work is offered to Zoho partners. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-20);
+  border-radius: var(--radius-card);
+  background: var(--color-indigo);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-48);
+  height: var(--space-48);
+  border: var(--border-width) solid var(--color-on-dark-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-on-dark-card);
+}
+
+.icon svg {
+  color: var(--color-surface);
+}
+
+.body {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-medium);
+}
+
+.label {
+  color: var(--color-amber);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.button {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .strip {
+    flex-wrap: nowrap;
+    gap: var(--space-20);
+    padding: var(--space-28) var(--space-32);
+  }
+
+  .icon {
+    width: var(--space-56);
+    height: var(--space-56);
+  }
+
+  .body {
+    font-size: var(--font-size-18);
+  }
+}

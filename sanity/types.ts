@@ -186,6 +186,7 @@ export type ServicesPage = {
   areas: {
     heading: string;
     text: string;
+    partnerLabel?: string; // small label on the partner strip; empty = hidden
     partnerText: string;
     partnerLink: Link;
   };

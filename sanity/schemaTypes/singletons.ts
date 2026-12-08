@@ -219,7 +219,7 @@ export const servicesPage = defineType({
   fields: [
     str("breadcrumb"),
     pageHero(),
-    obj("areas", [str("heading"), str("text"), txt("partnerText"), link("partnerLink")]),
+    obj("areas", [str("heading"), str("text"), str("partnerLabel", { description: "Small label on the partner strip, e.g. “For Zoho partners”. Empty = hidden." }), txt("partnerText"), link("partnerLink")]),
     obj("whyUs", [
       str("heading"),
       list("points", [str("title"), txt("text"), txt("textFallback")], { preview: "title" }),
