@@ -20,11 +20,13 @@
 }
 
 /* Clean pill edge: light border + rounded corners (clips the asset's tinted corners). */
+/* Same partner badge style on every light background (homepage, About): thin border so the
+   white half has an edge, corners that follow the badge's own. */
 .badge {
   border: var(--border-width) solid var(--color-border-strong);
   height: var(--badge-height);
   width: auto;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-partner-badge);
 }
 
 .stat {
