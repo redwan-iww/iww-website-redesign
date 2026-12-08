@@ -41,13 +41,18 @@
     font-size: var(--font-size-20);
   }
 
+  /* 5 services: 3 + 2 equal cards, the 2 centred (user decision 2026-12-08; the mock had 4 in 2 × 2).
+     6 tracks, each card spans 2; the 4th card of 5 starts at track 2. */
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  /* 5 services: the last one (AI) runs full width, so no card sits alone. */
-  .grid > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .grid > * {
+    grid-column: span 2;
+  }
+
+  .grid > :nth-child(4):nth-last-child(2) {
+    grid-column: 2 / span 2;
   }
 
   .partner {

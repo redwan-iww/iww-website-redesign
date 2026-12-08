@@ -171,8 +171,8 @@ export async function getServicePillars(): Promise<ServicePillar[]> {
     rename(page?.faq as Raw, "items", "ids");
   }
   // Order as on the site (homepage and Services hub cards).
-  // AI for Zoho CRM is a separate 5th service (user decision 2026-12-08), last so it sits next to the homepage AI band.
-  const order = ["implement-migrate", "customise-develop", "integrate-automate", "support-training", "ai-for-zoho-crm"];
+  // AI for Zoho CRM is a separate 5th service, listed second everywhere (user decisions 2026-12-08).
+  const order = ["implement-migrate", "ai-for-zoho-crm", "customise-develop", "integrate-automate", "support-training"];
   return (pillars as unknown as ServicePillar[]).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }
 

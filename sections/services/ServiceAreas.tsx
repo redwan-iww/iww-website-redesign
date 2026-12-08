@@ -3,7 +3,7 @@ import { PillarCard } from "@/components/PillarCard/PillarCard";
 import { getServicePillars, getServicesPage } from "@/sanity/content";
 import s from "./ServiceAreas.module.css";
 
-/** "Find the right service" (02-services-hub section 3): pillar cards in a 2-column grid (an odd last card runs full width) + partner line. */
+/** "Find the right service" (02-services-hub section 3): pillar cards, 3 columns of equal cards on desktop + partner line. */
 export async function ServiceAreas() {
   const [{ areas }, pillars] = await Promise.all([getServicesPage(), getServicePillars()]);
 

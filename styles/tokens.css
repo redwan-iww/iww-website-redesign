@@ -175,6 +175,7 @@
   --wwd-title: clamp(1.125rem, 0.5625rem + 1.171875vw, 1.5rem);
   --wwd-card-title: clamp(1rem, 0.7143rem + 0.5952vw, 1.25rem);   /* homepage service card title: 16 → 20px */
   --wwd-card-text: clamp(0.875rem, 0.7321rem + 0.2976vw, 1rem);  /* card question, line, link: 14 → 16px */
+  --hub-card-pad: clamp(1rem, -0.7143rem + 3.5714vw, 2.5rem);     /* Services hub card side padding: 16 → 40px (3 columns) */
   --wwd-card-pad: clamp(0.75rem, 0.1786rem + 1.1905vw, 1.25rem); /* card side padding: 12 → 20px, so 5 columns fit at 768px */
   --wwd-gap: clamp(0.75rem, -0.1071rem + 1.7857vw, 1.5rem);      /* between the cards: 12 → 24px */
   --color-input-border: #d4d4dc;   /* form fields: a firmer edge than --color-border-strong (hero mock) */

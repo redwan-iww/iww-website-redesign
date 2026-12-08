@@ -218,7 +218,7 @@
   }
 
   .card {
-    padding: var(--space-28) var(--space-40);
+    padding: var(--space-28) var(--hub-card-pad);
   }
 
   .card .icon {
