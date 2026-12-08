@@ -179,6 +179,21 @@ export const homePage = defineType({
       str("reassurance"),
     ]),
     obj("whatWeDo", [str("heading"), txt("text")]),
+    obj(
+      "ai",
+      [
+        str("eyebrow", { description: "Small label above the heading, e.g. “New · AI for Zoho CRM”." }),
+        str("heading"),
+        str("highlight", { description: "Last words of the heading, in amber on their own line." }),
+        txt("text"),
+        iconItems("steps", { description: "How it works, in order (3 steps)." }),
+        str("proof", { description: "Short line under the steps. Only real, delivered work." }),
+        link("button"),
+        str("buttonNote", { description: "Small line next to the button." }),
+        link("link", { description: "Text link after the button." }),
+      ],
+      { title: "AI for Zoho CRM", description: "Navy band after “What we do”. Empty heading = section hidden." },
+    ),
     obj("extensions", [
       str("heading", { description: "“{installs}” = Facts → Marketplace installs." }),
       str("headingFallback"),

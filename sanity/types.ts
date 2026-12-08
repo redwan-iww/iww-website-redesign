@@ -123,6 +123,18 @@ export type HomePage = {
     heading: string;
     text: string;
   };
+  /** "AI for Zoho CRM" navy band after What we do; hidden when there is no heading. */
+  ai?: {
+    eyebrow?: string;
+    heading?: string;
+    highlight?: string;
+    text?: string;
+    steps?: { icon: IconName; title: string; text?: string }[];
+    proof?: string;
+    button?: Link;
+    buttonNote?: string;
+    link?: Link;
+  };
   extensions: {
     heading: string; // "{installs}" = facts.activeInstalls
     headingFallback: string; // used when the installs fact is empty

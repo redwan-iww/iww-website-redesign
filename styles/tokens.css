@@ -31,6 +31,8 @@
   /* ---------- Text on dark (navy / ink) ---------- */
   --color-text-on-dark: #ffffff;
   --color-text-on-dark-muted: #d4d5e3; /* "light grey" lines under headings (approx. from mocks) */
+  --color-on-dark-card: rgb(255 255 255 / 0.06);    /* see-through card on navy (homepage AI band) */
+  --color-on-dark-border: rgb(255 255 255 / 0.16);  /* its border, and pills on navy */
   --color-footer-link: #a0a0b0;
   --color-border-on-dark: rgb(255 255 255 / 0.16); /* dividers on ink / navy */
 

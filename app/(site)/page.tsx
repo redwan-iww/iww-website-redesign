@@ -6,6 +6,7 @@ import { getHomePage, getSiteSettings } from "@/sanity/content";
 import { HomeHero } from "@/sections/home/HomeHero";
 import { FeaturedCase } from "@/sections/home/FeaturedCase";
 import { HomeExtensions } from "@/sections/home/HomeExtensions";
+import { HomeAi } from "@/sections/home/HomeAi";
 import { WhatWeDo } from "@/sections/home/WhatWeDo";
 import { WhyIww } from "@/sections/home/WhyIww";
 import { ProofAndClients } from "@/sections/ProofAndClients";
@@ -26,6 +27,7 @@ export default async function HomePage() {
       <HomeHero />
       <ProofAndClients />
       <WhatWeDo />
+      <HomeAi />
       <HomeExtensions />
       <FeaturedCase />
       <WhyIww />
