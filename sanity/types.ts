@@ -318,7 +318,7 @@ export type ServicePillar = {
   icon: IconName;
   problem: string; // short question on the homepage, e.g. "Starting fresh or moving systems?"
   summary: string; // one line on the homepage card
-  tag?: string; // small amber tag after the title on the homepage card, e.g. "AI"; empty = hidden
+  tag?: string; // highlights the card (homepage + Services hub) with this word in an amber pill, e.g. "New"; empty = plain
   bestFor: string; // "Best for: …" line on the Services hub card
   capabilities: string[]; // 3 short lines on the Services hub card
   exploreLinkLabel: string; // Services hub link, e.g. "Explore implementation →"
@@ -343,7 +343,7 @@ export type ServicePillarPage = {
     text: string;
     items: { icon: IconName; title: string; text: string }[]; // 4
   };
-  proof: {
+  proof?: {
     caseSlug: string; // hidden if the story has no confirmed title
     testimonialId: string; // hidden if the quote is not confirmed
   };

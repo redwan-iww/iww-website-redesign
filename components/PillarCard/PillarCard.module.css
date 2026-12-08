@@ -53,17 +53,28 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* ---------- Featured (a pillar with a tag, e.g. "AI"; user decision 2026-12-08) ----------
+/* ---------- Featured (a pillar with a tag, e.g. "New"; user decision 2026-12-08) ----------
    The box is drawn by ::before around the item, so the 4 columns keep sharing rows.
    The tag pill sits in its top-right corner (out of the flow, so it takes no grid row). */
 .featured {
+  --featured-x: 0px;
+  --featured-y: 0px;
+  position: relative;
+}
+
+.plain.featured {
   --featured-x: calc(-1 * var(--space-12));
   --featured-y: calc(-1 * var(--space-20));
-  position: relative;
   isolation: isolate;
 }
 
-.featured::before {
+/* Services hub: the card itself is the box. */
+.card.featured {
+  border-color: var(--color-indigo);
+  background: var(--color-fill-indigo);
+}
+
+.plain.featured::before {
   content: "";
   position: absolute;
   inset: var(--featured-y) var(--featured-x);
@@ -161,7 +172,7 @@
 }
 
 @media (min-width: 768px) {
-  .featured {
+  .plain.featured {
     --featured-y: calc(-1 * var(--space-32));
   }
 

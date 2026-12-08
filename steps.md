@@ -188,12 +188,12 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 9.7 Remove `/dev/tokens`, `components/PagePlaceholder` and other test pages — removed `/dev/tokens`, `PagePlaceholder`, `MinimalHeader`
 
 ## Extra — AI content (user decision 2026-12-08, `decisions.md`)
-- [ ] A.1 Integrate & Automate: "AI meeting agent" item (bot icon); 5 items show as 3 + 2 — built, waiting for approval
+- [ ] A.1 New 5th service "AI for Zoho CRM" (`/services/ai-for-zoho-crm/`, pillar template, content in Sanity, 3 new FAQs); "What we build" lists with 5–6 items show 3 columns; homepage "What we do" 5 columns; Services page full-width 5th card; footer link; page-check passed — built, waiting for approval
 - [ ] A.2 Homepage: hero pill "✦ New: AI agents for Zoho CRM →" (to the AI band) + headline "Smarter business starts with Zoho and AI." + the user's line about Zoho expertise, custom development and AI-powered automation; SEO description adds AI; "Why IWW" → "…custom logic and AI agents." — built, waiting for approval
 - [ ] A.3 Health Check: "Data quality & AI readiness" item; SEO description mentions AI readiness — built, waiting for approval
-- [ ] A.7 Homepage "AI for Zoho CRM" navy band after "What we do" (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); Integrate & Automate card line "…and add AI"; form option "AI for my CRM" (`?need=ai`); Integrate & Automate item highlighted (indigo box + amber "AI" pill) and "Most popular" badge on the WorkDrive card (both from Sanity) — built, waiting for approval
+- [ ] A.7 Homepage "AI for Zoho CRM" navy band after "What we do" (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); band link → the AI page; form option "AI for my CRM" (`?need=ai`); AI for Zoho CRM item highlighted (indigo box + amber "New" pill) and "Most popular" badge on the WorkDrive card (both from Sanity) — built, waiting for approval
 - [ ] A.4 AI meeting agent case study — **waiting:** client name or anonymous wording, industry, real results (user to confirm with the client)
-- [ ] A.5 Name the meeting platforms (Zoom / Teams / Meet) on the pillar item — **waiting:** user to confirm
+- [ ] A.5 Name the meeting platforms (Zoom / Teams / Meet) on the AI page (item + FAQ) — **waiting:** user to confirm
 - [ ] A.6 Short demo (client data blurred, or a sandbox org) — **waiting:** user
 
 ## Phase 10 — Launch
