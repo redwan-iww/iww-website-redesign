@@ -1,26 +1,38 @@
-/* Why Insta Web Works. Sizes from the full-page homepage mocks. */
+/* Why Insta Web Works. Face-lift (user decision 2026-12-08): the same card style as
+   "What we do" and the extensions above; the steps as a numbered strip. */
 
 .title {
   font-size: var(--text-h2-home);
   text-align: center;
 }
 
-/* Mobile: rows (icon left). Desktop: 3 centred columns. */
+/* Mobile: stacked cards (icon tile left). Desktop: 3 cards, icon tile on top. */
 .items {
   display: grid;
-  gap: var(--space-32);
-  margin: var(--space-40) 0 0;
+  gap: var(--grid-gap);
+  margin: var(--space-32) 0 0;
   padding: 0;
 }
 
 .item {
   display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-20);
+}
+
+.iconTile {
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: var(--space-24);
+  justify-content: center;
+  width: var(--space-48);
+  height: var(--space-48);
+  border-radius: var(--radius-panel);
+  background: var(--color-fill-indigo);
 }
 
 .icon {
-  flex-shrink: 0;
   color: var(--color-indigo);
 }
 
@@ -34,48 +46,72 @@
   color: var(--color-ink);
   font-size: var(--font-size-17);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
 }
 
 .itemText {
-  color: var(--color-ink);
+  color: var(--color-grey);
   font-size: var(--font-size-15);
 }
 
-/* "Free Health Check → Fixed-price proposal → …": bold steps, indigo arrows. */
+/* Project steps: light indigo panel, a small label, numbered steps. */
+.processPanel {
+  margin-top: var(--space-32);
+  padding: var(--space-20);
+  border-radius: var(--radius-card);
+  background: var(--color-fill-indigo);
+}
+
+.processLabel {
+  margin-bottom: var(--space-16);
+  color: var(--color-indigo);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
 .process {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4) var(--space-12);
-  margin: var(--space-48) 0 0;
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--color-ink);
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-bold);
-  text-align: center;
+  counter-reset: step;
 }
 
 .step {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  gap: var(--space-12);
+  color: var(--color-ink);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  counter-increment: step;
 }
 
-/* Indigo arrow after every step but the last, as in the mock (silent for screen readers). */
-.step:not(:last-child)::after {
-  content: "→" / "";
-  margin-left: var(--space-12);
-  color: var(--color-indigo);
-  font-size: var(--font-size-20);
-  line-height: 1;
+/* Indigo number circle (the list is an <ol>, so screen readers already hear the order). */
+.step::before {
+  content: counter(step) / "";
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  border-radius: var(--radius-pill);
+  background: var(--color-indigo);
+  color: var(--color-surface);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
 }
 
 .partner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: var(--space-32);
+  margin-top: var(--space-24);
   color: var(--color-ink);
   font-size: var(--text-body);
   text-align: center;
@@ -86,52 +122,78 @@
   align-items: center;
   min-height: var(--tap-target);
   color: var(--color-indigo);
-  font-size: var(--font-size-17);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 @media (min-width: 768px) {
   .items {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-32);
-    margin-top: var(--space-96);
+    margin-top: var(--space-56);
   }
 
   .item {
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-40);
-    text-align: center;
+    gap: var(--space-16);
+    padding: var(--space-28) var(--wwd-card-pad);
+  }
+
+  .iconTile {
+    width: var(--space-56);
+    height: var(--space-56);
   }
 
   .body {
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 
   .itemTitle {
-    font-size: var(--wwd-title);
+    font-size: var(--wwd-card-title);
   }
 
   .itemText {
-    font-size: var(--font-size-20);
+    font-size: var(--wwd-card-text);
   }
 
+  .processPanel {
+    margin-top: var(--space-24);
+    padding: var(--space-24) var(--space-32);
+  }
+
+  /* 4 steps in a row, a thin line between them. */
   .process {
-    margin-top: var(--space-96);
-    gap: var(--space-8) var(--space-20);
-    font-size: var(--font-size-20);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  /* Stepper: number on top, label under it, a thin line to the next number. */
+  .step {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: var(--wwd-card-text);
+  }
+
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-32) / 2);
+    left: calc(var(--space-32) + var(--space-12));
+    right: calc(var(--space-12) - var(--space-16)); /* ends 12px before the next number (gap 16) */
+    height: var(--border-width);
+    background: var(--color-indigo);
+    opacity: 0.3;
   }
 
   .partner {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    column-gap: var(--space-16);
-    margin-top: var(--space-48);
-    font-size: var(--font-size-22);
+    column-gap: var(--space-12);
+    margin-top: var(--space-32);
+    font-size: var(--font-size-18);
   }
 
   .partnerLink {
-    font-size: var(--font-size-24);
+    font-size: var(--font-size-18);
   }
 }
