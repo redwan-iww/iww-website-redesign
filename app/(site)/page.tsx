@@ -27,8 +27,9 @@ export default async function HomePage() {
       <HomeHero />
       <ProofAndClients />
       <WhatWeDo />
-      <HomeAi />
+      {/* Extensions before the AI band (user decision 2026-12-08). */}
       <HomeExtensions />
+      <HomeAi />
       <FeaturedCase />
       <WhyIww />
       <TestimonialSection id={testimonialId} />
