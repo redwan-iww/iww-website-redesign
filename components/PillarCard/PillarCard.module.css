@@ -53,9 +53,31 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Small amber tag after the title, e.g. "AI" (Sanity; user decision 2026-12-08). Ink on amber. */
+/* ---------- Featured (a pillar with a tag, e.g. "AI"; user decision 2026-12-08) ----------
+   The box is drawn by ::before around the item, so the 4 columns keep sharing rows.
+   The tag pill sits in its top-right corner (out of the flow, so it takes no grid row). */
+.featured {
+  --featured-x: calc(-1 * var(--space-12));
+  --featured-y: calc(-1 * var(--space-20));
+  position: relative;
+  isolation: isolate;
+}
+
+.featured::before {
+  content: "";
+  position: absolute;
+  inset: var(--featured-y) var(--featured-x);
+  z-index: -1;
+  border: var(--border-width) solid var(--color-indigo);
+  border-radius: var(--radius-card);
+  background: var(--color-fill-indigo);
+}
+
+/* Ink on amber. */
 .tag {
-  display: inline-block;
+  position: absolute;
+  top: calc(var(--featured-y) + var(--space-12));
+  right: calc(var(--featured-x) + var(--space-12));
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--color-amber);
@@ -65,7 +87,6 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-snug);
   letter-spacing: var(--letter-spacing-label);
-  vertical-align: middle;
   white-space: nowrap;
 }
 
@@ -140,6 +161,10 @@
 }
 
 @media (min-width: 768px) {
+  .featured {
+    --featured-y: calc(-1 * var(--space-32));
+  }
+
   /* Desktop "What we do": centred columns sharing 5 rows with their neighbours. */
   .plain {
     grid-row: span 5;

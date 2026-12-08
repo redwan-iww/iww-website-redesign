@@ -20,20 +20,14 @@ export function PillarCard({ pillar, variant = "card" }: Props) {
     return (
       // Parts are direct children so the 4 columns can share rows on desktop (subgrid):
       // every title, line and link lines up even when a question wraps to 2 lines.
-      <article className={s.plain}>
+      // A pillar with a tag (e.g. "AI") is highlighted: tinted box + tag pill (user decision 2026-12-08).
+      <article className={`${s.plain} ${pillar.tag ? s.featured : ""}`}>
         <Icon name={pillar.icon} size={40} className={s.icon} />
         <p className={s.problem}>
           <em>{pillar.problem}</em>
         </p>
-        <h3 className={s.title}>
-          {pillar.title}
-          {pillar.tag && (
-            <>
-              {" "}
-              <span className={s.tag}>{pillar.tag}</span>
-            </>
-          )}
-        </h3>
+        <h3 className={s.title}>{pillar.title}</h3>
+        {pillar.tag && <p className={s.tag}>{pillar.tag}</p>}
         <p className={s.text}>{pillar.summary}</p>
         <Link href={href} className={s.link}>
           {SHELL.cards.learnMore}
