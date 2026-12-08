@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Fragment } from "react";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
 import { getHomePage } from "@/sanity/content";
@@ -7,7 +7,8 @@ import s from "./HomeAi.module.css";
 /**
  * "AI for Zoho CRM" (homepage, after "What we do"; user decision 2026-12-08, not in the mock).
  * Navy band: eyebrow pill, H2 with an amber highlight, line, 3 steps (meeting → AI → CRM),
- * a proof line with an amber check, then the Free Health Check button and a text link.
+ * a proof line with an amber check, a supporting line, then the Free Health Check button, a second
+ * (outlined) button and a small tags line. Steps are numbered 01, 02, 03 (CSS counter).
  * Mobile: steps stacked, icon left. Desktop: 3 columns joined by arrows.
  * Look from the user's reference image (2026-12-08), without its background shapes.
  * Only delivered AI work is described here (decisions.md). Hidden when the heading is empty.
@@ -51,6 +52,8 @@ export async function HomeAi() {
           </p>
         )}
 
+        {ai.supporting && <p className={s.supporting}>{ai.supporting}</p>}
+
         {(ai.button || ai.link) && (
           <div className={s.actions}>
             {ai.button && (
@@ -62,11 +65,22 @@ export async function HomeAi() {
               </div>
             )}
             {ai.link && (
-              <Link href={ai.link.href} className={s.link}>
+              <Button href={ai.link.href} variant="secondary" tone="dark" fullWidth="mobile">
                 {ai.link.label}
-              </Link>
+              </Button>
             )}
           </div>
+        )}
+
+        {ai.tags && ai.tags.length > 0 && (
+          <p className={s.tags}>
+            {ai.tags.map((tag, i) => (
+              <Fragment key={tag}>
+                {i > 0 && " · "}
+                <span>{tag}</span>
+              </Fragment>
+            ))}
+          </p>
         )}
       </div>
     </section>
