@@ -187,6 +187,14 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] 9.6 Broken link check — 27 internal links OK except Privacy / Terms (backlog M6); all 5 external links 200
 - [x] 9.7 Remove `/dev/tokens`, `components/PagePlaceholder` and other test pages — removed `/dev/tokens`, `PagePlaceholder`, `MinimalHeader`
 
+## Extra — AI content (user decision 2026-12-08, `decisions.md`)
+- [ ] A.1 Integrate & Automate: "AI meeting agent" item (bot icon); 5 items show as 3 + 2 — built, waiting for approval
+- [ ] A.2 Homepage: hero line "from AI meeting agents to our own Zoho Marketplace extensions"; "Why IWW" → "…custom logic and AI agents." — built, waiting for approval
+- [ ] A.3 Health Check: "Data quality & AI readiness" item; SEO description mentions AI readiness — built, waiting for approval
+- [ ] A.4 AI meeting agent case study — **waiting:** client name or anonymous wording, industry, real results (user to confirm with the client)
+- [ ] A.5 Name the meeting platforms (Zoom / Teams / Meet) on the pillar item — **waiting:** user to confirm
+- [ ] A.6 Short demo (client data blurred, or a sandbox org) — **waiting:** user
+
 ## Phase 10 — Launch
 - [ ] 10.1 Decide 3.4 Analytics (`decisions.md`) and add it
 - [ ] 10.2 Decide 4.3 old `/zoho-crm-for-<trade>/` pages and the `backlog.md` must-do items; add all old-URL redirects

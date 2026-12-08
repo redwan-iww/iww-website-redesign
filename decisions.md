@@ -58,3 +58,5 @@ Settle every item here before writing plan.md, steps.md and CLAUDE.md.
 | 2026-12-07 | Lead form fields show a visible label above each field (no placeholder-only fields), from the office UX review; the mocks showed placeholders. Dropdowns start with "Choose one" (Sanity) |
 | 2026-12-07 | Homepage extension cards show the price and Marketplace rating (from Sanity), by the user's choice; the homepage mock said "no prices, no ratings" on these cards |
 | 2026-12-07 | Extension prices and ratings are the real Zoho Marketplace values (US$; ratings with their count, shown from 3 ratings). No site-wide "Zoho Marketplace rating": the Marketplace has none |
+| 2026-12-08 | AI on the site (user's choice, "option 1"): only delivered AI work is claimed (the AI meeting agent: Speak AI + Deluge → Zoho CRM). Integrate & Automate gets an "AI meeting agent" item; homepage hero line and "Why IWW" mention AI agents; the Health Check covers AI readiness. No separate AI service page yet; no MCP claims |
+| 2026-12-08 | "What we build" lists with 5 or 6 items show 3 columns (3 + 2) instead of the mock's 4, so no item sits alone on a row (user's choice) |
