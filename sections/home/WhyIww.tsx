@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
 import { fillFacts, getFacts, getHomePage } from "@/sanity/content";
 import { SHELL } from "@/lib/shell";
@@ -49,8 +49,9 @@ export async function WhyIww() {
           </ol>
         </div>
 
-        {/* Partner strip (user decision 2026-12-08): a bordered card, not a "What we do" service. */}
-        <div className={`card ${s.partner}`}>
+        {/* Partner strip (user decisions 2026-12-08): a solid indigo card with a button, so partners
+            can't miss it; not a "What we do" service (that row is for businesses). */}
+        <div className={`on-dark ${s.partner}`}>
           <span className={s.partnerIcon} aria-hidden="true">
             <Icon name="users" size={24} className={s.icon} />
           </span>
@@ -58,9 +59,10 @@ export async function WhyIww() {
             {whyIww.partnerLabel && <span className={s.partnerLabel}>{whyIww.partnerLabel}</span>}
             <span>{whyIww.partnerText}</span>
           </p>
-          <Link href={whyIww.partnerLink.href} className={s.partnerLink}>
-            {whyIww.partnerLink.label}
-          </Link>
+          <Button href={whyIww.partnerLink.href} variant="secondary" tone="dark" fullWidth="mobile" className={s.partnerButton}>
+            {/* Buttons carry no arrow; the Sanity label may end with one for text-link use. */}
+            {whyIww.partnerLink.label.replace(/s*→$/, "")}
+          </Button>
         </div>
       </div>
     </section>

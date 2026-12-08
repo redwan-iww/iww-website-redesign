@@ -107,14 +107,17 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Partner strip: icon tile, label + line, link on the right (stacked on mobile). */
+/* Partner strip: solid indigo card, white text, amber label, outline button
+   (stacked on mobile, one row on desktop). */
 .partner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-12) var(--space-16);
+  gap: var(--space-16);
   margin-top: var(--space-24);
-  padding: var(--space-16) var(--space-20);
+  padding: var(--space-20);
+  border-radius: var(--radius-card);
+  background: var(--color-indigo);
 }
 
 .partnerIcon {
@@ -122,10 +125,15 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--space-40);
-  height: var(--space-40);
+  width: var(--space-48);
+  height: var(--space-48);
+  border: var(--border-width) solid var(--color-on-dark-border);
   border-radius: var(--radius-panel);
-  background: var(--color-fill-indigo);
+  background: var(--color-on-dark-card);
+}
+
+.partnerIcon .icon {
+  color: var(--color-surface);
 }
 
 .partnerBody {
@@ -133,27 +141,20 @@
   flex: 1 1 14rem;
   flex-direction: column;
   gap: var(--space-4);
-  color: var(--color-ink);
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-medium);
 }
 
 .partnerLabel {
-  color: var(--color-indigo);
+  color: var(--color-amber);
   font-size: var(--text-label);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
 }
 
-.partnerLink {
-  display: inline-flex;
+.partnerButton {
   flex-shrink: 0;
-  align-items: center;
-  min-height: var(--tap-target);
-  margin-left: calc(var(--space-40) + var(--space-16)); /* mobile: lined up with the text */
-  color: var(--color-indigo);
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-semibold);
 }
 
 @media (min-width: 768px) {
@@ -218,14 +219,16 @@
   .partner {
     flex-wrap: nowrap;
     gap: var(--space-20);
-    padding: var(--space-20) var(--space-32);
+    margin-top: var(--space-32);
+    padding: var(--space-28) var(--space-32);
+  }
+
+  .partnerIcon {
+    width: var(--space-56);
+    height: var(--space-56);
   }
 
   .partnerBody {
-    font-size: var(--font-size-16);
-  }
-
-  .partnerLink {
-    margin-left: 0;
+    font-size: var(--font-size-18);
   }
 }
