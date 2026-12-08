@@ -61,7 +61,7 @@ export const siteSettings = defineType({
     { ...link("headerCta", { title: "Header button" }), group: "nav" },
     { ...link("mobileBookCta", { title: "Mobile “Book” button" }), group: "nav" },
     { ...obj("mobileMenu", [links("links"), str("ratingLabel")]), group: "nav" },
-    ...["homeLinkLabel", "skipLinkLabel", "navLabel", "menuLabel", "openMenuLabel", "closeMenuLabel", "breadcrumbLabel", "breadcrumbHome", "callUsLabel"].map((n) => ({
+    ...["homeLinkLabel", "skipLinkLabel", "navLabel", "menuLabel", "openMenuLabel", "closeMenuLabel", "breadcrumbLabel", "breadcrumbHome", "callUsLabel", "backToTopLabel"].map((n) => ({
       ...str(n),
       group: "labels",
     })),

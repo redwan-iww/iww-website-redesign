@@ -56,6 +56,7 @@ export type SiteSettings = {
   partnerBadge: Image; // Zoho Authorized Partner badge
   homeLinkLabel: string; // accessible name of the logo link
   skipLinkLabel: string; // first link on every page, for keyboard users
+  backToTopLabel?: string; // "Back to top" button (screen readers + tooltip); empty = no button
   nav: Link[];
   navLabel: string; // accessible name of the main nav
   menuLabel: string; // accessible name of the mobile menu

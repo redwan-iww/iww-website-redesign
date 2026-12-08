@@ -162,6 +162,7 @@
   --logo-height: 2.5rem;           /* 40px mobile / 44px desktop */
   --footer-logo-height: 3rem;      /* 48px mobile / 80px desktop (footer mock) */
   --tap-target: 2.75rem;           /* 44px minimum */
+  --back-to-top-offset: var(--space-16); /* gap from the screen edge; 24px on desktop */
   /* Desktop header between 768px and ~1100px: shrinks smoothly so it fits at 768px
      (nav 15→18px, gaps 16→24px, button padding 16→28px). */
   --nav-font-size: clamp(0.9375rem, 0.25rem + 1.4vw, 1.125rem);
@@ -202,6 +203,7 @@
   --shadow-md: 0 8px 24px rgb(6 6 17 / 0.12);
 
   /* ---------- Layers & motion ---------- */
+  --z-back-to-top: 90;  /* under the header and mobile menu */
   --z-header: 100;
   --z-menu: 200;
   --transition-fast: 150ms ease;
@@ -216,6 +218,7 @@
     --grid-gap: var(--space-24);
     --grid-gap-wide: var(--space-64);
     --header-height: 5rem;
+    --back-to-top-offset: var(--space-24);
     --logo-height: 2.75rem;
     --footer-logo-height: 5rem;
 
