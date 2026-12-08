@@ -111,9 +111,12 @@
   margin-top: var(--space-40);
 }
 
+/* Same partner badge style as the homepage proof bar (thin border, badge-shaped corners). */
 .badge {
   width: auto;
   height: var(--space-40);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-partner-badge);
 }
 
 .certs {

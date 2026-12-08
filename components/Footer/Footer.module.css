@@ -36,7 +36,7 @@
 .badge {
   height: var(--space-40);
   width: auto;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-partner-badge);
 }
 
 /* ---------- Link columns ---------- */

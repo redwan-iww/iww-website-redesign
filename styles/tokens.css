@@ -185,6 +185,7 @@
   --radius-panel: 0.75rem;         /* 12px */
   --radius-button: 0.5rem;         /* 8px, buttons and inputs */
   --radius-tag: 0.3125rem;         /* 5px */
+  --radius-partner-badge: 4.56% / 18.4%; /* Zoho partner badge corners (14px on 307 × 76), at any size */
   --radius-pill: 999px;            /* fully rounded pills, e.g. "Save 16%" */
   --border-width: 1px;
   --border-width-strong: 2px;      /* button outlines */
