@@ -238,6 +238,7 @@ export async function getHomePage(): Promise<HomePage> {
   const p = (await load()).one("homePage") as Raw;
   rename(p.featuredCase as Raw, "caseRef", "caseSlug");
   rename(p, "testimonialRef", "testimonialId");
+  rename(p.faq as Raw, "items", "ids");
   return p as unknown as HomePage;
 }
 

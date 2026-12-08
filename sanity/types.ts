@@ -163,6 +163,8 @@ export type HomePage = {
     partnerText: string;
     partnerLink: Link;
   };
+  /** Homepage FAQ above the closing CTA (user decision 2026-12-08; not in the mock). Empty = hidden. */
+  faq?: { heading: string; ids: string[] };
   testimonialId: string; // section 8: which testimonial to show (hidden if it has no quote)
 };
 

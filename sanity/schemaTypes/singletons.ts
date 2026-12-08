@@ -207,6 +207,7 @@ export const homePage = defineType({
     obj("featuredCase", [str("label"), ref("caseRef", "caseStudy", { title: "Case study" }), link("moreLink")]),
     obj("whyIww", [str("heading"), iconItems("items"), strings("process"), str("partnerLabel", { description: "Small label on the partner strip, e.g. “For Zoho partners”. Empty = hidden." }), txt("partnerText"), link("partnerLink")]),
     ref("testimonialRef", "testimonial", { title: "Testimonial" }),
+    faqBlock(),
     seo(),
   ],
   preview: { prepare: () => ({ title: "Homepage" }) },
