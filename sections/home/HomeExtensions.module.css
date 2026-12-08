@@ -47,23 +47,23 @@
 }
 
 @media (min-width: 768px) {
-  /* Heading left, "See all" link right, lined up with the heading. */
+  /* Heading + one-line intro left, "See all" link right, on the intro line
+     (user decision 2026-12-08: quieter than the mock's 26px two-line intro). */
   .head {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-32);
     margin-bottom: var(--space-56);
   }
 
   .text {
-    font-size: var(--text-lead-home);
-    text-wrap: balance;
+    font-size: var(--font-size-18);
   }
 
   .allLink {
     flex-shrink: 0;
-    margin-top: var(--space-8);
+    margin-bottom: calc(-1 * var(--space-8)); /* text sits on the intro line; tap area stays 44px */
     font-size: var(--font-size-18);
   }
 
