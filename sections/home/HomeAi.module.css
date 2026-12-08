@@ -15,12 +15,12 @@
 .eyebrow {
   display: inline-block;
   margin-bottom: var(--space-16);
-  padding: var(--space-4) var(--space-12);
-  border: var(--border-width) solid var(--color-on-dark-border);
+  padding: var(--space-8) var(--space-20);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-amber) 60%, transparent);
   border-radius: var(--radius-pill);
   color: var(--color-amber);
   font-size: var(--font-size-13);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
 }
@@ -69,8 +69,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--space-48);
-  height: var(--space-48);
+  width: var(--space-56);
+  height: var(--space-56);
   border-radius: var(--radius-panel);
   background: var(--color-white);
   color: var(--color-indigo);
@@ -78,7 +78,7 @@
 
 .stepTitle {
   color: var(--color-text-on-dark);
-  font-size: var(--font-size-17);
+  font-size: var(--font-size-18);
   font-weight: var(--font-weight-bold);
 }
 
@@ -89,10 +89,19 @@
 }
 
 .proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
   margin-top: var(--space-24);
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--font-size-14);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-15);
   text-align: center;
+}
+
+.proofIcon {
+  flex-shrink: 0;
+  color: var(--color-amber);
 }
 
 .actions {
@@ -130,21 +139,30 @@
 }
 
 @media (min-width: 768px) {
+  .eyebrow {
+    font-size: var(--font-size-15);
+  }
+
+  .title {
+    font-size: var(--text-h1-home);
+  }
+
   .text {
     font-size: var(--font-size-20);
   }
 
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-32);
-    margin-top: var(--space-56);
+    gap: var(--ai-step-gap);
+    max-width: var(--ai-steps-max);
+    margin: var(--space-48) auto 0;
   }
 
   .step {
     position: relative;
     flex-direction: column;
     gap: var(--space-16);
-    padding: var(--space-32) var(--space-24);
+    padding: var(--space-28) var(--ai-step-pad);
   }
 
   /* Amber arrow between the step cards (silent for screen readers). */
@@ -152,8 +170,8 @@
     content: "→" / "";
     position: absolute;
     top: 50%;
-    right: calc(-1 * var(--space-32));
-    width: var(--space-32);
+    right: calc(-1 * var(--ai-step-gap));
+    width: var(--ai-step-gap);
     color: var(--color-amber);
     font-size: var(--font-size-24);
     line-height: 1;
@@ -162,16 +180,16 @@
   }
 
   .stepTitle {
-    font-size: var(--font-size-20);
+    font-size: var(--ai-step-title);
   }
 
   .stepText {
-    font-size: var(--font-size-16);
+    font-size: var(--ai-step-text);
   }
 
   .proof {
     margin-top: var(--space-32);
-    font-size: var(--font-size-15);
+    font-size: var(--font-size-18);
   }
 
   .actions {

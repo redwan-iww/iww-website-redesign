@@ -7,8 +7,9 @@ import s from "./HomeAi.module.css";
 /**
  * "AI for Zoho CRM" (homepage, after "What we do"; user decision 2026-12-08, not in the mock).
  * Navy band: eyebrow pill, H2 with an amber highlight, line, 3 steps (meeting → AI → CRM),
- * a proof line, then the Free Health Check button and a text link.
+ * a proof line with an amber check, then the Free Health Check button and a text link.
  * Mobile: steps stacked, icon left. Desktop: 3 columns joined by arrows.
+ * Look from the user's reference image (2026-12-08), without its background shapes.
  * Only delivered AI work is described here (decisions.md). Hidden when the heading is empty.
  */
 export async function HomeAi() {
@@ -32,7 +33,7 @@ export async function HomeAi() {
             {steps.map((step) => (
               <li key={step.title} className={s.step}>
                 <span className={s.iconBox}>
-                  <Icon name={step.icon} size={28} />
+                  <Icon name={step.icon} size={30} />
                 </span>
                 <div>
                   <h3 className={s.stepTitle}>{step.title}</h3>
@@ -43,7 +44,12 @@ export async function HomeAi() {
           </ol>
         )}
 
-        {ai.proof && <p className={s.proof}>{ai.proof}</p>}
+        {ai.proof && (
+          <p className={s.proof}>
+            <Icon name="circle-check" size={24} className={s.proofIcon} />
+            {ai.proof}
+          </p>
+        )}
 
         {(ai.button || ai.link) && (
           <div className={s.actions}>
