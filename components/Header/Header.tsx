@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/components/Button/Button";
 import { MobileMenu } from "@/components/MobileMenu/MobileMenu";
 import { getFacts, getSiteSettings } from "@/sanity/content";
+import { HomeLink } from "./HomeLink";
 import { NavLinks } from "./NavLinks";
 import s from "./Header.module.css";
 
@@ -20,7 +20,7 @@ export async function Header({ ctaHref }: { ctaHref?: string } = {}) {
   return (
     <header className={s.header}>
       <div className={`container ${s.bar}`}>
-        <Link href="/" className={s.logoLink} aria-label={settings.homeLinkLabel}>
+        <HomeLink className={s.logoLink} aria-label={settings.homeLinkLabel}>
           <Image
             src={logo.src}
             alt={logo.alt}
@@ -29,7 +29,7 @@ export async function Header({ ctaHref }: { ctaHref?: string } = {}) {
             loading="eager"
             className={s.logo}
           />
-        </Link>
+        </HomeLink>
 
         <nav aria-label={settings.navLabel} className={s.nav}>
           <NavLinks items={settings.nav} />

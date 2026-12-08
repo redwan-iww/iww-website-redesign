@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HomeLink } from "@/components/Header/HomeLink";
 import { isCurrentPath } from "@/components/Header/isCurrentPath";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
@@ -90,9 +91,9 @@ export function MobileMenu(props: Props) {
       >
         <div className={s.panel}>
           <div className={s.top}>
-            <Link href="/" aria-label={props.homeLinkLabel} className={s.logoLink} onClick={close}>
+            <HomeLink aria-label={props.homeLinkLabel} className={s.logoLink} onClick={close}>
               <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className={s.logo} />
-            </Link>
+            </HomeLink>
             <button type="button" className={s.close} aria-label={props.closeLabel} onClick={close}>
               <Icon name="x" size={24} />
             </button>

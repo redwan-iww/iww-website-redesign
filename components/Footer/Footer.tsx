@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLink } from "@/components/Header/HomeLink";
 import { Icon } from "@/components/Icon/Icon";
 import { getSiteSettings } from "@/sanity/content";
 import type { FooterColumn } from "@/sanity/types";
@@ -34,9 +35,9 @@ export async function Footer() {
     <footer className={`on-dark ${s.footer}`}>
       <div className={`container ${s.grid}`}>
         <div className={s.brand}>
-          <Link href="/" aria-label={settings.homeLinkLabel} className={s.logoLink}>
+          <HomeLink aria-label={settings.homeLinkLabel} className={s.logoLink}>
             <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className={s.logo} />
-          </Link>
+          </HomeLink>
           <p className={s.tagline}>{footer.tagline}</p>
           <Image src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} className={s.badge} />
         </div>
