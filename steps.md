@@ -191,7 +191,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [ ] A.1 Integrate & Automate: "AI meeting agent" item (bot icon); 5 items show as 3 + 2 — built, waiting for approval
 - [ ] A.2 Homepage: hero pill "✦ New: AI agents for Zoho CRM →" (to the AI band) + headline "Smarter business starts with Zoho and AI." + the user's line about Zoho expertise, custom development and AI-powered automation; SEO description adds AI; "Why IWW" → "…custom logic and AI agents." — built, waiting for approval
 - [ ] A.3 Health Check: "Data quality & AI readiness" item; SEO description mentions AI readiness — built, waiting for approval
-- [ ] A.7 Homepage "AI for Zoho CRM" navy band after "What we do" (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); Integrate & Automate card line "…and add AI"; form option "AI for my CRM" (`?need=ai`) — built, waiting for approval
+- [ ] A.7 Homepage "AI for Zoho CRM" navy band after "What we do" (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); Integrate & Automate card line "…and add AI"; form option "AI for my CRM" (`?need=ai`); amber "AI" tag on the Integrate & Automate card and "Most popular" badge on the WorkDrive card (both from Sanity) — built, waiting for approval
 - [ ] A.4 AI meeting agent case study — **waiting:** client name or anonymous wording, industry, real results (user to confirm with the client)
 - [ ] A.5 Name the meeting platforms (Zoom / Teams / Meet) on the pillar item — **waiting:** user to confirm
 - [ ] A.6 Short demo (client data blurred, or a sandbox org) — **waiting:** user

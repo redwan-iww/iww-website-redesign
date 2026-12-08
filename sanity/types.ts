@@ -318,6 +318,7 @@ export type ServicePillar = {
   icon: IconName;
   problem: string; // short question on the homepage, e.g. "Starting fresh or moving systems?"
   summary: string; // one line on the homepage card
+  tag?: string; // small amber tag after the title on the homepage card, e.g. "AI"; empty = hidden
   bestFor: string; // "Best for: …" line on the Services hub card
   capabilities: string[]; // 3 short lines on the Services hub card
   exploreLinkLabel: string; // Services hub link, e.g. "Explore implementation →"
@@ -370,6 +371,7 @@ export type Extension = {
   ratingCount?: number; // number of ratings on the Zoho Marketplace
   marketplaceUrl?: string;
   comingSoon?: boolean;
+  popular?: boolean; // "Most popular" badge on the homepage card; at most one extension (getExtensions)
   plans?: Plan[]; // extension page pricing cards
   planFeatures?: string[]; // listed in every plan card
   shortName?: string; // comparison table header, e.g. "WorkDrive"

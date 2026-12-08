@@ -25,7 +25,15 @@ export function PillarCard({ pillar, variant = "card" }: Props) {
         <p className={s.problem}>
           <em>{pillar.problem}</em>
         </p>
-        <h3 className={s.title}>{pillar.title}</h3>
+        <h3 className={s.title}>
+          {pillar.title}
+          {pillar.tag && (
+            <>
+              {" "}
+              <span className={s.tag}>{pillar.tag}</span>
+            </>
+          )}
+        </h3>
         <p className={s.text}>{pillar.summary}</p>
         <Link href={href} className={s.link}>
           {SHELL.cards.learnMore}
