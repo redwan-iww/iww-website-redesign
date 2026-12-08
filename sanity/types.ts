@@ -112,6 +112,7 @@ export type Facts = {
 export type HomePage = {
   seo?: Seo;
   hero: {
+    eyebrow?: Link; // optional pill above the H1 (e.g. to the AI band)
     heading: string; // first part of the H1
     highlight: string; // last words of the H1, in amber on their own line
     text: string; // may use {extensions} / {installs} from Facts

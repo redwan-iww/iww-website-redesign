@@ -19,6 +19,15 @@ export async function HomeHero() {
         <Image src={mark.src} alt={mark.alt} width={mark.width} height={mark.height} className={s.mark} />
 
         <div className={s.copy}>
+          {/* Optional pill above the H1 (user decision 2026-12-08), e.g. "New: AI agents for Zoho CRM →". */}
+          {hero.eyebrow?.label && (
+            <a href={hero.eyebrow.href} className={s.eyebrow}>
+              <span className={s.spark} aria-hidden="true">
+                ✦
+              </span>
+              {hero.eyebrow.label}
+            </a>
+          )}
           <h1 className={s.title}>
             {hero.heading} <span className={s.highlight}>{hero.highlight}</span>
           </h1>
