@@ -2,6 +2,28 @@
 
 .item {
   border-bottom: var(--border-width) solid var(--color-border-strong);
+  interpolate-size: allow-keywords; /* lets the answer animate to its natural height */
+}
+
+/* Answer slides open and closed (CSS only; browsers without ::details-content open instantly).
+   The small negative margin (answer tucked under the question) sits here so the clip doesn't cut it. */
+.item::details-content {
+  margin-top: calc(-1 * var(--space-4));
+  block-size: 0;
+  overflow: clip;
+}
+
+/* Only when motion is welcome (the global reduced-motion rule doesn't reach ::details-content). */
+@media (prefers-reduced-motion: no-preference) {
+  .item::details-content {
+    transition:
+      block-size var(--faq-duration) ease,
+      content-visibility var(--faq-duration) allow-discrete;
+  }
+}
+
+.item[open]::details-content {
+  block-size: auto;
 }
 
 .question {
@@ -10,9 +32,16 @@
   justify-content: space-between;
   gap: var(--space-16);
   min-height: var(--space-56);
-  padding-block: var(--space-12);
+  /* 8px of side padding pulled back by the margin: the text stays put, the focus ring gets room. */
+  margin-inline: calc(-1 * var(--space-8));
+  padding: var(--space-12) var(--space-8);
   cursor: pointer;
   list-style: none;
+}
+
+/* Focus ring inside the row, so it doesn't cover the answer below. */
+.question:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
 }
 
 .question::-webkit-details-marker {
@@ -48,7 +77,6 @@
 
 .answer {
   max-width: var(--container-narrow);
-  margin-top: calc(-1 * var(--space-4));
   padding-bottom: var(--space-20);
   padding-right: var(--space-40);
   color: var(--color-grey);

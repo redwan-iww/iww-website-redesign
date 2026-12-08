@@ -17,6 +17,7 @@ type IconProps = {
  */
 export function Icon({ name, size = 24, label, className }: IconProps) {
   const shape = icons[name];
+  if (!shape) return null; // unknown name (e.g. picked in Sanity before the code has it): no icon, no crash
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

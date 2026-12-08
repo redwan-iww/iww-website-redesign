@@ -18,6 +18,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--header-height); /* anchors aren't hidden by the sticky header */
+  /* In-page jumps (back to top, #hero-form, the AI pill) glide; reduced motion turns this off below. */
+  scroll-behavior: smooth;
   /* Keep the scrollbar's space when the mobile menu locks scrolling, so the layout (and the
      menu's close button, which sits where the hamburger was) doesn't shift sideways. */
   scrollbar-gutter: stable;

@@ -1,6 +1,7 @@
 import { ClosingCta } from "@/components/ClosingCta/ClosingCta";
 import { Footer } from "@/components/Footer/Footer";
 import { FirstTouch } from "@/components/LeadForm/FirstTouch";
+import { BackToTop } from "@/components/BackToTop/BackToTop";
 import { SkipLink } from "@/components/SkipLink/SkipLink";
 import { Header } from "@/components/Header/Header";
 
@@ -16,6 +17,7 @@ export default function LandingLayout({ children }: LayoutProps<"/">) {
       <main id="main">{children}</main>
       <ClosingCta buttonHref="#health-check-form" />
       <Footer />
+      <BackToTop />
     </>
   );
 }

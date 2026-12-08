@@ -61,7 +61,7 @@ export const siteSettings = defineType({
     { ...link("headerCta", { title: "Header button" }), group: "nav" },
     { ...link("mobileBookCta", { title: "Mobile “Book” button" }), group: "nav" },
     { ...obj("mobileMenu", [links("links"), str("ratingLabel")]), group: "nav" },
-    ...["homeLinkLabel", "skipLinkLabel", "navLabel", "menuLabel", "openMenuLabel", "closeMenuLabel", "breadcrumbLabel", "breadcrumbHome", "callUsLabel"].map((n) => ({
+    ...["homeLinkLabel", "skipLinkLabel", "navLabel", "menuLabel", "openMenuLabel", "closeMenuLabel", "breadcrumbLabel", "breadcrumbHome", "callUsLabel", "backToTopLabel"].map((n) => ({
       ...str(n),
       group: "labels",
     })),
@@ -171,7 +171,7 @@ export const homePage = defineType({
   type: "document",
   fields: [
     obj("hero", [
-      link("eyebrow", { description: "Optional pill above the headline, e.g. “New: AI agents for Zoho CRM →” linking to #home-ai-heading. Empty = hidden." }),
+      link("eyebrow", { description: "Optional pill above the headline, e.g. “New: AI agents for Zoho CRM →” linking to #home-ai (the top of the AI band). Empty = hidden." }),
       str("heading"),
       str("highlight"),
       txt("text", { description: "May use {extensions} and {installs} (from Facts)." }),
