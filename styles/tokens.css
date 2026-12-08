@@ -203,6 +203,7 @@
   --shadow-md: 0 8px 24px rgb(6 6 17 / 0.12);
 
   /* ---------- Layers & motion ---------- */
+  --faq-duration: 0.3s; /* FAQ answer slide */
   --z-back-to-top: 90;  /* under the header and mobile menu */
   --z-header: 100;
   --z-menu: 200;
