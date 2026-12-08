@@ -18,7 +18,7 @@ export async function HomeAi() {
   const steps = ai.steps ?? [];
 
   return (
-    <section className={`section section--navy on-dark ${s.band}`} aria-labelledby="home-ai-heading">
+    <section id="home-ai" className={`section section--navy on-dark ${s.band}`} aria-labelledby="home-ai-heading">
       <div className="container">
         <div className={s.head}>
           {ai.eyebrow && <p className={s.eyebrow}>{ai.eyebrow}</p>}
