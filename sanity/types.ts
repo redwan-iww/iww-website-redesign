@@ -112,6 +112,7 @@ export type Facts = {
 export type HomePage = {
   seo?: Seo;
   hero: {
+    eyebrow?: Link; // optional pill above the H1 (e.g. to the AI band)
     heading: string; // first part of the H1
     highlight: string; // last words of the H1, in amber on their own line
     text: string; // may use {extensions} / {installs} from Facts
@@ -122,6 +123,18 @@ export type HomePage = {
   whatWeDo: {
     heading: string;
     text: string;
+  };
+  /** "AI for Zoho CRM" navy band after What we do; hidden when there is no heading. */
+  ai?: {
+    eyebrow?: string;
+    heading?: string;
+    highlight?: string;
+    text?: string;
+    steps?: { icon: IconName; title: string; text?: string }[];
+    proof?: string;
+    button?: Link;
+    buttonNote?: string;
+    link?: Link;
   };
   extensions: {
     heading: string; // "{installs}" = facts.activeInstalls
@@ -146,6 +159,7 @@ export type HomePage = {
       textFallback?: string; // used if a fact in text is empty
     }[];
     process: string[]; // "Free Health Check → Fixed-price proposal → …"
+    partnerLabel?: string; // small label on the partner strip; empty = hidden
     partnerText: string;
     partnerLink: Link;
   };
@@ -172,6 +186,7 @@ export type ServicesPage = {
   areas: {
     heading: string;
     text: string;
+    partnerLabel?: string; // small label on the partner strip; empty = hidden
     partnerText: string;
     partnerLink: Link;
   };
@@ -305,6 +320,7 @@ export type ServicePillar = {
   icon: IconName;
   problem: string; // short question on the homepage, e.g. "Starting fresh or moving systems?"
   summary: string; // one line on the homepage card
+  tag?: string; // highlights the card (homepage + Services hub) with this word in an amber pill, e.g. "New"; empty = plain
   bestFor: string; // "Best for: …" line on the Services hub card
   capabilities: string[]; // 3 short lines on the Services hub card
   exploreLinkLabel: string; // Services hub link, e.g. "Explore implementation →"
@@ -329,7 +345,7 @@ export type ServicePillarPage = {
     text: string;
     items: { icon: IconName; title: string; text: string }[]; // 4
   };
-  proof: {
+  proof?: {
     caseSlug: string; // hidden if the story has no confirmed title
     testimonialId: string; // hidden if the quote is not confirmed
   };
@@ -357,6 +373,7 @@ export type Extension = {
   ratingCount?: number; // number of ratings on the Zoho Marketplace
   marketplaceUrl?: string;
   comingSoon?: boolean;
+  popular?: boolean; // "Most popular" badge on the homepage card; at most one extension (getExtensions)
   plans?: Plan[]; // extension page pricing cards
   planFeatures?: string[]; // listed in every plan card
   shortName?: string; // comparison table header, e.g. "WorkDrive"

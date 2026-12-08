@@ -73,6 +73,11 @@
     gap: var(--space-48);
   }
 
+  /* 5 or 6 items: 3 columns, so no item sits alone on a row. */
+  .items.threeCols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /* Desktop: stacked, left-aligned. */
   .item {
     grid-template-columns: minmax(0, 1fr);

@@ -30,6 +30,7 @@
   column-gap: var(--space-16);
   row-gap: var(--space-4);
   align-items: start;
+  padding: var(--space-20);
 }
 
 .plain > :not(.icon) {
@@ -48,9 +49,58 @@
   font-size: var(--font-size-14);
 }
 
+/* Homepage cards (user decision 2026-12-08): the question is a small upright indigo label,
+   the title ink, the line grey, everything left-aligned. */
+.plain .problem {
+  color: var(--color-indigo);
+  font-weight: var(--font-weight-medium);
+}
+
+.plain .problem em {
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+
 .plain .title {
-  font-size: var(--font-size-20);
+  color: var(--color-ink);
+  font-size: var(--font-size-18);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.plain .text {
+  color: var(--color-grey);
+  font-size: var(--font-size-15);
+}
+
+/* ---------- Featured (a pillar with a tag, e.g. "New"; user decision 2026-12-08) ----------
+   Tinted card with an indigo border; the tag pill sits in its top-right corner
+   (out of the flow, so it takes no grid row). */
+.featured {
+  position: relative;
+}
+
+.card.featured,
+.plain.featured {
+  border-color: var(--color-indigo);
+  background: var(--color-fill-indigo);
+}
+
+/* Ink on amber. */
+.tag {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-size: var(--font-size-12);
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-label);
+  white-space: nowrap;
 }
 
 .text {
@@ -124,14 +174,15 @@
 }
 
 @media (min-width: 768px) {
-  /* Desktop "What we do": centred columns sharing 5 rows with their neighbours. */
+  /* Desktop "What we do": left-aligned cards sharing 5 rows with their neighbours. */
   .plain {
     grid-row: span 5;
     grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-16);
-    justify-items: center;
-    text-align: center;
+    row-gap: var(--space-8);
+    justify-items: start;
+    padding: var(--space-28) var(--wwd-card-pad);
+    text-align: left;
   }
 
   .plain > :not(.icon),
@@ -141,34 +192,33 @@
 
   .plain .icon {
     grid-row: auto;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-16);
   }
 
-  /* Fluid between 768 and 1280px so 4 columns fit; wrapped lines are balanced. */
+  /* Fluid between 768 and 1440px so 5 columns fit. */
   .plain .problem {
     align-self: end; /* 1-line questions sit just above the title, like 2-line ones */
-    font-size: var(--wwd-text);
+    font-size: var(--wwd-card-text);
   }
 
   .plain .title {
-    font-size: var(--wwd-title);
-    text-wrap: balance;
+    font-size: var(--wwd-card-title);
   }
 
   .plain .text {
-    margin-top: var(--space-8);
-    font-size: var(--wwd-text);
+    font-size: var(--wwd-card-text);
   }
 
   .plain .link {
-    margin-top: var(--space-8);
-    justify-self: center;
-    font-size: var(--wwd-link);
-    text-wrap: balance;
+    align-self: end;
+    margin-top: var(--space-12);
+    margin-bottom: calc(-1 * var(--space-12)); /* 44px tap area, without extra space at the bottom */
+    font-size: var(--wwd-card-text);
+    font-weight: var(--font-weight-semibold);
   }
 
   .card {
-    padding: var(--space-28) var(--space-40);
+    padding: var(--space-28) var(--hub-card-pad);
   }
 
   .card .icon {

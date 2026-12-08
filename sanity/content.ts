@@ -171,7 +171,8 @@ export async function getServicePillars(): Promise<ServicePillar[]> {
     rename(page?.faq as Raw, "items", "ids");
   }
   // Order as on the site (homepage and Services hub cards).
-  const order = ["implement-migrate", "customise-develop", "integrate-automate", "support-training"];
+  // AI for Zoho CRM is a separate 5th service, listed second everywhere (user decisions 2026-12-08).
+  const order = ["implement-migrate", "ai-for-zoho-crm", "customise-develop", "integrate-automate", "support-training"];
   return (pillars as unknown as ServicePillar[]).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }
 
@@ -180,7 +181,11 @@ export const MIN_RATINGS = 3;
 
 export async function getExtensions(): Promise<Extension[]> {
   const list = byOrder("extension", (await load()).docs("extension") as Raw[]);
+  let popularSeen = false;
   for (const e of list) {
+    // One "Most popular" badge at most: the first ticked extension in order keeps it.
+    if (e.popular === true && !popularSeen && !e.comingSoon) popularSeen = true;
+    else delete e.popular;
     if (!(typeof e.ratingCount === "number" && e.ratingCount >= MIN_RATINGS)) {
       delete e.rating;
       delete e.ratingCount;

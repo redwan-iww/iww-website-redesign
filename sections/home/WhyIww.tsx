@@ -1,11 +1,13 @@
-import Link from "next/link";
+import { PartnerStrip } from "@/components/PartnerStrip/PartnerStrip";
 import { Icon } from "@/components/Icon/Icon";
 import { fillFacts, getFacts, getHomePage } from "@/sanity/content";
+import { SHELL } from "@/lib/shell";
 import s from "./WhyIww.module.css";
 
 /**
- * "Why Insta Web Works" (01-homepage section 7): white, no boxes.
- * 3 reasons, then how we work (step → step), then the partner line.
+ * "Why Insta Web Works" (01-homepage section 7). Face-lift (user decision 2026-12-08):
+ * 3 reasons as cards (icon tile, ink title, grey line), then the project steps as a
+ * numbered strip in a light indigo panel, then the partner line.
  */
 export async function WhyIww() {
   const [{ whyIww }, facts] = await Promise.all([getHomePage(), getFacts()]);
@@ -21,8 +23,10 @@ export async function WhyIww() {
           {whyIww.items.map((item) => {
             const text = fillFacts(item.text, facts) ?? item.textFallback;
             return (
-              <li key={item.title} className={s.item}>
-                <Icon name={item.icon} size={48} className={s.icon} />
+              <li key={item.title} className={`card ${s.item}`}>
+                <span className={s.iconTile} aria-hidden="true">
+                  <Icon name={item.icon} size={28} className={s.icon} />
+                </span>
                 <div className={s.body}>
                   <h3 className={s.itemTitle}>{item.title}</h3>
                   {text && <p className={s.itemText}>{text}</p>}
@@ -32,20 +36,25 @@ export async function WhyIww() {
           })}
         </ul>
 
-        <ol className={s.process}>
-          {whyIww.process.map((step) => (
-            <li key={step} className={s.step}>
-              {step}
-            </li>
-          ))}
-        </ol>
-
-        <div className={s.partner}>
-          <span>{whyIww.partnerText}</span>{" "}
-          <Link href={whyIww.partnerLink.href} className={s.partnerLink}>
-            {whyIww.partnerLink.label}
-          </Link>
+        <div className={s.processPanel}>
+          <p className={s.processLabel} id="why-iww-process">
+            {SHELL.pillar.processHeading}
+          </p>
+          <ol className={s.process} aria-labelledby="why-iww-process">
+            {whyIww.process.map((step) => (
+              <li key={step} className={s.step}>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
+
+        <PartnerStrip
+          label={whyIww.partnerLabel}
+          text={whyIww.partnerText}
+          link={whyIww.partnerLink}
+          className={s.partner}
+        />
       </div>
     </section>
   );

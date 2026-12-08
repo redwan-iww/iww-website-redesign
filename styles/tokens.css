@@ -31,6 +31,8 @@
   /* ---------- Text on dark (navy / ink) ---------- */
   --color-text-on-dark: #ffffff;
   --color-text-on-dark-muted: #d4d5e3; /* "light grey" lines under headings (approx. from mocks) */
+  --color-on-dark-card: rgb(255 255 255 / 0.06);    /* see-through card on navy (homepage AI band) */
+  --color-on-dark-border: rgb(255 255 255 / 0.16);  /* its border, and pills on navy */
   --color-footer-link: #a0a0b0;
   --color-border-on-dark: rgb(255 255 255 / 0.16); /* dividers on ink / navy */
 
@@ -171,8 +173,11 @@
   --footer-gap: clamp(1rem, 12.5vw - 5rem, 3rem);
   /* Homepage "What we do" 4 columns: 768 → 1280px. Title 18→22, text 15→17, link 14→16. */
   --wwd-title: clamp(1.125rem, 0.5625rem + 1.171875vw, 1.5rem);
-  --wwd-text: clamp(0.9375rem, 0.65625rem + 0.5859vw, 1.125rem);
-  --wwd-link: clamp(0.875rem, 0.78125rem + 0.1953vw, 0.9375rem); /* 14 → 15px: a quiet link under the 24px title */
+  --wwd-card-title: clamp(1rem, 0.7143rem + 0.5952vw, 1.25rem);   /* homepage service card title: 16 → 20px */
+  --wwd-card-text: clamp(0.875rem, 0.7321rem + 0.2976vw, 1rem);  /* card question, line, link: 14 → 16px */
+  --hub-card-pad: clamp(1rem, -0.7143rem + 3.5714vw, 2.5rem);     /* Services hub card side padding: 16 → 40px (3 columns) */
+  --wwd-card-pad: clamp(0.75rem, 0.1786rem + 1.1905vw, 1.25rem); /* card side padding: 12 → 20px, so 5 columns fit at 768px */
+  --wwd-gap: clamp(0.75rem, -0.1071rem + 1.7857vw, 1.5rem);      /* between the cards: 12 → 24px */
   --color-input-border: #d4d4dc;   /* form fields: a firmer edge than --color-border-strong (hero mock) */
 
   /* ---------- Shape ---------- */

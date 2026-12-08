@@ -171,6 +171,7 @@ export const homePage = defineType({
   type: "document",
   fields: [
     obj("hero", [
+      link("eyebrow", { description: "Optional pill above the headline, e.g. “New: AI agents for Zoho CRM →” linking to #home-ai-heading. Empty = hidden." }),
       str("heading"),
       str("highlight"),
       txt("text", { description: "May use {extensions} and {installs} (from Facts)." }),
@@ -179,6 +180,21 @@ export const homePage = defineType({
       str("reassurance"),
     ]),
     obj("whatWeDo", [str("heading"), txt("text")]),
+    obj(
+      "ai",
+      [
+        str("eyebrow", { description: "Small label above the heading, e.g. “New · AI for Zoho CRM”." }),
+        str("heading"),
+        str("highlight", { description: "Last words of the heading, in amber on their own line." }),
+        txt("text"),
+        iconItems("steps", { description: "How it works, in order (3 steps)." }),
+        str("proof", { description: "Short line under the steps. Only real, delivered work." }),
+        link("button"),
+        str("buttonNote", { description: "Small line next to the button." }),
+        link("link", { description: "Text link after the button." }),
+      ],
+      { title: "AI for Zoho CRM", description: "Navy band after “What we do”. Empty heading = section hidden." },
+    ),
     obj("extensions", [
       str("heading", { description: "“{installs}” = Facts → Marketplace installs." }),
       str("headingFallback"),
@@ -189,7 +205,7 @@ export const homePage = defineType({
       link("customLink"),
     ]),
     obj("featuredCase", [str("label"), ref("caseRef", "caseStudy", { title: "Case study" }), link("moreLink")]),
-    obj("whyIww", [str("heading"), iconItems("items"), strings("process"), txt("partnerText"), link("partnerLink")]),
+    obj("whyIww", [str("heading"), iconItems("items"), strings("process"), str("partnerLabel", { description: "Small label on the partner strip, e.g. “For Zoho partners”. Empty = hidden." }), txt("partnerText"), link("partnerLink")]),
     ref("testimonialRef", "testimonial", { title: "Testimonial" }),
     seo(),
   ],
@@ -203,7 +219,7 @@ export const servicesPage = defineType({
   fields: [
     str("breadcrumb"),
     pageHero(),
-    obj("areas", [str("heading"), str("text"), txt("partnerText"), link("partnerLink")]),
+    obj("areas", [str("heading"), str("text"), str("partnerLabel", { description: "Small label on the partner strip, e.g. “For Zoho partners”. Empty = hidden." }), txt("partnerText"), link("partnerLink")]),
     obj("whyUs", [
       str("heading"),
       list("points", [str("title"), txt("text"), txt("textFallback")], { preview: "title" }),

@@ -20,7 +20,11 @@ export function WhatWeBuild({ build, background = "alt", smallIcons }: Props) {
           <h2 id="build-heading">{build.heading}</h2>
           <p className={s.lead}>{build.text}</p>
         </div>
-        <ul role="list" className={`${s.items} ${smallIcons ? s.small : ""}`}>
+        {/* 4 (or 8) items: 4 columns, as in the mock. 5 or 6: 3 columns (3 + 2), user decision 2026-12-08. */}
+        <ul
+          role="list"
+          className={`${s.items} ${smallIcons ? s.small : ""} ${build.items.length % 4 !== 0 ? s.threeCols : ""}`}
+        >
           {build.items.map((item) => (
             <li key={item.title} className={s.item}>
               <Icon name={item.icon} size={48} className={s.icon} />

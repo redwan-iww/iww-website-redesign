@@ -11,6 +11,8 @@ export const SHELL = {
     viewOnMarketplace: "View on Marketplace →",
     viewDetails: "View details →",
     comingSoon: "Coming soon",
+    /** Badge on the one extension ticked "popular" in Sanity (homepage card). */
+    mostPopular: "Most popular",
     readStory: "Read the full story →",
     /** Homepage "What we do": all 4 links; screen readers also hear the service name. */
     learnMore: "Learn more",

@@ -4,7 +4,7 @@ import s from "./WhatWeDo.module.css";
 
 /**
  * "What we do" (01-homepage section 4): #FAFAFA, centred heading + line,
- * the 4 service pillars as plain items (no boxes). Mobile: stacked, 40px apart.
+ * the service pillars as cards (5 since AI was added; AI second, highlighted) (no boxes). Mobile: stacked, 40px apart.
  */
 export async function WhatWeDo() {
   const [{ whatWeDo }, pillars] = await Promise.all([getHomePage(), getServicePillars()]);
@@ -16,7 +16,7 @@ export async function WhatWeDo() {
           <h2 id="what-we-do-heading">{whatWeDo.heading}</h2>
           <p className={s.text}>{whatWeDo.text}</p>
         </div>
-        <div className={s.items}>
+        <div className={s.items} style={{ "--wwd-cols": pillars.length } as React.CSSProperties}>
           {pillars.map((pillar) => (
             <PillarCard key={pillar.slug} pillar={pillar} variant="plain" />
           ))}

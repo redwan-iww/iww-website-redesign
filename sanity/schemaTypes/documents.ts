@@ -16,6 +16,7 @@ export const servicePillar = defineType({
     iconField(),
     str("problem", { description: "Short question on the homepage card." }),
     str("summary", { description: "One line on the homepage card." }),
+    str("tag", { description: "Highlights this service on the homepage and Services page: tinted box + this word in an amber pill, e.g. “New”. Use on one service at most. Empty = not highlighted." }),
     str("bestFor", { title: "Best for", description: "“Best for: …” line on the Services hub card." }),
     strings("capabilities", { description: "3 short lines on the Services hub card." }),
     str("exploreLinkLabel", { title: "Services hub link label" }),
@@ -80,6 +81,10 @@ export const extension = defineType({
     str("marketplaceUrl", { title: "Zoho Marketplace URL" }),
     str("docsUrl", { title: "Documentation URL" }),
     bool("comingSoon"),
+    bool("popular", {
+      title: "Show “Most popular” badge",
+      description: "Homepage card badge. Only for the extension with the most Marketplace installs; if several are ticked, only the first in order shows it.",
+    }),
     plan,
     strings("planFeatures"),
     str("shortName", { description: "Comparison table header, e.g. “WorkDrive”." }),

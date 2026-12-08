@@ -11,6 +11,7 @@ import { SHELL } from "@/lib/shell";
  * Either half is hidden if unconfirmed; the whole section if both are.
  */
 export async function PillarProof({ proof }: { proof: ServicePillarPage["proof"] }) {
+  if (!proof) return null; // e.g. AI for Zoho CRM until its case study is confirmed
   const t = SHELL.pillar;
   const [stories, testimonials] = await Promise.all([
     getCaseStudies(),

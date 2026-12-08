@@ -35,6 +35,23 @@ export function ExtensionIcon({ extension, className = "" }: { extension: Extens
   );
 }
 
+/** Price + Marketplace rating line ("US$20/month   ★ 4.5 (27)"); nothing when both are empty. */
+function PriceRating({ extension }: { extension: Extension }) {
+  if (!extension.price && !extension.rating) return null;
+  return (
+    <p className={s.meta}>
+      <span>{extension.price}</span>
+      {extension.rating && (
+        <span className={s.rating}>
+          <Icon name="star-filled" size={16} className={s.star} />
+          {extension.rating}
+          <RatingCount count={extension.ratingCount} short />
+        </span>
+      )}
+    </p>
+  );
+}
+
 export async function ExtensionCard({ extension, variant = "full" }: Props) {
   const cardLabels = SHELL.cards;
   const detailHref = `/extensions/${extension.slug}/`;
@@ -42,10 +59,14 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
   if (variant === "simple") {
     const toMarketplace = Boolean(extension.marketplaceUrl);
     return (
-      <article className={`card ${s.card} ${s.simple}`}>
+      <article className={`card ${s.card} ${s.simple} ${extension.popular ? s.isPopular : ""}`}>
+        {/* "Most popular": one extension at most (Sanity tick box; user decision 2026-12-08). */}
+        {extension.popular && <p className={s.popular}>{cardLabels.mostPopular}</p>}
         <ExtensionIcon extension={extension} />
         <h3 className={s.name}>{extension.name}</h3>
         {extension.summary && <p className={s.summary}>{extension.summary}</p>}
+        {/* Price + rating added by user decision 2026-12-07 (the mock had none on the homepage). */}
+        {!extension.comingSoon && <PriceRating extension={extension} />}
         {toMarketplace ? (
           <a href={extension.marketplaceUrl} className={s.link} target="_blank" rel="noopener noreferrer">
             {cardLabels.viewOnMarketplace}
@@ -69,18 +90,7 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
         {extension.comingSoon ? (
           <span className={s.soon}>{cardLabels.comingSoon}</span>
         ) : (
-          (extension.price || extension.rating) && (
-            <p className={s.meta}>
-              <span>{extension.price}</span>
-              {extension.rating && (
-                <span className={s.rating}>
-                  <Icon name="star-filled" size={16} className={s.star} />
-                  {extension.rating}
-                  <RatingCount count={extension.ratingCount} short />
-                </span>
-              )}
-            </p>
-          )
+          <PriceRating extension={extension} />
         )}
         {extension.comingSoon ? (
           <NotifyForm

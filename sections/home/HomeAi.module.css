@@ -1,0 +1,187 @@
+/* "AI for Zoho CRM" navy band (homepage). Mobile-first; desktop from 768px. */
+
+.band {
+  position: relative;
+  overflow: hidden;
+}
+
+.head {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Small amber pill above the heading. */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-16);
+  padding: var(--space-4) var(--space-12);
+  border: var(--border-width) solid var(--color-on-dark-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-amber);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-text-on-dark);
+  font-size: var(--text-h2-home);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+}
+
+.highlight {
+  display: block;
+  color: var(--color-amber);
+}
+
+.text {
+  margin-top: var(--space-16);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-17);
+  text-wrap: pretty;
+}
+
+/* Steps: stacked on mobile (icon left), 3 columns with arrows on desktop. */
+.steps {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-40) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-20);
+  background: var(--color-on-dark-card);
+  border: var(--border-width) solid var(--color-on-dark-border);
+  border-radius: var(--radius-card);
+}
+
+.iconBox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-48);
+  height: var(--space-48);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+  color: var(--color-indigo);
+}
+
+.stepTitle {
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-bold);
+}
+
+.stepText {
+  margin-top: var(--space-4);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-15);
+}
+
+.proof {
+  margin-top: var(--space-24);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-14);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.buttonWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.note {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-14);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link:hover {
+  color: var(--color-amber);
+}
+
+@media (min-width: 768px) {
+  .text {
+    font-size: var(--font-size-20);
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32);
+    margin-top: var(--space-56);
+  }
+
+  .step {
+    position: relative;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-32) var(--space-24);
+  }
+
+  /* Amber arrow between the step cards (silent for screen readers). */
+  .step:not(:last-child)::after {
+    content: "→" / "";
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--space-32));
+    width: var(--space-32);
+    color: var(--color-amber);
+    font-size: var(--font-size-24);
+    line-height: 1;
+    text-align: center;
+    transform: translateY(-50%);
+  }
+
+  .stepTitle {
+    font-size: var(--font-size-20);
+  }
+
+  .stepText {
+    font-size: var(--font-size-16);
+  }
+
+  .proof {
+    margin-top: var(--space-32);
+    font-size: var(--font-size-15);
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-32);
+    margin-top: var(--space-40);
+  }
+
+  .buttonWrap {
+    width: auto;
+  }
+}

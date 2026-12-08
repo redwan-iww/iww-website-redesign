@@ -11,6 +11,9 @@
 //   render-1280.png, render-390.png        full-page screenshots
 //   desktop-N.png, mobile-N.png            side by side: MOCK (left) | RENDER (right), in chunks
 //   report.json                            widths, overflow, H1, alt text, links
+//
+// Optional: --preview <draft-mode enable URL> opens it first, so unpublished Sanity drafts are
+// checked (the draft cookie is also sent with the link checks).
 // Prints a short summary. Needs Microsoft Edge or Google Chrome, and sharp (installed with Next.js).
 
 import { spawn } from "node:child_process";
@@ -95,6 +98,14 @@ async function load(width) {
 }
 
 await send("Page.enable");
+let cookieHeader = "";
+if (args.preview) {
+  await send("Page.navigate", { url: args.preview });
+  await sleep(6000);
+  const { result } = await send("Network.getCookies", { urls: [url] });
+  cookieHeader = (result?.cookies ?? []).map((c) => `${c.name}=${c.value}`).join("; ");
+  console.log("Draft mode:", cookieHeader.includes("__prerender_bypass") ? "on" : "NOT on");
+}
 const report = { url, widths: [], links: [] };
 
 // ---------- 1. Widths: overflow, H1, alt text ----------
@@ -143,7 +154,7 @@ for (const href of links) {
   if (href.startsWith("#")) {
     report.links.push({ href, status: ids.includes(href.slice(1)) ? "ok" : "MISSING ANCHOR" });
   } else if (href.startsWith("/")) {
-    const res = await fetch(new URL(href, base), { redirect: "manual" }).catch(() => null);
+    const res = await fetch(new URL(href, base), { redirect: "manual", headers: cookieHeader ? { cookie: cookieHeader } : {} }).catch(() => null);
     report.links.push({ href, status: res ? res.status : "ERROR" });
   } else {
     report.links.push({ href, status: "external" });

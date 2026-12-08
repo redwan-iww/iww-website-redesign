@@ -35,6 +35,30 @@
   padding-top: var(--space-32);
 }
 
+/* Amber-outlined pill above the H1, linking to the AI band. 44px tap target. */
+.eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--tap-target);
+  padding: var(--space-4) var(--space-16);
+  border: var(--border-width) solid var(--color-amber);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-dark-card);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.eyebrow:hover {
+  background: var(--color-on-dark-border);
+}
+
+.spark {
+  color: var(--color-amber);
+}
+
 .title {
   color: var(--color-text-on-dark);
   font-size: var(--text-h1-home);

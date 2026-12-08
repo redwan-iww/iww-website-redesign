@@ -20,6 +20,8 @@ node .claude/skills/page-check/scripts/page-check.mjs \
   --out .page-check/<NN-page>
 ```
 
+To check unpublished Sanity drafts, add `--preview "<draft-mode enable URL>"` (a `/api/draft-mode/enable/?sanity-preview-secret=…` link); the script opens it first and sends the draft cookie with the link checks.
+
 For template pages (pillar, extension, case study) check the page the mock shows
 (e.g. `/services/customise-develop/`, `/extensions/workdrive/`), then run the width/link
 part on the other instances too.
