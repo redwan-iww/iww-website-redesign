@@ -1,0 +1,26 @@
+/* Heading left, "See all" link right (stacked on mobile). */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+  margin-bottom: var(--space-32);
+}
+
+.head h2 {
+  font-size: var(--text-h2);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-indigo);
+  font-weight: 500;
+}
+
+.item {
+  display: flex;
+}

@@ -60,6 +60,8 @@ export const SHELL = {
     customText: "We built it, so we can extend it.",
     customLink: { label: "Talk to the developers →", href: "/contact/?need=extension" },
     relatedHeading: "Related extensions",
+    guidesHeading: "Guides and articles",
+    guidesAll: "See all in the blog →",
   },
 
   /** Storage comparison table on the Extensions hub. */

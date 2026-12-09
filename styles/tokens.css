@@ -164,9 +164,9 @@
   --tap-target: 2.75rem;           /* 44px minimum */
   --back-to-top-offset: var(--space-16); /* gap from the screen edge; 24px on desktop */
   /* Desktop header between 768px and ~1100px: shrinks smoothly so it fits at 768px
-     (nav 15→18px, gaps 16→24px, button padding 16→28px). */
+     (nav 15→18px, gaps 12→24px, button padding 16→28px). */
   --nav-font-size: clamp(0.9375rem, 0.25rem + 1.4vw, 1.125rem);
-  --header-gap: clamp(1rem, 3.2vw - 0.5rem, 1.5rem);
+  --header-gap: clamp(0.75rem, 4.6875vw - 1.5rem, 1.5rem); /* 12px at 768 → 24px at 1024 (5 nav items) */
   --header-cta-pad-x: clamp(1rem, 4.7vw - 2rem, 1.75rem);
   /* Desktop footer, same idea: text 16→18px, headings 18→22px, column gap 16→48px (768→1024px). */
   --footer-font-size: clamp(1rem, 0.625rem + 0.78vw, 1.125rem);

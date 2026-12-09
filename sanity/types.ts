@@ -423,6 +423,7 @@ export type Extension = {
   shortName?: string; // comparison table header, e.g. "WorkDrive"
   bestIfYouUse?: string; // comparison table, e.g. "Zoho WorkDrive"
   docsUrl?: string; // user manual / setup guide; empty = "Documentation" links hidden
+  guides?: string; // blog category slug; its posts show as “Guides and articles”
   seo?: Seo;
   page?: ExtensionPageContent; // detail page sections; each empty section is hidden
 };
