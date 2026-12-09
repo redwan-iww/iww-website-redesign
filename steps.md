@@ -215,6 +215,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] P.13 Privacy Policy and Terms pages (backlog M6): legal page template, text copied word for word from the current site — built 2026-12-09
 - [x] P.14 Extensions’ legal pages kept at their old URLs: /general-privacy-policy/ and /general-terms-of-service/ (linked from the Zoho Marketplace listings), same legal template, text copied word for word — built 2026-12-09
 - [x] P.15 Old-URL redirects (`redirects.ts`): 122 old pages → closest new page (services, extensions, about/contact, AI, industries, ~50 trade pages, 42 Zoho app pages); tested on a production build — built 2026-12-09. Google Drive for Zoho CRM → /extensions/, Store Tracker → /partners/ (2026-12-09); the blog waits on the user
+- [x] P.16 Blog moved from the old site at its old URLs: /blog/ (hub), 30 posts (/blog/<slug>/), 12 category pages (/blog/category/…, WorkDrive for Zoho CRM under WorkDrive); text, links and images word for word (29/30 identical in a browser check; the 30th differs only by a gap the old page’s styling added); content in Sanity (Blog → Posts / Categories / Blog page); “Blog” link in the footer’s Company column — built 2026-12-09
 - [ ] P.12 Blog / guides section (not in the mocks) — **waiting:** user decision
 
 ## Phase 10 — Launch

@@ -85,4 +85,15 @@ export const SHELL = {
     resultsLabel: "The results",
     backLink: { label: "← Back to all case studies", href: "/case-studies/" },
   },
+
+  /** Blog (hub, category pages, post template). */
+  blog: {
+    readArticle: "Read the article →",
+    publishedLabel: "Published",
+    updatedLabel: "Updated",
+    topicsLabel: "Topics",
+    backLink: { label: "← Back to the blog", href: "/blog/" },
+    /** Dates as “March 3, 2026”. */
+    date: (iso: string) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
 };

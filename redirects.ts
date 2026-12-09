@@ -4,7 +4,8 @@ type Redirect = { source: string; destination: string; permanent: boolean };
  * Old live-site URLs (instawebworks.com.au sitemap, checked 2026-12-09) → the closest new page,
  * so links and Google rankings carry over at the domain switch (backlog M2, decision 4.3).
  * All permanent (308, which Google treats like a 301). The legal pages kept their old URLs.
- * Not here yet (waiting on the user): the blog (/blog/…).
+ * The blog kept its URLs (/blog/<slug>/, /blog/category/…); only its empty categories and
+ * old page-2/3 lists redirect.
  */
 
 const S = {
@@ -59,6 +60,14 @@ const map: Record<string, string> = {
   "/industries/": "/case-studies/",
   "/industries/real-estate/": "/case-studies/real-estate-agency-spain/",
 
+  // Blog: categories with no posts on the old site, and its paged lists (the new hub shows all posts)
+  "/blog/category/beauty-and-hair/": "/blog/",
+  "/blog/category/ecommerce/": "/blog/",
+  "/blog/category/education/": "/blog/",
+  "/blog/category/customer-relationships/": "/blog/",
+  "/blog/category/uncategorized/": "/blog/",
+  "/blog/category/zoho-books/": "/blog/",
+
   // Zoho overview pages
   "/why-zoho/": "/services/",
   "/zoho-products/": "/services/",
@@ -76,6 +85,8 @@ for (const app of zohoApps) map[`/zoho-${app}/`] = S.integrate;
 
 export const oldUrlRedirects: Redirect[] = [
   ...Object.entries(map).map(([source, destination]) => ({ source, destination, permanent: true })),
+  { source: "/blog/page/:n/", destination: "/blog/", permanent: true },
+  { source: "/blog/category/:path*/page/:n/", destination: "/blog/category/:path*/", permanent: true },
   // About 50 trade pages (/zoho-crm-for-plumbers/ …) → Implement & Migrate (decision 4.3)
   { source: "/zoho-crm-for-:trade/", destination: S.implement, permanent: true },
 ];

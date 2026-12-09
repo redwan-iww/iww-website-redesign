@@ -32,6 +32,17 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("servicePillar").title("Services"),
       S.documentTypeListItem("extension").title("Extensions"),
       S.documentTypeListItem("caseStudy").title("Case studies"),
+      S.listItem()
+        .title("Blog")
+        .child(
+          S.list()
+            .title("Blog")
+            .items([
+              single(S, "blogPage", "Blog page"),
+              S.documentTypeListItem("blogPost").title("Posts"),
+              S.documentTypeListItem("blogCategory").title("Categories"),
+            ]),
+        ),
       S.divider(),
       S.listItem()
         .title("Library")
