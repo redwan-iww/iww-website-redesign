@@ -31,7 +31,7 @@ export const SHELL = {
     extensionsLabel: "Marketplace extensions",
     installsLabel: "Marketplace installs",
     ratingLabel: "Zoho Marketplace rating",
-    clientsLabel: "Trusted by growing businesses across Australia & beyond",
+    clientsLabel: "Trusted by growing businesses around the world",
   },
 
   /** Service pillar template (03-service-pillar), and the form heroes on Health Check / Contact. */

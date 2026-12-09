@@ -52,6 +52,7 @@
   margin: var(--space-40) 0 0;
   padding: 0;
   list-style: none;
+  counter-reset: ai-step;
 }
 
 .step {
@@ -74,6 +75,20 @@
   border-radius: var(--radius-panel);
   background: var(--color-white);
   color: var(--color-indigo);
+}
+
+/* "01" above each title, amber (counted by CSS, not typed in Sanity). */
+.step {
+  counter-increment: ai-step;
+}
+
+.stepTitle::before {
+  content: counter(ai-step, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--color-amber);
+  font-size: var(--font-size-14);
+  letter-spacing: var(--letter-spacing-label);
 }
 
 .stepTitle {
@@ -104,6 +119,29 @@
   color: var(--color-amber);
 }
 
+.supporting {
+  max-width: var(--container-narrow);
+  margin: var(--space-12) auto 0;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-15);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tags {
+  margin-top: var(--space-24);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-label);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.tags span {
+  white-space: nowrap; /* each tag stays on one line */
+}
+
 .actions {
   display: flex;
   flex-direction: column;
@@ -123,19 +161,6 @@
 .note {
   color: var(--color-text-on-dark-muted);
   font-size: var(--font-size-14);
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-target);
-  color: var(--color-text-on-dark);
-  font-size: var(--font-size-16);
-  font-weight: var(--font-weight-semibold);
-}
-
-.link:hover {
-  color: var(--color-amber);
 }
 
 @media (min-width: 768px) {
@@ -192,10 +217,15 @@
     font-size: var(--font-size-18);
   }
 
+  .supporting {
+    font-size: var(--font-size-17);
+  }
+
   .actions {
     flex-direction: row;
+    align-items: flex-start; /* buttons level; the note hangs under the main one */
     justify-content: center;
-    gap: var(--space-32);
+    gap: var(--space-16);
     margin-top: var(--space-40);
   }
 

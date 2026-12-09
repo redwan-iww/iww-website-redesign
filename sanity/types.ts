@@ -133,9 +133,11 @@ export type HomePage = {
     text?: string;
     steps?: { icon: IconName; title: string; text?: string }[];
     proof?: string;
+    supporting?: string; // line under the proof, before the buttons
     button?: Link;
     buttonNote?: string;
-    link?: Link;
+    link?: Link; // second, outlined button
+    tags?: string[]; // small line under the buttons, joined with " · "
   };
   extensions: {
     heading: string; // "{installs}" = facts.activeInstalls

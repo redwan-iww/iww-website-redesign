@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   // data-scroll-behavior: Next turns smooth scrolling (globals.css) off while changing pages.
   return (
-    <html lang="en-AU" data-scroll-behavior="smooth" className={`${poppins.variable} ${poppinsItalic.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${poppins.variable} ${poppinsItalic.variable}`}>
       <body>
         {children}
       </body>
