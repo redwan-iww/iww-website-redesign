@@ -26,7 +26,7 @@ const HERO = {
 };
 
 const POPULAR: { icon: IconName; title: string; text: string; link: string; href: string }[] = [
-  { icon: "monitor", title: "Services", text: "Implementation, customisation, integration and support.", link: "See services →", href: "/services/" },
+  { icon: "monitor", title: "Services", text: "Implementation, customization, integration and support.", link: "See services →", href: "/services/" },
   { icon: "layers", title: "Extensions", text: "10 Zoho CRM extensions, built by our own team.", link: "Browse extensions →", href: "/extensions/" },
   { icon: "bar-chart-3", title: "Case studies", text: "How businesses run better on Zoho CRM.", link: "Read the stories →", href: "/case-studies/" },
   { icon: "users", title: "About us", text: "The team, our story and our offices.", link: "Meet the team →", href: "/about/" },

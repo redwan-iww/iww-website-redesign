@@ -110,7 +110,7 @@ Section layout and copy for each page come from its mocks in `docs/v2/pages/NN-*
 | 11 | Contact | `/contact/` | `11-contact` | `contactPage` (singleton) |
 | 12 | 404 | any unknown URL | `12-404` | Fixed in code |
 
-Pillar slugs: `implement-migrate`, `customise-develop`, `integrate-automate`, `support-training`. URLs are lowercase, hyphenated, with a trailing slash.
+Pillar slugs: `implement-migrate`, `customize-develop` (was `customise-develop`; US spelling 2026-12-09), `integrate-automate`, `support-training`. URLs are lowercase, hyphenated, with a trailing slash.
 
 ## 7. Sanity content model
 - **Site settings (singleton):** nav labels, footer columns, office addresses, phone, email, social links, default SEO.

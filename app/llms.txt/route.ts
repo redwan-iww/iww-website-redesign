@@ -29,7 +29,7 @@ export async function GET() {
   const text = [
     "# Insta Web Works",
     "",
-    `> Zoho Authorized Partner working with businesses worldwide, mainly in the US, Europe and Australia (head office in Melbourne, Australia). Zoho CRM implementation, customisation, integration and support, plus our own Zoho Marketplace extensions.${proof.length ? ` ${proof.join(" · ")}.` : ""}`,
+    `> Zoho Authorized Partner working with businesses worldwide, mainly in the US, Europe and Australia (head office in Melbourne, Australia). Zoho CRM implementation, customization, integration and support, plus our own Zoho Marketplace extensions.${proof.length ? ` ${proof.join(" · ")}.` : ""}`,
     "",
     "## Services",
     ...pillars.map((p) => line(p.title, `/services/${p.slug}/`, p.summary)),

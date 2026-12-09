@@ -13,7 +13,7 @@ type Props = {
 };
 
 /**
- * Breadcrumbs: "Home › Services › Customise & Develop".
+ * Breadcrumbs: "Home › Services › Customize & Develop".
  * Sits in the navy hero of every page except the homepage (and the Health Check
  * landing page), with matching BreadcrumbList schema (8.3).
  */
