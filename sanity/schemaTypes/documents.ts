@@ -188,7 +188,7 @@ export const legalPage = defineType({
     defineField({
       name: "slug",
       type: "slug",
-      description: "The footer links to /privacy-policy/ and /terms-conditions/; only these two slugs have a page.",
+      description: "Fixed URLs: /privacy-policy/ and /terms-conditions/ (footer), /general-privacy-policy/ and /general-terms-of-service/ (the extensions’ policies, linked from the Zoho Marketplace). Only these four slugs have a page.",
       options: { source: "title" },
       validation: (r) => r.required(),
     }),

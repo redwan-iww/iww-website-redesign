@@ -7,8 +7,8 @@ import { getLegalPage } from "@/sanity/content";
 import { PageHero } from "@/sections/PageHero";
 import s from "./LegalPage.module.css";
 
-/** The two legal slugs the footer links to; each has its own route folder. */
-export type LegalSlug = "privacy-policy" | "terms-conditions";
+/** Legal slugs: site Privacy/Terms (footer) and the Marketplace extensions' policies (linked from the Zoho Marketplace listings). Each has its own route folder. */
+export type LegalSlug = "privacy-policy" | "terms-conditions" | "general-privacy-policy" | "general-terms-of-service";
 
 const components: PortableTextComponents = {
   block: {
@@ -39,7 +39,7 @@ export async function legalMetadata(slug: LegalSlug): Promise<Metadata> {
 }
 
 /**
- * Legal page template (Privacy Policy, Terms): not in the mocks (backlog M6, user's choice
+ * Legal page template (Privacy Policy, Terms, and the extensions' General Privacy Policy / General Terms of Service): not in the mocks (backlog M6, user's choice
  * 2026-12-09). Inner-page hero with the title, then the text from Sanity in a narrow column.
  */
 export async function LegalPageView({ slug }: { slug: LegalSlug }) {
