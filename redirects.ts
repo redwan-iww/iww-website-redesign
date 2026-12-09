@@ -4,8 +4,7 @@ type Redirect = { source: string; destination: string; permanent: boolean };
  * Old live-site URLs (instawebworks.com.au sitemap, checked 2026-12-09) → the closest new page,
  * so links and Google rankings carry over at the domain switch (backlog M2, decision 4.3).
  * All permanent (308, which Google treats like a 301). The legal pages kept their old URLs.
- * Not here yet (waiting on the user): the blog (/blog/…), Google Drive for Zoho CRM,
- * Zoho Store Tracker.
+ * Not here yet (waiting on the user): the blog (/blog/…).
  */
 
 const S = {
@@ -51,6 +50,10 @@ const map: Record<string, string> = {
   "/workdrive-for-zoho-crm/": "/extensions/workdrive/",
   "/google-address-toolkit-for-zoho/": "/extensions/google-address-toolkit/",
   "/zoho-workdrive/": "/extensions/workdrive/",
+  // Removed from the Zoho Marketplace (its listing is "not found", checked 2026-12-09) → the extensions hub
+  "/google-drive-for-zoho-crm/": "/extensions/",
+  // Partners-only tool, installed by a private link (no public listing) → For Zoho Partners
+  "/zoho-store-tracker-for-zoho-partners-only/": "/partners/",
 
   // Industries
   "/industries/": "/case-studies/",

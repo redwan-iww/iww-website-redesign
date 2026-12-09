@@ -8,7 +8,7 @@ Things found during the build that we will handle later. Not part of the current
 | # | Item | Why | Found in |
 |---|---|---|---|
 | M1 | Decide the 4 pillar URLs (live URLs or plan §6 slugs), update plan §6, tick steps 1.1 | The live site has 9 separate service pages at the root (e.g. `/zoho-crm-implementation/`), not `/services/<pillar>/` | Step 1.1 |
-| M2 | ✅ Done 2026-12-09 (`redirects.ts`): 122 old URLs redirect permanently to their closest new page; still open: the blog (31 posts, 15 categories), Google Drive for Zoho CRM, Zoho Store Tracker (waiting on the user). Was: 301-redirect every old service URL to its new page (list below) | Old URLs would 404 and lose their Google rankings and links | Step 1.1 |
+| M2 | ✅ Done 2026-12-09 (`redirects.ts`): 122 old URLs redirect permanently to their closest new page; 124 with Google Drive for Zoho CRM (removed from the Marketplace) → /extensions/ and Store Tracker → /partners/; still open: the blog (31 posts, 15 categories, waiting on the user). Was: 301-redirect every old service URL to its new page (list below) | Old URLs would 404 and lose their Google rankings and links | Step 1.1 |
 | M3 | Decide where 4 unmapped live pages go: `/zoho-consulting/`, `/business-process-analysis/`, `/zoho-crm-data-analytics-and-reporting/`, `/zoho-products/` | They don't fit any pillar or page in the mocks | Step 1.1 |
 | M4 | 301 the renamed pages: `/about-us/` → `/about/`, `/contact-us/` → `/contact/` | Live URLs differ from the new routes | Step 1.1 (live nav) |
 | M5 | Make a full list of old URLs (all of `page-sitemap.xml` and `post-sitemap.xml`) and map each one | The sitemap was only partly checked; any URL we miss will 404 | Step 1.1 |
