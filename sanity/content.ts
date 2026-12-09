@@ -13,6 +13,7 @@ import type {
   Faq,
   HealthCheckPage,
   HomePage,
+  LegalPage,
   PartnersPage,
   PriceTier,
   ProcessStep,
@@ -41,7 +42,7 @@ const QUERY = `{
 const TYPES = [
   "siteSettings", "facts", "homePage", "servicesPage", "extensionsPage", "caseStudiesPage", "partnersPage",
   "healthCheckPage", "aboutPage", "contactPage", "servicePillar", "extension", "caseStudy", "testimonial",
-  "faq", "teamMember", "clientLogo",
+  "faq", "teamMember", "clientLogo", "legalPage",
 ];
 
 async function fetchDataset(): Promise<Dataset> {
@@ -285,6 +286,15 @@ export async function getAboutPage(): Promise<AboutPage> {
   rename(team, "members", "ids");
   team.ids ??= [];
   return p as unknown as AboutPage;
+}
+
+/** Privacy Policy / Terms by slug. The body stays as raw Portable Text (it needs its _type and _key values). */
+export async function getLegalPage(slug: string): Promise<LegalPage | undefined> {
+  const [data, { docs }] = await Promise.all([dataset(), load()]);
+  const page = docs("legalPage").find((d) => (d as Raw).slug === slug);
+  const raw = data.docs.find((d) => d._type === "legalPage" && (d.slug as { current?: string } | undefined)?.current === slug);
+  if (!page || !raw) return undefined;
+  return { ...page, body: (raw.body as LegalPage["body"]) ?? [] } as unknown as LegalPage;
 }
 
 export async function getContactPage(): Promise<ContactPage> {

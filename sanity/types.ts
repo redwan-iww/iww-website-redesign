@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+import type { PortableText } from "next-sanity";
 /**
  * Content types for the mock phase (steps phases 1–6).
  * Shaped like the Sanity model in plan §7, so phase 7 can swap the local
@@ -28,6 +30,14 @@ export type Link = {
 };
 
 /** SEO fields on every page and document. */
+/** Privacy Policy / Terms (legal page template). Body is raw Portable Text from Sanity. */
+export type LegalPage = {
+  title: string;
+  slug: string;
+  body: ComponentProps<typeof PortableText>["value"];
+  seo?: Seo;
+};
+
 export type Seo = {
   title?: string; // ≤ 60 characters
   description?: string; // ≤ 155 characters

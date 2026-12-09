@@ -178,4 +178,39 @@ export const clientLogo = defineType({
   preview: { select: { title: "name", media: "logo" } },
 });
 
-export const documentTypes = [servicePillar, extension, caseStudy, testimonial, faq, teamMember, clientLogo];
+/** Privacy Policy and Terms (footer links). Plain text pages: headings, paragraphs, bullet lists and links. */
+export const legalPage = defineType({
+  name: "legalPage",
+  title: "Legal page",
+  type: "document",
+  fields: [
+    str("title", { required: true, description: "The page heading (H1), e.g. “Privacy Policy”." }),
+    defineField({
+      name: "slug",
+      type: "slug",
+      description: "The footer links to /privacy-policy/ and /terms-conditions/; only these two slugs have a page.",
+      options: { source: "title" },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "body",
+      type: "array",
+      description: "Copy the legal text word for word. Use “Heading 2” for section headings.",
+      of: [
+        defineArrayMember({
+          type: "block",
+          styles: [
+            { title: "Normal", value: "normal" },
+            { title: "Heading 2", value: "h2" },
+            { title: "Heading 3", value: "h3" },
+          ],
+          lists: [{ title: "Bullet", value: "bullet" }],
+        }),
+      ],
+    }),
+    seo(),
+  ],
+  preview: { select: { title: "title", subtitle: "slug.current" } },
+});
+
+export const documentTypes = [servicePillar, extension, caseStudy, testimonial, faq, teamMember, clientLogo, legalPage];

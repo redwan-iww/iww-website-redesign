@@ -14,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/partners/", 0.7],
     ["/about/", 0.6],
     ["/contact/", 0.6],
+    ["/privacy-policy/", 0.2],
+    ["/terms-conditions/", 0.2],
     ...pillars.map((p): [string, number] => [`/services/${p.slug}/`, 0.8]),
     ...extensions.map((e): [string, number] => [`/extensions/${e.slug}/`, 0.6]),
     ...stories.map((s): [string, number] => [`/case-studies/${s.slug}/`, 0.5]),
