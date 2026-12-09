@@ -17,7 +17,7 @@ type Props = {
   need?: string;
   /** Step 1 uses the denser card (same as step 2), with a 24px title. */
   compact?: boolean;
-  /** Which form a lead came from (hidden field), e.g. "homepage", "pillar-customise-develop". */
+  /** Which form a lead came from (hidden field), e.g. "homepage", "pillar-customize-develop". */
   formName: string;
   successFallback: string;
 };

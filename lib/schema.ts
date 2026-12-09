@@ -39,7 +39,7 @@ export function organizationSchema(settings: SiteSettings) {
   return { "@context": "https://schema.org", "@graph": [org, ...offices] };
 }
 
-/** WebSite (homepage): the site itself, published by the organisation. */
+/** WebSite (homepage): the site itself, published by the organization. */
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",
