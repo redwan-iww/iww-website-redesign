@@ -67,7 +67,7 @@ export async function PageHero({ hero, crumbs, proof }: Props) {
           )}
           {hero.headingEnd && <> {hero.headingEnd}</>}
         </h1>
-        <p className={s.text}>{hero.text}</p>
+        {hero.text && <p className={s.text}>{hero.text}</p>}
         {proof && <ProofRow />}
         {hero.button && (
           <Button href={hero.button.href} fullWidth="mobile" className={s.button}>

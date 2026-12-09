@@ -25,6 +25,8 @@ export const structure: StructureResolver = (S) =>
               single(S, "healthCheckPage", "Health Check"),
               single(S, "aboutPage", "About"),
               single(S, "contactPage", "Contact"),
+              S.divider(),
+              S.documentTypeListItem("legalPage").title("Legal pages"),
             ]),
         ),
       S.documentTypeListItem("servicePillar").title("Services"),
