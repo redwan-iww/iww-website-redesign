@@ -50,7 +50,10 @@ async function fetchDataset(): Promise<Dataset> {
   cacheTag("sanity");
   cacheLife("max");
   type Result = { docs: Raw[]; assets: { _id: string; url: string; w: number; h: number }[] };
-  const res = await client.fetch<Result>(QUERY, { types: TYPES });
+  // no-store: skip Next's fetch cache, which is kept in .next/cache across builds (also on
+  // Vercel) and served an old answer to a fresh build. "use cache" above already caches the
+  // result until the publish webhook clears the "sanity" tag.
+  const res = await client.fetch<Result>(QUERY, { types: TYPES }, { cache: "no-store" });
   return { docs: res.docs, assets: new Map(res.assets.map((a) => [a._id, { url: a.url, width: a.w, height: a.h }])) };
 }
 
