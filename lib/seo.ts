@@ -52,7 +52,6 @@ export async function pageMetadata({ seo, path, title, description, image, noind
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      locale: "en_AU",
       siteName: "Insta Web Works",
       url: path,
       title: t,

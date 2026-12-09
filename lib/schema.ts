@@ -47,7 +47,7 @@ export function websiteSchema() {
     "@id": `${SITE_URL}/#website`,
     name: "Insta Web Works",
     url: `${SITE_URL}/`,
-    inLanguage: "en-AU",
+    inLanguage: "en",
     publisher: { "@id": ORG_ID },
   };
 }
@@ -62,7 +62,13 @@ export function serviceSchema(pillar: ServicePillar, path: string, description?:
     description: description ?? pillar.summary,
     url: absoluteUrl(path),
     provider: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
-    areaServed: { "@type": "Country", name: "Australia" },
+    // Global, mainly the US, Europe and Australia (user decision 2026-12-09).
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Place", name: "Europe" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
   };
 }
 
