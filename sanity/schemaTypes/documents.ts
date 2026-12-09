@@ -80,6 +80,7 @@ export const extension = defineType({
     }),
     str("marketplaceUrl", { title: "Zoho Marketplace URL" }),
     str("docsUrl", { title: "Documentation URL" }),
+    ref("guides", "blogCategory", { title: "Guides (blog category)", description: "Posts in this blog category are listed on the extension page as “Guides and articles”. Empty = no guides section." }),
     bool("comingSoon"),
     bool("popular", {
       title: "Show “Most popular” badge",

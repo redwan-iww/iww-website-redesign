@@ -1,0 +1,56 @@
+/* Blog post page: featured image, then text; topics and back link at the end. */
+
+.mainImage {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-40);
+  border-radius: var(--radius-card);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-48);
+  padding-top: var(--space-24);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.topicsLabel {
+  color: var(--color-ink);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.topicList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.topic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-16);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-indigo);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.topic:hover {
+  border-color: var(--color-indigo);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--space-32);
+  color: var(--color-indigo);
+  font-weight: 500;
+}

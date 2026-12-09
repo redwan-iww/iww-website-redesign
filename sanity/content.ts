@@ -3,6 +3,9 @@ import { draftMode } from "next/headers";
 import { client, previewClient } from "./lib/client";
 import type {
   AboutPage,
+  BlogCategory,
+  BlogPage,
+  BlogPost,
   CaseStudiesPage,
   CaseStudy,
   ClientLogo,
@@ -42,7 +45,7 @@ const QUERY = `{
 const TYPES = [
   "siteSettings", "facts", "homePage", "servicesPage", "extensionsPage", "caseStudiesPage", "partnersPage",
   "healthCheckPage", "aboutPage", "contactPage", "servicePillar", "extension", "caseStudy", "testimonial",
-  "faq", "teamMember", "clientLogo", "legalPage",
+  "faq", "teamMember", "clientLogo", "legalPage", "blogPost", "blogCategory", "blogPage",
 ];
 
 async function fetchDataset(): Promise<Dataset> {
@@ -298,6 +301,40 @@ export async function getLegalPage(slug: string): Promise<LegalPage | undefined>
   const raw = data.docs.find((d) => d._type === "legalPage" && (d.slug as { current?: string } | undefined)?.current === slug);
   if (!page || !raw) return undefined;
   return { ...page, body: (raw.body as LegalPage["body"]) ?? [] } as unknown as LegalPage;
+}
+
+// ---------- Blog ----------
+
+/** Raw (unconverted) documents of a type by slug: Portable Text needs its _type and _key values. */
+async function rawBySlug(type: string) {
+  const data = await dataset();
+  return new Map(
+    data.docs.filter((d) => d._type === type).map((d) => [(d.slug as { current?: string } | undefined)?.current ?? "", d]),
+  );
+}
+
+export async function getBlogPage(): Promise<BlogPage> {
+  return (await load()).one("blogPage") as unknown as BlogPage;
+}
+
+/** Categories with their URL (a sub-category sits under its parent). */
+export async function getBlogCategories(): Promise<BlogCategory[]> {
+  const cats = (await load()).docs("blogCategory") as Raw[];
+  const bySlug = new Map(cats.map((c) => [c.slug as string, c]));
+  const path = (c: Raw): string => {
+    const parent = c.parent ? bySlug.get(c.parent as string) : undefined;
+    return parent ? `${path(parent)}${c.slug}/` : `/blog/category/${c.slug}/`;
+  };
+  return cats.map((c) => ({ ...c, path: path(c) }) as unknown as BlogCategory);
+}
+
+/** Posts, newest first. Body stays raw Portable Text. */
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  const [{ docs }, raw] = await Promise.all([load(), rawBySlug("blogPost")]);
+  return (docs("blogPost") as Raw[])
+    .filter((p) => p.title && p.slug && p.publishedAt)
+    .map((p) => ({ ...p, categories: (p.categories as string[] | undefined) ?? [], body: (raw.get(p.slug as string)?.body as BlogPost["body"]) ?? [] }) as unknown as BlogPost)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export async function getContactPage(): Promise<ContactPage> {

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getExtensions, getTestimonials } from "@/sanity/content";
 import { CustomWorkRelated } from "@/sections/extension/CustomWorkRelated";
 import { ExtensionDemo } from "@/sections/extension/ExtensionDemo";
+import { ExtensionGuides, getGuides } from "@/sections/extension/ExtensionGuides";
 import { ExtensionHero } from "@/sections/extension/ExtensionHero";
 import { ExtensionPricing } from "@/sections/extension/ExtensionPricing";
 import { ExtensionReviews } from "@/sections/extension/ExtensionReviews";
@@ -33,9 +34,15 @@ export default async function ExtensionPage({ params }: PageProps<"/extensions/[
   const e = await getExtension((await params).slug);
   if (!e) notFound();
   const page = e.page ?? {};
-  // Backgrounds alternate; if the (white) reviews are hidden, the FAQ turns white too.
+  // Backgrounds alternate; if the (white) reviews are hidden, the FAQ turns white too. The
+  // guides sit before the FAQ; the FAQ takes the other background.
   const reviewIds = new Set((await getTestimonials()).map((t) => t.id));
   const hasReviews = Boolean(page.reviews?.ids.some((id) => reviewIds.has(id)));
+  const guides = await getGuides(e);
+  // Background of the last section shown before the guides (problems white, demo off-white,
+  // features white, pricing off-white, reviews white; nothing = the navy hero).
+  const before = hasReviews ? "white" : page.pricing ? "alt" : page.features ? "white" : page.demo ? "alt" : page.problems ? "white" : "navy";
+  const guidesBg = before === "alt" ? "white" : "alt";
 
   return (
     <>
@@ -46,7 +53,8 @@ export default async function ExtensionPage({ params }: PageProps<"/extensions/[
       {page.features && <FeatureGrid features={page.features} />}
       {page.pricing && <ExtensionPricing extension={e} pricing={page.pricing} />}
       {page.reviews && <ExtensionReviews extension={e} reviews={page.reviews} />}
-      {page.faq && <FaqSection heading={page.faq.heading} ids={page.faq.ids} background={hasReviews ? "alt" : "white"} />}
+      {guides && <ExtensionGuides guides={guides} background={guidesBg} />}
+      {page.faq && <FaqSection heading={page.faq.heading} ids={page.faq.ids} background={guides ? (guidesBg === "alt" ? "white" : "alt") : hasReviews ? "alt" : "white"} />}
       <CustomWorkRelated extension={e} />
     </>
   );

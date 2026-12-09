@@ -60,6 +60,8 @@ export const SHELL = {
     customText: "We built it, so we can extend it.",
     customLink: { label: "Talk to the developers →", href: "/contact/?need=extension" },
     relatedHeading: "Related extensions",
+    guidesHeading: "Guides and articles",
+    guidesAll: "See all in the blog →",
   },
 
   /** Storage comparison table on the Extensions hub. */
@@ -84,5 +86,16 @@ export const SHELL = {
     techLabel: "Tech used",
     resultsLabel: "The results",
     backLink: { label: "← Back to all case studies", href: "/case-studies/" },
+  },
+
+  /** Blog (hub, category pages, post template). */
+  blog: {
+    readArticle: "Read the article →",
+    publishedLabel: "Published",
+    updatedLabel: "Updated",
+    topicsLabel: "Topics",
+    backLink: { label: "← Back to the blog", href: "/blog/" },
+    /** Dates as “March 3, 2026”. */
+    date: (iso: string) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   },
 };

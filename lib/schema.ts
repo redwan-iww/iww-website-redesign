@@ -1,4 +1,4 @@
-import type { CaseStudy, Extension, Faq, ServicePillar, SiteSettings } from "@/sanity/types";
+import type { CaseStudy, Extension, Faq, ServicePillar, SiteSettings, BlogPost } from "@/sanity/types";
 import { SITE_URL, absoluteUrl } from "./seo";
 
 /**
@@ -126,6 +126,22 @@ export function articleSchema(story: CaseStudy, path: string) {
     url: absoluteUrl(path),
     ...(story.screenshot ? { image: absoluteUrl(story.screenshot.src) } : story.logo ? { image: absoluteUrl(story.logo.src) } : {}),
     about: { "@type": "Organization", name: story.client },
+    author: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
+  };
+}
+
+/** BlogPosting for a blog post. */
+export function blogPostingSchema(post: BlogPost, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    ...(post.excerpt ? { description: post.excerpt } : {}),
+    url: absoluteUrl(path),
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
+    ...(post.mainImage ? { image: absoluteUrl(post.mainImage.src) } : {}),
     author: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
     publisher: { "@type": "Organization", "@id": ORG_ID, name: "Insta Web Works" },
   };

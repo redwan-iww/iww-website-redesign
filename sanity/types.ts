@@ -38,6 +38,35 @@ export type LegalPage = {
   seo?: Seo;
 };
 
+// ---------- Blog ----------
+
+export type BlogPage = {
+  breadcrumb: string;
+  hero: { eyebrow?: string; heading: string; highlight?: string; text?: string };
+  categoryEyebrow?: string;
+  seo?: Seo;
+};
+
+export type BlogCategory = {
+  title: string;
+  slug: string;
+  parent?: string; // parent category slug
+  path: string; // /blog/category/<parent>/<slug>/
+  seo?: Seo;
+};
+
+export type BlogPost = {
+  title: string;
+  slug: string;
+  publishedAt: string; // ISO date-time
+  updatedAt?: string;
+  excerpt?: string;
+  categories: string[]; // category slugs, first = shown on cards
+  mainImage?: Image;
+  body: ComponentProps<typeof PortableText>["value"];
+  seo?: Seo;
+};
+
 export type Seo = {
   title?: string; // ≤ 60 characters
   description?: string; // ≤ 155 characters
@@ -394,6 +423,7 @@ export type Extension = {
   shortName?: string; // comparison table header, e.g. "WorkDrive"
   bestIfYouUse?: string; // comparison table, e.g. "Zoho WorkDrive"
   docsUrl?: string; // user manual / setup guide; empty = "Documentation" links hidden
+  guides?: string; // blog category slug; its posts show as “Guides and articles”
   seo?: Seo;
   page?: ExtensionPageContent; // detail page sections; each empty section is hidden
 };
