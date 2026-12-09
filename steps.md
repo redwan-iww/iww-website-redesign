@@ -10,13 +10,15 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - **Content:** page text, facts and images come from Sanity (moved from `content/` in phase 7). Fixed labels that repeat in a component or page template (shell text) live in `lib/shell.ts` (decided 2026-12-07).
 - Missing fact? Leave the field empty (it hides on the site). Never invent numbers, clients or quotes.
 
-**Progress:** 7 of 10 phases done (updated 2026-12-07)
+**Progress:** 7 of 10 phases done (updated 2026-12-09)
 - Phase 1: 1.1 deferred
 - Phase 7: 7.13 (team invites) waiting on you · 7.16–7.19 Zoho deferred
 - Phase 8: done · Phase 9: 6 of 7 (9.4 needs the Zoho route)
 - Phase 10 (launch): not started
 
 **Changes since QA (2026-12-07, live):** nav marks the current section · Health Check uses the full header · "What we do" links read "Learn more →" (smaller, medium weight) · shell text moved into `lib/shell.ts` (every page checked: same text as before)
+
+**Since 2026-12-08 (live):** AI content (A.1–A.4, A.7) · proof & positioning (P.1–P.6). Waiting on the user: A.4b, A.5, A.6, A.8, P.7–P.12
 
 ---
 
@@ -192,9 +194,25 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] A.2 Homepage: hero pill "✦ New: AI agents for Zoho CRM →" (to the AI band) + headline "Smarter business starts with Zoho and AI." + the user's line about Zoho expertise, custom development and AI-powered automation; SEO description adds AI; "Why IWW" → "…custom logic and AI agents." — live 2026-12-08
 - [x] A.3 Health Check: "Data quality & AI readiness" item; SEO description mentions AI readiness — live 2026-12-08
 - [x] A.7 Homepage "AI for Zoho CRM" navy band after the Extensions section (`sections/home/HomeAi.tsx`, content in Sanity → Homepage → AI for Zoho CRM); band link → the AI page; form option "AI for my CRM" (`?need=ai`); "What we do" items as cards, AI for Zoho CRM second and highlighted (indigo + amber "New" pill) and "Most popular" badge on the WorkDrive card (both from Sanity) — live 2026-12-08
-- [ ] A.4 AI meeting agent case study — **waiting:** client name or anonymous wording, industry, real results (user to confirm with the client)
+- [x] A.4 AI meeting agent case study — live 2026-12-09, anonymised (`/case-studies/ai-meeting-agent/`, third on the hub), no industry or numbers
+- [ ] A.4b Meeting-agent story: industry, client name (if they agree), real results — **waiting:** user to confirm with the client
 - [ ] A.5 Name the meeting platforms (Zoom / Teams / Meet) on the AI page (item + FAQ) — **waiting:** user to confirm
 - [ ] A.6 Short demo (client data blurred, or a sandbox org) — **waiting:** user
+- [ ] A.8 How IWW uses AI in its own work (one line, e.g. on About) — **waiting:** user’s facts (tools, what for)
+
+## Extra — Proof & positioning (competitor review 2026-12-09, `decisions.md`)
+- [x] P.1 Homepage FAQ (with FAQ schema); one answer open at a time, smooth open/close — live 2026-12-08
+- [x] P.2 Back-to-top button, smooth in-page scrolling, logo scrolls to the top on the homepage — live 2026-12-08
+- [x] P.3 Global positioning (US, Europe, Australia); Melbourne only as an office fact — live 2026-12-09
+- [x] P.4 US spelling site-wide; `/services/customise-develop/` → `/services/customize-develop/` (308) — live 2026-12-09
+- [x] P.5 Team location stated openly (Melbourne HQ, engineers in Chattogram); Services page has its own 3 "Why" points — live 2026-12-09
+- [x] P.6 Four anonymised case studies from the user’s repos (real estate Spain, industry association portal, tennis academy, travel agency); hub heading "Zoho CRM projects for real businesses" + industries line (also on About); Customize & Develop and Integrate & Automate list 6 items each — live 2026-12-09
+- [ ] P.7 Result numbers and client names for the case studies — **waiting:** client approval
+- [ ] P.8 More testimonials (named people, full quotes) — **waiting:** user
+- [ ] P.9 Team (names / photos / headcount) — **waiting:** user (consent)
+- [ ] P.10 Starting prices ("Projects from US$…") — **waiting:** user
+- [ ] P.11 Partner badges above Authorized Partner — **waiting:** user
+- [ ] P.12 Blog / guides section (not in the mocks) — **waiting:** user decision
 
 ## Phase 10 — Launch
 - [ ] 10.1 Decide 3.4 Analytics (`decisions.md`) and add it
