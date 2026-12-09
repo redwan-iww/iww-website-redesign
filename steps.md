@@ -213,6 +213,7 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [ ] P.10 Starting prices ("Projects from US$…") — **waiting:** user
 - [ ] P.11 Partner badges above Authorized Partner — **waiting:** user
 - [x] P.13 Privacy Policy and Terms pages (backlog M6): legal page template, text copied word for word from the current site — built 2026-12-09
+- [x] P.14 Extensions’ legal pages kept at their old URLs: /general-privacy-policy/ and /general-terms-of-service/ (linked from the Zoho Marketplace listings), same legal template, text copied word for word — built 2026-12-09
 - [ ] P.12 Blog / guides section (not in the mocks) — **waiting:** user decision
 
 ## Phase 10 — Launch
