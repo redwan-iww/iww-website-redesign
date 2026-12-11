@@ -1,11 +1,23 @@
-/* Proof bar. Sizes measured from the homepage mocks. */
+/* Proof bar as a raised white card that overlaps the hero's curved edge (user 2026-12-11;
+   the mock had a plain strip). Mobile: badge row, then the stats side by side with a divider.
+   Desktop: badge · stats in equal columns, thin dividers between them. */
+
+.card {
+  position: relative;
+  z-index: 1; /* paint over the hero above */
+  margin-top: calc(-1 * var(--proof-overlap));
+  padding: var(--space-24) var(--space-16);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
 
 .bar {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
+  align-items: start; /* numbers line up even when a label wraps */
   row-gap: var(--space-24);
-  column-gap: var(--space-16);
   text-align: center;
 }
 
@@ -15,17 +27,19 @@
   justify-content: center;
 }
 
+/* A third stat (rating) gets its own row on mobile. */
 .ratingItem {
   grid-column: 1 / -1;
 }
 
-/* Clean pill edge: light border + rounded corners (clips the asset's tinted corners). */
 /* Same partner badge style on every light background (homepage, About): thin border so the
    white half has an edge, corners that follow the badge's own. */
 .badge {
   border: var(--border-width) solid var(--color-border-strong);
-  height: var(--badge-height);
   width: auto;
+  height: auto;
+  max-height: var(--badge-height);
+  max-width: 100%; /* shrinks in its column at 768px */
   border-radius: var(--radius-partner-badge);
 }
 
@@ -33,21 +47,41 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--space-8);
+  padding-inline: var(--space-8);
+}
+
+/* Divider between the two stats that share a row on mobile. */
+.stat + .stat:not(.ratingItem) {
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-40);
+  height: var(--space-40);
+  border-radius: var(--radius-panel);
+  background: var(--color-fill-indigo);
+  color: var(--color-indigo);
+}
+
+.iconTile.star {
+  color: var(--color-amber);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
 }
 
 .value {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  color: var(--color-ink);
+  color: var(--color-indigo);
   font-size: var(--text-stat);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
-}
-
-.star {
-  color: var(--color-amber);
 }
 
 .label {
@@ -57,9 +91,43 @@
 }
 
 @media (min-width: 768px) {
+  .card {
+    padding: var(--space-32) var(--space-16);
+  }
+
   .bar {
-    display: flex;
-    justify-content: space-between;
-    column-gap: var(--space-32);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .badgeItem {
+    padding-inline: var(--space-16);
+  }
+
+  .badgeItem,
+  .ratingItem {
+    grid-column: auto;
+  }
+
+  .stat {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-16);
+    padding-inline: var(--space-16);
+    text-align: left;
+  }
+
+  .badgeItem + .stat,
+  .stat + .stat,
+  .stat + .stat:not(.ratingItem) {
+    border-left: var(--border-width) solid var(--color-border);
+  }
+
+  .iconTile {
+    flex: none;
+    width: var(--space-56);
+    height: var(--space-56);
   }
 }

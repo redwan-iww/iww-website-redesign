@@ -96,7 +96,7 @@
   --text-h2-cta: var(--font-size-30);     /* closing CTA H2: 30 / 44 (full-page mock) */
   --text-h3: var(--font-size-20);         /* card and item titles: 20 / 20 */
   --text-result: var(--font-size-32);     /* big case-study result: 32 / 48 */
-  --text-stat: var(--font-size-20);       /* proof-bar numbers: 20 / 22 */
+  --text-stat: var(--font-size-28);       /* proof-bar numbers: 28 / 32 (raised proof card, user 2026-12-11) */
   --text-lead: var(--font-size-18);       /* line under a heading: 18 / 18 */
   --text-body: var(--font-size-16);       /* body: 16 / 16 */
   --text-link: var(--font-size-16);       /* "Learn about … →" links: 16 / 15 */
@@ -107,7 +107,7 @@
   --text-quote: var(--font-size-28);
   --text-quote-inline: var(--font-size-20); /* quote beside a card (pillar Proof): 20 / 30 */      /* large testimonial quote: 28 / 34 (full-page mock; prompt said 20 / 28) */
   --text-card-title: var(--font-size-18); /* card titles: 18 / 20 */
-  --text-stat-label: var(--font-size-13);  /* proof-bar labels: 13 / 18 (measured; prompt says 15) */
+  --text-stat-label: var(--font-size-14);  /* proof-bar labels: 14 / 16 */
   --text-breadcrumb: var(--font-size-15); /* breadcrumbs: 15 / 18 (measured; prompts say 14) */
 
   --line-height-tight: 1.2;        /* headings */
@@ -149,6 +149,7 @@
   --client-logo-base: 4rem;
   --client-logo-max-h: 3.25rem;  /* 52 / 76px */
   --badge-height: 3rem;          /* partner badge in the proof bar: 48 / 64px */
+  --proof-overlap: var(--space-24); /* proof card pulled up over the hero curve: 24 / 56px */
   --hero-curve: 2rem;             /* curved hero bottom edge: 32 / 24px (shallow in the desktop mock) */
   --hero-mark-size: 2rem;         /* triangle mark: 32 / 48px */
   --plan-card-width: 22.5rem;     /* 360px extension plan cards (mock) */
@@ -239,10 +240,10 @@
     --text-h2-home: var(--font-size-42);
     --text-lead-home: var(--font-size-26);
     --text-result: var(--font-size-48);
-    --text-stat: var(--font-size-22);
+    --text-stat: var(--font-size-32);
     --text-link: var(--font-size-15);
     --text-breadcrumb: var(--font-size-18);
-    --text-stat-label: var(--font-size-18);
+    --text-stat-label: var(--font-size-16);
     --text-quote: var(--font-size-34);
     --text-quote-inline: var(--font-size-30);
     --text-card-title: var(--font-size-20);
@@ -250,6 +251,7 @@
     --client-logo-max-h: 4.75rem;
     --badge-height: 4rem;
     --hero-curve: 1.5rem;
+    --proof-overlap: var(--space-56);
     --hero-mark-size: 3rem;
   }
 }
