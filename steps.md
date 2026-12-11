@@ -18,12 +18,12 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 
 **Changes since QA (2026-12-07, live):** nav marks the current section · Health Check uses the full header · "What we do" links read "Learn more →" (smaller, medium weight) · shell text moved into `lib/shell.ts` (every page checked: same text as before)
 
-**Since 2026-12-08 (live):** AI content (A.1–A.4, A.7) · proof & positioning (P.1–P.6). Waiting on the user: A.4b, A.5, A.6, A.8, P.7–P.12
+**Since 2026-12-08 (live):** AI content (A.1–A.4, A.7) · proof & positioning (P.1–P.6). Waiting on the user: A.4b, A.5, A.6, A.8, P.7–P.11
 
 ---
 
 ## Phase 1 — Setup (mock)
-- [ ] 1.1 Confirm the 4 pillar URL slugs (plan §6) against the live site — ⏸️ checked; decision deferred, see `backlog.md` M1–M5, R1–R3
+- [x] 1.1 Confirm the 4 pillar URL slugs (plan §6) against the live site — done 2026-12-11: pillars stay at `/services/<slug>/`; every old service URL redirects there (`redirects.ts`, backlog M1–M5)
 - [x] 1.2 Create the Next.js app (App Router, TypeScript, ESLint) with trailing-slash URLs
 - [x] 1.3 Create the folder structure from plan §3
 - [x] 1.4 Content types in `content/` shaped like the Sanity model (plan §7), plus Site settings and Facts files
@@ -217,11 +217,11 @@ The checklist for building the site. Strategy and details: `plan.md`. Settled ch
 - [x] P.15 Old-URL redirects (`redirects.ts`): 122 old pages → closest new page (services, extensions, about/contact, AI, industries, ~50 trade pages, 42 Zoho app pages); tested on a production build — built 2026-12-09. Google Drive for Zoho CRM → /extensions/, Store Tracker → /partners/ (2026-12-09); the blog waits on the user
 - [x] P.16 Blog moved from the old site at its old URLs: /blog/ (hub), 30 posts (/blog/<slug>/), 12 category pages (/blog/category/…, WorkDrive for Zoho CRM under WorkDrive); text, links and images word for word (29/30 identical in a browser check; the 30th differs only by a gap the old page’s styling added); content in Sanity (Blog → Posts / Categories / Blog page); “Blog” link in the footer’s Company column — built 2026-12-09
 - [x] P.17 Blog in the main nav (desktop + mobile, fits from 768px) and “Guides and articles” on 5 extension pages (Sanity: Extension → Guides) — built 2026-12-09
-- [ ] P.12 Blog / guides section (not in the mocks) — **waiting:** user decision
+- [x] P.12 Blog / guides section (not in the mocks) — done as P.16 (blog moved) and P.17 (nav + Guides on extension pages)
 
 ## Phase 10 — Launch
 - [ ] 10.1 Decide 3.4 Analytics (`decisions.md`) and add it
-- [ ] 10.2 Decide 4.3 old `/zoho-crm-for-<trade>/` pages and the `backlog.md` must-do items; add all old-URL redirects
+- [x] 10.2 Decide 4.3 old `/zoho-crm-for-<trade>/` pages and the `backlog.md` must-do items; add all old-URL redirects — done 2026-12-11: all 176 URLs in the old site’s sitemaps (pages, posts, categories) checked on the live build: 49 load directly, 127 redirect to a page that loads
 - [ ] 10.3 Fill in or confirm open facts (`docs/08` §11); empty ones stay hidden
 - [ ] 10.4 Point the domain to Vercel; check HTTPS and www / non-www redirect
 - [ ] 10.5 Submit the sitemap in Google Search Console
