@@ -4,7 +4,7 @@ import s from "./ProofAndClients.module.css";
 
 /**
  * Proof & clients (01-homepage section 3; reused on the Case studies hub).
- * White strip: proof bar, then the client logo row. No boxes, no dividers.
+ * White strip: the proof bar as a raised card over the hero curve (user 2026-12-11), then the client logo row.
  */
 export function ProofAndClients() {
   return (

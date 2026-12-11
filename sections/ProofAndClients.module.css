@@ -1,7 +1,8 @@
-/* Proof & clients: white, padding 56 mobile / 72 desktop (prompt), 48px between rows. */
+/* Proof & clients: the proof card overlaps the hero above, so no top padding;
+   56 mobile / 72 desktop below, 48px between the card and the logos. */
 
 .section {
-  padding-block: var(--space-56);
+  padding-block: 0 var(--space-56);
   background: var(--color-surface);
 }
 
@@ -11,6 +12,6 @@
 
 @media (min-width: 768px) {
   .section {
-    padding-block: var(--space-72);
+    padding-block-end: var(--space-72);
   }
 }
