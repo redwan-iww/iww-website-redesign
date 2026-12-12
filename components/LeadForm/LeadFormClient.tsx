@@ -104,8 +104,11 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
       }
       readyToType(id, headingRef.current);
     }
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // Capture phase: runs before next/link's own click handler (e.g. the header's "Book" button
+    // on the Health Check page), which would otherwise scroll to the hash itself; next/link
+    // leaves a click alone once it has been prevented.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, [id]);
 
   // Arriving from one of our "Book a Free Health Check" links (user decision 2026-12-12):
