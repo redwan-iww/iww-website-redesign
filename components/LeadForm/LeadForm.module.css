@@ -9,6 +9,25 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Short amber ring when a "Book a Free Health Check →" link points here (LeadFormClient):
+   solid amber that grows and shrinks back (see-through amber turns brown on navy).
+   Reduced motion shortens it to nothing (globals.css). */
+.glow {
+  animation: form-glow 1.4s ease-in-out;
+}
+
+@keyframes form-glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-sm), 0 0 0 0 var(--color-amber);
+  }
+
+  25%,
+  60% {
+    box-shadow: var(--shadow-sm), 0 0 0 var(--space-4) var(--color-amber);
+  }
+}
+
 /* "← Back" on the left, "Step n of 2" on the right. */
 .topRow {
   display: flex;

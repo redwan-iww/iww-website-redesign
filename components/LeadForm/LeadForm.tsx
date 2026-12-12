@@ -14,6 +14,8 @@ type Props = {
   compact?: boolean;
   /** Hidden form_name field, so leads can be told apart by form (e.g. "health-check"). */
   formName: string;
+  /** Cursor in the first field when the visitor arrives from one of our Book links (desktop). */
+  focusOnArrival?: boolean;
 };
 
 /**
@@ -21,7 +23,7 @@ type Props = {
  * interactive client part. Hidden fields and honeypot are in place (7.15); the Zoho submit
  * (7.16) and Zoho Bookings (7.17) are still to come, so nothing is sent yet.
  */
-export async function LeadForm({ id, title, step1Note, need, compact, formName }: Props) {
+export async function LeadForm({ id, title, step1Note, need, compact, formName, focusOnArrival }: Props) {
   const [{ leadForm }, facts] = await Promise.all([getSiteSettings(), getFacts()]);
   const preset = need && leadForm.needOptions.includes(need) ? need : undefined;
   const fallback = fillFacts(leadForm.success.fallback, facts) ?? leadForm.success.fallbackNoFact;
@@ -36,6 +38,7 @@ export async function LeadForm({ id, title, step1Note, need, compact, formName }
       compact={compact}
       formName={formName}
       successFallback={fallback}
+      focusOnArrival={focusOnArrival}
     />
   );
 }

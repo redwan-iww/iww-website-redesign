@@ -15,6 +15,37 @@ export type LeadTracking = FirstTouch & {
   page_url: string;
 };
 
+/**
+ * "Book intent": the visitor clicked a link to the Health Check page on this site, so that
+ * page's form may put the cursor in its first field (user decision 2026-12-12). Kept for a
+ * few seconds only, so a later visit to the page (back button, a bookmark) doesn't focus.
+ */
+const BOOK_KEY = "iww-book-intent";
+const BOOK_PATH = "/health-check/";
+const BOOK_TTL_MS = 15_000;
+
+export function noteBookIntent(link: HTMLAnchorElement) {
+  try {
+    const url = new URL(link.href, window.location.href);
+    if (url.origin === window.location.origin && url.pathname === BOOK_PATH) {
+      sessionStorage.setItem(BOOK_KEY, String(Date.now()));
+    }
+  } catch {
+    // Storage blocked or odd href: no focus, nothing else changes.
+  }
+}
+
+/** True once if the visitor just clicked a Book link; clears the note either way. */
+export function takeBookIntent(): boolean {
+  try {
+    const at = Number(sessionStorage.getItem(BOOK_KEY));
+    sessionStorage.removeItem(BOOK_KEY);
+    return at > 0 && Date.now() - at < BOOK_TTL_MS;
+  } catch {
+    return false;
+  }
+}
+
 /** Save the visit's first page, referrer and UTM tags (once per browser tab session). */
 export function captureFirstTouch() {
   try {

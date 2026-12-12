@@ -5,7 +5,7 @@ import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
 import type { LeadFormContent } from "@/sanity/types";
 import { BookingCalendar } from "./BookingCalendar";
-import { type LeadTracking, captureFirstTouch, getTracking } from "./tracking";
+import { type LeadTracking, captureFirstTouch, getTracking, takeBookIntent } from "./tracking";
 import s from "./LeadForm.module.css";
 
 type Props = {
@@ -20,7 +20,19 @@ type Props = {
   /** Which form a lead came from (hidden field), e.g. "homepage", "pillar-customize-develop". */
   formName: string;
   successFallback: string;
+  /** Put the cursor in the first field on arrival from one of our Book links (desktop only). */
+  focusOnArrival?: boolean;
 };
+
+/** Cursor in the first field (no scroll) and a short amber ring on the card. */
+function readyToType(id: string, fallback: HTMLElement | null) {
+  const card = document.getElementById(id);
+  (document.getElementById(`${id}-name`) ?? fallback)?.focus({ preventScroll: true });
+  if (!card) return;
+  card.classList.remove(s.glow);
+  void card.offsetWidth; // restart the ring on a second click
+  card.classList.add(s.glow);
+}
 
 /** Everything a submission sends (step 7.16 posts this to Zoho). */
 export type LeadPayload = Values & LeadTracking;
@@ -54,7 +66,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * budget, message) → success / D2 (thank you + booking). "Back" keeps the values.
  * Front end only: nothing is sent until phase 7.
  */
-export function LeadFormClient({ id, content: c, title, step1Note, need, compact, formName, successFallback }: Props) {
+export function LeadFormClient({ id, content: c, title, step1Note, need, compact, formName, successFallback, focusOnArrival }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [chosen, setValues] = useState<Values>({ ...EMPTY, need: need ?? "" });
   const needParam = useSyncExternalStore(noSubscribe, readNeedParam, () => "");
@@ -70,14 +82,48 @@ export function LeadFormClient({ id, content: c, title, step1Note, need, compact
   useEffect(() => {
     captureFirstTouch();
   }, []);
-  const firstRender = useRef(true);
+
+  // Links to this form ("Book a Free Health Check →", href "#<id>"): put the cursor in the
+  // first field and glow the card. Scroll only when the first field isn't on screen; on desktop
+  // the card sits beside the link, and a small jump up felt broken (user feedback 2026-12-12).
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link || link.getAttribute("href") !== `#${id}`) return;
+      const card = document.getElementById(id);
+      if (!card) return;
+      event.preventDefault();
+
+      const field = document.getElementById(`${id}-name`) ?? card;
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const box = field.getBoundingClientRect();
+      if (box.top < top || box.bottom > window.innerHeight) {
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        card.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      }
+      readyToType(id, headingRef.current);
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [id]);
+
+  // Arriving from one of our "Book a Free Health Check" links (user decision 2026-12-12):
+  // on desktop with a mouse, the form beside the H1 is ready to type in. Not on phones (the
+  // keyboard would cover the page) and not for visitors from search or ads.
+  useEffect(() => {
+    if (!focusOnArrival || !takeBookIntent()) return;
+    if (!window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) return;
+    readyToType(id, headingRef.current);
+  }, [focusOnArrival, id]);
+  const shownStep = useRef(step);
 
   // When the card swaps to another step, move focus to its heading (screen readers announce it).
+  // Compares with the step last shown, not "first render", so React's development double run
+  // of effects doesn't steal focus on page load.
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (shownStep.current === step) return;
+    shownStep.current = step;
     headingRef.current?.focus();
   }, [step]);
 

@@ -13,7 +13,7 @@ type Props = {
   highlight: string;
   text: string;
   trust: { partnerText: string; ratingLabel: string }; // "Zoho Authorized Partner · 5.0 ★ on Zoho Marketplace"
-  form: { id: string; formName: string; title?: string; note?: string; need?: string; compact?: boolean };
+  form: { id: string; formName: string; title?: string; note?: string; need?: string; compact?: boolean; focusOnArrival?: boolean };
 };
 
 /**
@@ -64,6 +64,7 @@ export async function FormHero({ crumbs, eyebrow, heading, highlight, text, trus
             need={form.need}
             step1Note={form.note}
             compact={form.compact}
+            focusOnArrival={form.focusOnArrival}
           />
         </div>
       </div>
