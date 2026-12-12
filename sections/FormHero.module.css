@@ -79,8 +79,9 @@
     column-gap: var(--space-48);
   }
 
+  /* Clear of the form card's corner, as in the mock. */
   .mark {
-    top: calc(-1 * var(--space-48));
+    top: calc(-1 * var(--space-80));
   }
 
   .copy {
