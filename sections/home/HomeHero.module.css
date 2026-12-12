@@ -116,7 +116,8 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding-block: var(--section-pad-hero) calc(var(--space-96) + var(--hero-curve));
+    /* Top: 80px, not the 128px hero token: the AI pill made the copy column taller (decided 2026-12-12). */
+    padding-block: var(--space-80) calc(var(--space-96) + var(--hero-curve));
   }
 
   /* 60 / 40, left column centred against the form. */
@@ -144,7 +145,7 @@
 
   .form {
     margin-top: 0;
-    padding-top: var(--space-40);
+    padding-top: var(--space-16);
   }
 
   .link {
