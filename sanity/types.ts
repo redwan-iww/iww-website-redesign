@@ -418,6 +418,7 @@ export type Extension = {
   marketplaceUrl?: string;
   comingSoon?: boolean;
   popular?: boolean; // "Most popular" badge on the homepage card; at most one extension (getExtensions)
+  newArrival?: boolean; // "New arrival" badge on the homepage card; at most one extension (getExtensions)
   plans?: Plan[]; // extension page pricing cards
   planFeatures?: string[]; // listed in every plan card
   shortName?: string; // comparison table header, e.g. "WorkDrive"

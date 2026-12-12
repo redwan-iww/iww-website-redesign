@@ -57,25 +57,23 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
   const detailHref = `/extensions/${extension.slug}/`;
 
   if (variant === "simple") {
-    const toMarketplace = Boolean(extension.marketplaceUrl);
     return (
-      <article className={`card ${s.card} ${s.simple} ${extension.popular ? s.isPopular : ""}`}>
+      <article className={`card ${s.card} ${s.simple} ${extension.popular ? s.isPopular : ""} ${extension.newArrival ? s.isNew : ""}`}>
         {/* "Most popular": one extension at most (Sanity tick box; user decision 2026-12-08). */}
         {extension.popular && <p className={s.popular}>{cardLabels.mostPopular}</p>}
+        {/* "New arrival": the newest extension, one at most (user decision 2026-12-12): amber-edged white card. */}
+        {extension.newArrival && <p className={s.popular}>{cardLabels.newArrival}</p>}
         <ExtensionIcon extension={extension} />
-        <h3 className={s.name}>{extension.name}</h3>
+        <h3 className={s.name}>
+          <Link href={detailHref} className={s.nameLink}>
+            {extension.name}
+          </Link>
+        </h3>
         {extension.summary && <p className={s.summary}>{extension.summary}</p>}
         {/* Price + rating added by user decision 2026-12-07 (the mock had none on the homepage). */}
         {!extension.comingSoon && <PriceRating extension={extension} />}
-        {toMarketplace ? (
-          <a href={extension.marketplaceUrl} className={s.link} target="_blank" rel="noopener noreferrer">
-            {cardLabels.viewOnMarketplace}
-          </a>
-        ) : (
-          <Link href={detailHref} className={s.link}>
-            {cardLabels.viewDetails}
-          </Link>
-        )}
+        {/* Our page first, the Marketplace second (user decision 2026-12-12; the mock linked only to the Marketplace). */}
+        <DetailLinks extension={extension} detailHref={detailHref} />
       </article>
     );
   }
@@ -103,11 +101,28 @@ export async function ExtensionCard({ extension, variant = "full" }: Props) {
             }}
           />
         ) : (
-          <Link href={detailHref} className={s.link}>
-            {cardLabels.viewDetails}
-          </Link>
+          <DetailLinks extension={extension} detailHref={detailHref} />
         )}
       </div>
     </article>
+  );
+}
+
+/** "View details →" (our page) + quieter "Zoho Marketplace ↗" (user decision 2026-12-12). */
+async function DetailLinks({ extension, detailHref }: { extension: Extension; detailHref: string }) {
+  const cardLabels = SHELL.cards;
+  return (
+    <div className={s.links}>
+      <Link href={detailHref} className={s.link}>
+        {cardLabels.viewDetails}
+        <span className="visually-hidden"> {extension.name}</span>
+      </Link>
+      {extension.marketplaceUrl && (
+        <a href={extension.marketplaceUrl} className={s.extLink} target="_blank" rel="noopener noreferrer">
+          {cardLabels.marketplaceShort}
+          <span className="visually-hidden"> {extension.name}</span>
+        </a>
+      )}
+    </div>
   );
 }

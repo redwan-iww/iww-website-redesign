@@ -101,6 +101,22 @@
   white-space: nowrap;
 }
 
+/* "New arrival" (user decision 2026-12-12): white card with a 2px amber edge and the amber pill,
+   so it stands out without competing with the indigo-tinted "Most popular" card. The inset
+   shadow doubles the 1px border without shifting the layout. The logo sits in a bordered tile,
+   as some Marketplace logos are black text on white and would otherwise float on the card. */
+.isNew {
+  border-color: var(--color-amber);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-amber);
+}
+
+.isNew .iconBox {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-white);
+}
+
 .simple .name {
   font-size: var(--font-size-17);
   font-weight: var(--font-weight-bold);
@@ -123,6 +139,37 @@
   min-height: var(--space-32);
   font-size: var(--font-size-15);
   font-weight: var(--font-weight-bold);
+}
+
+/* The name links to our extension page too; it keeps the heading colour. */
+.nameLink {
+  color: inherit;
+}
+
+.nameLink:hover {
+  color: var(--color-indigo);
+}
+
+/* "View details →" (our page) and a quieter "Zoho Marketplace ↗" beside it; they wrap
+   onto two lines when the card is narrow. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-20);
+}
+
+.extLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-32);
+  color: var(--color-grey);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+}
+
+.extLink:hover {
+  color: var(--color-indigo);
 }
 
 /* ---------- Full (hub) ----------
@@ -176,9 +223,13 @@
 }
 
 /* 44px tap target, but only ~28px of visible space (dense mobile card). */
-.full .link {
-  align-self: flex-start;
+.full .links {
   margin-block: calc(-1 * var(--space-8));
+}
+
+.full .link,
+.full .extLink {
+  min-height: var(--tap-target);
   font-size: var(--font-size-13);
 }
 
@@ -293,17 +344,24 @@
     font-size: var(--wwd-card-text);
   }
 
-  /* The price line takes the push-down; the link sits right under it. */
-  .simple .meta + .link {
+  /* The price line takes the push-down; the links sit right under it. */
+  .simple .meta + .links {
     margin-top: 0;
   }
 
-  .simple .link {
+  .simple .links {
     margin-top: auto;
     margin-bottom: calc(-1 * var(--space-12)); /* 44px tap area, without extra space at the bottom */
+  }
+
+  .simple .link {
     min-height: var(--tap-target);
     font-size: var(--wwd-card-text);
     font-weight: var(--font-weight-semibold);
+  }
+
+  .simple .extLink {
+    min-height: var(--tap-target);
   }
 
   /* Desktop hub card: icon beside the name; line and footer full width. */
@@ -339,9 +397,16 @@
     font-size: var(--font-size-16);
   }
 
-  .full .link {
+  .full .links {
     margin-block: 0;
+  }
+
+  .full .link {
     font-size: var(--font-size-16);
+  }
+
+  .full .extLink {
+    font-size: var(--font-size-14);
   }
 
   .full .summary {

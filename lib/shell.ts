@@ -8,11 +8,14 @@
 export const SHELL = {
   /** Card and link labels (extension, case study, pillar, review cards). */
   cards: {
-    viewOnMarketplace: "View on Marketplace →",
     viewDetails: "View details →",
+    /** Second, quieter link on homepage extension cards (opens the listing in a new tab). */
+    marketplaceShort: "Zoho Marketplace ↗",
     comingSoon: "Coming soon",
     /** Badge on the one extension ticked "popular" in Sanity (homepage card). */
     mostPopular: "Most popular",
+    /** Badge on the one extension ticked "newArrival" in Sanity (homepage card; user decision 2026-12-12). */
+    newArrival: "New arrival",
     readStory: "Read the full story →",
     /** Homepage "What we do": all 4 links; screen readers also hear the service name. */
     learnMore: "Learn more",
