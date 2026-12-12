@@ -1,0 +1,18 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-deluge-code-backup",
+  "_rev": "lKqDzsYlHtb2ygXHAj6Opn",
+  "_type": "extension",
+  "_updatedAt": "2026-12-07T05:48:52Z",
+  "category": "developer-partner-tools",
+  "initials": "DB",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/cliq/easy-deluge-code-backup-for-zoho-cliq",
+  "name": "Deluge Code Backup for Zoho Cliq",
+  "order": 11,
+  "price": "Free",
+  "slug": {
+    "_type": "slug",
+    "current": "deluge-code-backup"
+  },
+  "summary": "Back up your Deluge code, with versions, to Zoho WorkDrive from Zoho Cliq."
+}

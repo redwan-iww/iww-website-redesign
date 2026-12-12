@@ -1,0 +1,32 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-dropbox",
+  "_rev": "pCPFOHkaiZs3LGE0NFPsTv",
+  "_type": "extension",
+  "_updatedAt": "2026-12-09T08:07:23Z",
+  "bestIfYouUse": "Dropbox",
+  "category": "file-storage",
+  "guides": {
+    "_ref": "blogCategory-dropbox-for-zoho-crm",
+    "_type": "reference"
+  },
+  "icon": {
+    "_type": "imageWithAlt",
+    "alt": "Dropbox for Zoho CRM icon",
+    "asset": {
+      "_ref": "image-b5e90f93e7cc54ff40f7354ecfa502c687a8d52b-207x181-png",
+      "_type": "reference"
+    }
+  },
+  "initials": "DB",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-dropbox-for-zoho-crm",
+  "name": "Dropbox for Zoho CRM",
+  "order": 5,
+  "price": "US$15/month",
+  "shortName": "Dropbox",
+  "slug": {
+    "_type": "slug",
+    "current": "dropbox"
+  },
+  "summary": "Keep CRM files in sync with Dropbox."
+}

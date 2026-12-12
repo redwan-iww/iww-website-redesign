@@ -1,0 +1,24 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-google-address-toolkit",
+  "_rev": "YmDRGFloVU0CvJqywYzdr1",
+  "_type": "extension",
+  "_updatedAt": "2026-12-09T08:07:24Z",
+  "category": "data-tools",
+  "guides": {
+    "_ref": "blogCategory-google-address-toolkit-for-zoho-crm",
+    "_type": "reference"
+  },
+  "initials": "GA",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/google-address-toolkit-for-zoho-crm",
+  "name": "Google Address Toolkit for Zoho CRM",
+  "order": 7,
+  "price": "US$10/month",
+  "rating": "5.0",
+  "ratingCount": 1,
+  "slug": {
+    "_type": "slug",
+    "current": "google-address-toolkit"
+  },
+  "summary": "Autocomplete and check addresses with Google Maps."
+}

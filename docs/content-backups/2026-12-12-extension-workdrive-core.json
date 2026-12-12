@@ -1,0 +1,18 @@
+{
+  "_createdAt": "2026-12-07T05:48:52Z",
+  "_id": "extension-workdrive-core",
+  "_rev": "pCPFOHkaiZs3LGE0NEn4EJ",
+  "_type": "extension",
+  "_updatedAt": "2026-12-09T03:44:57Z",
+  "category": "file-storage",
+  "initials": "WC",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/workdrive-core-for-zoho-crm",
+  "name": "WorkDrive CORE for Zoho CRM",
+  "order": 2,
+  "price": "US$10/month",
+  "slug": {
+    "_type": "slug",
+    "current": "workdrive-core"
+  },
+  "summary": "Every CRM record gets its own organized WorkDrive folder, managed inside Zoho CRM."
+}

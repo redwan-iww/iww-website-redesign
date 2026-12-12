@@ -1,0 +1,26 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-sharepoint",
+  "_rev": "gz7c4VA1ScOwjodhSU5L3d",
+  "_type": "extension",
+  "_updatedAt": "2026-12-09T08:07:26Z",
+  "bestIfYouUse": "Microsoft 365 (team sites)",
+  "category": "file-storage",
+  "guides": {
+    "_ref": "blogCategory-sharepoint-for-zoho-crm",
+    "_type": "reference"
+  },
+  "initials": "SP",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-sharepoint-for-zoho-crm",
+  "name": "SharePoint for Zoho CRM",
+  "order": 3,
+  "price": "US$20/month",
+  "rating": "4.8",
+  "ratingCount": 9,
+  "shortName": "SharePoint",
+  "slug": {
+    "_type": "slug",
+    "current": "sharepoint"
+  },
+  "summary": "Store and sync CRM files in Microsoft SharePoint."
+}

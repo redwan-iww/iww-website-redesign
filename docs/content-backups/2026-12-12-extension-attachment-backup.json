@@ -1,0 +1,20 @@
+{
+  "_createdAt": "2026-12-07T05:48:52Z",
+  "_id": "extension-attachment-backup",
+  "_rev": "crIbKs2KKed2zpDi7VR0l9",
+  "_type": "extension",
+  "_updatedAt": "2026-12-07T07:05:46Z",
+  "category": "file-storage",
+  "initials": "AB",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-attachment-backup-for-zoho-crm",
+  "name": "Easy Attachment Backup for Zoho CRM",
+  "order": 6,
+  "price": "US$20/month",
+  "rating": "5.0",
+  "ratingCount": 4,
+  "slug": {
+    "_type": "slug",
+    "current": "attachment-backup"
+  },
+  "summary": "Back up Zoho CRM attachments automatically to Zoho WorkDrive or SharePoint."
+}

@@ -1,0 +1,34 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-onedrive",
+  "_rev": "YmDRGFloVU0CvJqywYzeGB",
+  "_type": "extension",
+  "_updatedAt": "2026-12-09T08:07:25Z",
+  "bestIfYouUse": "Microsoft 365 (personal files)",
+  "category": "file-storage",
+  "guides": {
+    "_ref": "blogCategory-onedrive-to-zoho-crm",
+    "_type": "reference"
+  },
+  "icon": {
+    "_type": "imageWithAlt",
+    "alt": "OneDrive for Zoho CRM icon",
+    "asset": {
+      "_ref": "image-d7bf5c1ddae7bc4ae10ad4461a604f874517f63b-512x328-png",
+      "_type": "reference"
+    }
+  },
+  "initials": "OD",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-onedrive-for-zoho-crm",
+  "name": "OneDrive for Zoho CRM",
+  "order": 4,
+  "price": "US$20/month",
+  "rating": "5.0",
+  "ratingCount": 2,
+  "shortName": "OneDrive",
+  "slug": {
+    "_type": "slug",
+    "current": "onedrive"
+  },
+  "summary": "Keep CRM files in sync with Microsoft OneDrive."
+}

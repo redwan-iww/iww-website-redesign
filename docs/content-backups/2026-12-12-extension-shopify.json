@@ -1,0 +1,18 @@
+{
+  "_createdAt": "2026-12-07T05:48:52Z",
+  "_id": "extension-shopify",
+  "_rev": "00Q6LLkgB5VTiwm34Xf02z",
+  "_type": "extension",
+  "_updatedAt": "2026-12-07T06:45:32Z",
+  "category": "data-tools",
+  "initials": "SH",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-shopify-for-zoho-crm",
+  "name": "Easy Shopify for Zoho CRM",
+  "order": 8,
+  "price": "US$25/month",
+  "slug": {
+    "_type": "slug",
+    "current": "shopify"
+  },
+  "summary": "Sync Shopify customers, orders and products with Zoho CRM automatically."
+}

@@ -1,0 +1,17 @@
+{
+  "_createdAt": "2026-12-05T05:17:25Z",
+  "_id": "extension-easy-email",
+  "_rev": "00Q6LLkgB5VTiwm34Xf02z",
+  "_type": "extension",
+  "_updatedAt": "2026-12-07T06:45:32Z",
+  "category": "developer-partner-tools",
+  "initials": "EE",
+  "marketplaceUrl": "https://marketplace.zoho.com/app/crm/easy-email-for-zoho-crm",
+  "name": "Easy Email for Zoho CRM",
+  "order": 10,
+  "price": "US$15/month",
+  "slug": {
+    "_type": "slug",
+    "current": "easy-email"
+  }
+}
