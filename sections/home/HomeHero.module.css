@@ -49,10 +49,21 @@
   color: var(--color-text-on-dark);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-semibold);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
+/* No link underline inside the pill (user feedback 2026-12-12): it fills amber with ink text,
+   like the site's button hover (amber is the hover colour; a see-through amber turns brown on navy). */
 .eyebrow:hover {
-  background: var(--color-on-dark-border);
+  background: var(--color-amber);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.eyebrow:hover .spark {
+  color: var(--color-ink);
 }
 
 .spark {

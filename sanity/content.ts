@@ -189,10 +189,14 @@ export const MIN_RATINGS = 3;
 export async function getExtensions(): Promise<Extension[]> {
   const list = byOrder("extension", (await load()).docs("extension") as Raw[]);
   let popularSeen = false;
+  let newSeen = false;
   for (const e of list) {
     // One "Most popular" badge at most: the first ticked extension in order keeps it.
     if (e.popular === true && !popularSeen && !e.comingSoon) popularSeen = true;
     else delete e.popular;
+    // Same for "New arrival"; a card shows one badge, so "Most popular" wins on the same card.
+    if (e.newArrival === true && !newSeen && !e.comingSoon && !e.popular) newSeen = true;
+    else delete e.newArrival;
     if (!(typeof e.ratingCount === "number" && e.ratingCount >= MIN_RATINGS)) {
       delete e.rating;
       delete e.ratingCount;
